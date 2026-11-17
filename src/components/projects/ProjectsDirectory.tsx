@@ -8,14 +8,13 @@ import { Button } from "@/components/shared/Button";
 import {
   ArrowRight,
   CheckCircle2,
-  Terminal,
   Layers,
   Sparkles,
   Server,
   Database,
   Cpu,
-  ShieldCheck,
   Zap,
+  ExternalLink,
 } from "lucide-react";
 
 interface ProjectsDirectoryProps {
@@ -206,7 +205,18 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
+                {flagshipProject.liveUrl && (
+                  <a
+                    href={flagshipProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF6EC] text-[#273138] border border-[#DFD9CD] text-xs sm:text-sm font-semibold shadow-xs transition-all duration-200"
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#C59B27]" />
+                  </a>
+                )}
                 <Button
                   href={`/projects/${flagshipProject.slug}`}
                   variant="gold"
@@ -302,18 +312,31 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                 </div>
 
                 {/* Footer Link */}
-                <div className="pt-6 mt-6 border-t border-[#DFD9CD] flex items-center justify-between">
-                  <span className="text-xs font-mono text-slate-500">
+                <div className="pt-6 mt-6 border-t border-[#DFD9CD] flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono text-slate-500 truncate">
                     {project.timeline}
                   </span>
 
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    className="inline-flex items-center gap-1 text-sm font-bold text-[#8C6D15] hover:text-[#5F4909] group/link"
-                  >
-                    <span>Read Full Case Study</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
-                  </Link>
+                  <div className="flex items-center gap-3 shrink-0">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-600 hover:text-[#8C6D15] transition-colors"
+                      >
+                        <span>Live Site</span>
+                        <ExternalLink className="w-3 h-3 text-[#C59B27]" />
+                      </a>
+                    )}
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-1 text-sm font-bold text-[#8C6D15] hover:text-[#5F4909] group/link"
+                    >
+                      <span>Read Case Study</span>
+                      <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform" />
+                    </Link>
+                  </div>
                 </div>
               </article>
             </FadeIn>

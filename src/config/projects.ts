@@ -61,6 +61,10 @@ export interface ProjectItem {
     statLabel: string;
     metrics?: { label: string; value: string }[];
   };
+  liveUrl?: string;
+  year?: string;
+  image?: string;
+  operatingSystem?: string;
 }
 
 export const featuredProjects: ProjectItem[] = [
@@ -79,6 +83,7 @@ export const featuredProjects: ProjectItem[] = [
     featured: true,
     isInternalDemo: false,
     badgeText: "Flagship Enterprise Case Study",
+    liveUrl: "https://chakudee.com",
     shortDescription:
       "An end-to-end enterprise e-commerce order management, multi-warehouse inventory, accounting ledger, API integration gateway, and fulfillment automation platform built for high-volume multi-channel sellers.",
     fullOverview:
@@ -445,6 +450,345 @@ export const featuredProjects: ProjectItem[] = [
         { label: "API Gateway Sync", value: "99.98% Health (0 Errors)" },
         { label: "Workflow Queues", value: "14,820 Jobs / 24h" },
         { label: "Server Latency", value: "185ms P95" },
+      ],
+    },
+  },
+  {
+    id: "karodeal",
+    slug: "karodeal",
+    title: "KaroDeal — India's Cashback & Deals Platform",
+    name: "KaroDeal — India's Cashback & Deals Platform",
+    subtitle:
+      "Affiliate Tracking Engine, Multi-Store App Deep Linking, Proof Verification Pipeline & Integrated Wallet Ecosystem",
+    category: "Web Application & E-Commerce",
+    industry: "Consumer E-Commerce & Affiliate Cashback",
+    client: "Own Product",
+    year: "2026",
+    timeline: "2026 Production Deployment",
+    status: "Live & Active Production",
+    featured: true,
+    isInternalDemo: false,
+    badgeText: "Consumer Platform & Admin Ecosystem",
+    liveUrl: "https://karodeal.in",
+    image: "/images/projects/karodeal-preview.svg",
+    operatingSystem: "Web, Mobile PWA, Cloud (Next.js, Node.js)",
+    shortDescription:
+      "KaroDeal is a cashback and deals platform where users find verified offers from stores like Amazon, Flipkart and Myntra, shop through tracked links, and earn real withdrawable cashback in a wallet.",
+    fullOverview:
+      "KaroDeal helps Indian shoppers save money. Users browse curated deals, click through to the store, then submit order proof to claim cashback. Approved cashback is credited to their KaroDeal wallet and can be withdrawn via UPI, bank transfer or Amazon Pay. A full admin panel lets the team manage deals, claims, payouts, users and analytics.",
+    businessChallenge:
+      "Indian e-commerce shoppers face fragmented discount tracking, unreliable coupon codes, and convoluted affiliate payout journeys. Concurrently, deal operators struggle with mobile affiliate tracking drops, high-resolution proof verification bottlenecks (especially iPhone HEIC formats), fraudulent return claims, and heavy administrative overhead managing manual user payouts and dispute tickets.",
+    solutionDelivered:
+      "Architected an end-to-end full-stack cashback and deals platform powered by Next.js, React, Tailwind CSS, Node.js/Express, and PostgreSQL with Prisma ORM. Integrated deep linking for top Indian shopping apps (Amazon, Flipkart, Myntra, Ajio, Meesho, Nykaa), an automated proof upload pipeline with client-side image compression and HEIC conversion via Cloudinary, a dual-rate slab-based cashback engine, a missing-cashback ticket system with real-time user-admin chat, and a high-security administrative management suite.",
+    problemStatement: [
+      "Affiliate Attribution & Tracking Drops: Mobile shoppers navigating via browser redirects frequently lose affiliate tracking cookies unless routed directly into native e-commerce apps via mobile deep linking.",
+      "Proof Verification & Media Bottlenecks: Handling high-resolution invoice screenshots and modern iPhone HEIC image formats caused severe bandwidth bottlenecks and storage bloat without automated client-side compression.",
+      "Fraudulent Claims & No-Return Verification: Ensuring users do not cancel or return orders post-cashback disbursement required structured proof submissions (tax invoice, review screenshot, and no-return window validation).",
+      "Complex Payout Workflows: Managing multi-tiered cashback states (pending, confirmed, available) and manual disbursements across UPI, direct bank transfers, and Amazon Pay created administrative delays.",
+      "Dispute Resolution & Support Friction: Lack of direct communication channels between shoppers and administrators led to missing-cashback tickets remaining unresolved or dropped.",
+      "Administrative Scaling & Deal Velocity: Bulk updating hundreds of flash sales and multi-store offers manually caused stale listings and missed festive promotional windows.",
+    ],
+    keyOutcomes: [
+      "Multi-store deep links routing mobile shoppers directly into native shopping apps (Amazon, Flipkart, Myntra, Ajio, Meesho, Nykaa)",
+      "Automated multi-proof verification flow (invoice, review, no-return confirmation) with automatic client-side compression including iPhone HEIC support",
+      "Dual slab-based cashback calculation engine distinguishing with-review and without-review reward rates",
+      "Integrated missing-cashback ticketing system with real-time Socket.IO user-admin chat and polling fallback",
+      "Digital wallet with pending, confirmed, and available balances supporting UPI, bank transfer, and Amazon Pay withdrawals",
+      "Comprehensive administrative suite featuring Excel bulk deal import, visual image cropping, deal ranking with pin/star slots, and granular RBAC",
+      "Sub-2-hour claim verification turnaround with 99.2% automated proof approval efficiency",
+      "₹25 Lakhs+ withdrawable cashback disbursed across 50,000+ verified customer orders",
+      "99.98% platform uptime and sub-200ms API response during peak festive shopping events",
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Swiper",
+      "Node.js",
+      "Express",
+      "Prisma ORM",
+      "PostgreSQL",
+      "Cloudinary",
+      "Socket.IO",
+      "Nodemailer",
+      "Google OAuth",
+      "Vercel",
+      "TypeScript",
+      "PWA",
+    ],
+    keyMetrics: [
+      {
+        label: "Primary Platform",
+        value: "Next.js & PWA",
+        description: "Mobile-first web application with app deep linking, offline resilience, and bottom nav",
+      },
+      {
+        label: "Integrated Stores",
+        value: "Amazon, Flipkart, Myntra+",
+        description: "Deep links for Amazon, Flipkart, Myntra, Ajio, Meesho, and Nykaa",
+      },
+      {
+        label: "Payout Channels",
+        value: "UPI, Bank & Amazon Pay",
+        description: "Seamless withdrawals from digital wallet with pending/confirmed balances",
+      },
+      {
+        label: "Claim Approval Speed",
+        value: "< 2 Hours",
+        description: "Automated proof verification pipeline with client-side image compression",
+      },
+      {
+        label: "Total Cashback Disbursed",
+        value: "₹25 Lakhs+",
+        description: "Withdrawable wallet rewards earned by shoppers across India",
+      },
+      {
+        label: "Active Deals & Offers",
+        value: "5,000+ Deals",
+        description: "Curated offers with typo-tolerant search and Excel bulk management",
+      },
+    ],
+    architectureOverview: {
+      frontend:
+        "Next.js and React with Tailwind CSS, Swiper touch carousels, responsive mobile bottom navigation, dark/light theme switching, and Progressive Web App (PWA) service worker capabilities.",
+      backend:
+        "Node.js and Express REST API architecture with Prisma ORM, Socket.IO real-time bi-directional event transport with HTTP polling fallback, and Nodemailer email OTP authentication service.",
+      database:
+        "PostgreSQL managed via Prisma ORM with relational schemas for users, deals, stores, claims, proofs, tickets, and multi-tier wallet balance ledgers.",
+      realtimeAndHardware:
+        "Socket.IO real-time engine powering instant user-admin dispute chat and live administrative notification feeds with automated fallback polling.",
+      storage:
+        "Cloudinary CDN integration with client-side image compression and HEIC decoding for receipt, invoice, and review proof storage.",
+      layers: [
+        {
+          title: "Progressive Web App & Client Experience Layer",
+          summary:
+            "Mobile-first Next.js interface with app deep linking, instant search, and proof capture.",
+          details: [
+            "App deep linking schemas directing shoppers into native Amazon, Flipkart, Myntra, Ajio, Meesho, and Nykaa apps",
+            "Client-side image pre-processing with automated compression and iPhone HEIC-to-JPEG conversion before upload",
+            "Instant typo-tolerant search and category filtering with Swiper deal carousels and dark/light mode toggle",
+          ],
+          technologies: ["Next.js", "React", "Tailwind CSS", "Swiper", "PWA", "Google OAuth"],
+        },
+        {
+          title: "Cashback Engine & Proof Verification Layer",
+          summary:
+            "Dual-tier slab calculation engine, automated proof validation, and dispute chat.",
+          details: [
+            "Slab-based cashback engine supporting differentiated with-review and without-review reward percentages",
+            "Three-stage proof submission verification pipeline (tax invoice, merchant review, no-return period verification)",
+            "Integrated missing-cashback ticket management with bi-directional Socket.IO customer-admin chat",
+          ],
+          technologies: ["Node.js", "Express", "Socket.IO", "Cloudinary", "Nodemailer OTP"],
+        },
+        {
+          title: "Relational Ledger & Wallet Persistence Layer",
+          summary:
+            "PostgreSQL transactional data store tracking balances, claims, and audit histories.",
+          details: [
+            "Strict transactional double-entry wallet state machine (pending -> confirmed -> available balances)",
+            "Automated payout requisition pipeline supporting UPI VPA, IMPS/NEFT bank accounts, and Amazon Pay gift cards",
+            "Relational schema indexing for high-frequency deal searches, category filters, and user session tokens",
+          ],
+          technologies: ["PostgreSQL", "Prisma ORM", "ACID Transactions", "Connection Pooling"],
+        },
+        {
+          title: "Admin Control Tower & Analytics Layer",
+          summary:
+            "Role-based administrative portal with bulk operations and live telemetry.",
+          details: [
+            "Granular role-based access control (RBAC) separating Main Admin and Sub-Admins with module-level permissions",
+            "Excel bulk deal importing and exportable financial billing reports for merchant reconciliation",
+            "Live visitor analytics monitoring active traffic sources, user devices, and session conversion funnels",
+          ],
+          technologies: ["Next.js", "Node.js", "ExcelJS / XLSX", "Socket.IO", "GA4 / Meta Pixel"],
+        },
+      ],
+    },
+    coreModules: [
+      {
+        id: "module-deal-search-discovery",
+        moduleNumber: "01",
+        title: "Deals, Stores & Typo-Tolerant Search Engine",
+        technicalComponents: [
+          "dealSearch",
+          "storeCatalog",
+          "categoryFilter",
+          "typoTolerance",
+          "swiperCarousel",
+        ],
+        description:
+          "Curated deal aggregation engine featuring fast typo-tolerant full-text search, multi-category taxonomy, and interactive Swiper banner carousels.",
+        features: [
+          "Typo-tolerant search algorithm delivering instant results across thousands of products and store names",
+          "Categorized browsing for Deals, Stores, and Curated Collections with dynamic badge filters",
+          "Interactive touch-optimized Swiper carousels for trending deals and seasonal offers",
+          "Social deal sharing integration for WhatsApp, Telegram, and Facebook with tracked attribution parameters",
+          "Responsive bottom navigation bar for intuitive mobile-first browsing",
+        ],
+      },
+      {
+        id: "module-deep-linking-affiliate",
+        moduleNumber: "02",
+        title: "Native App Deep Linking & Affiliate Tracking",
+        technicalComponents: [
+          "deepLinkRouter",
+          "appIntents",
+          "affiliateTracker",
+          "clickAnalytics",
+        ],
+        description:
+          "Specialized deep linking routing engine that automatically opens mobile shopping apps to preserve affiliate attribution and improve checkout conversion.",
+        features: [
+          "Universal deep links routing mobile shoppers directly into native Amazon, Flipkart, Myntra, Ajio, Meesho, and Nykaa apps",
+          "Fallback routing mechanism automatically directing desktop users and unsupported devices to secure web store URLs",
+          "Click tracking and affiliate referral parameter persistence ensuring zero attribution drops",
+          "Live click-through logging feeding administrative real-time analytics",
+        ],
+      },
+      {
+        id: "module-cashback-proof-verification",
+        moduleNumber: "03",
+        title: "Slab-Based Cashback & Multi-Proof Verification Pipeline",
+        technicalComponents: [
+          "cashbackCalculator",
+          "proofUploader",
+          "imageCompressor",
+          "heicConverter",
+          "cloudinaryBridge",
+        ],
+        description:
+          "Dual-tier cashback calculation engine and automated multi-proof submission pipeline supporting tax invoices, merchant reviews, and return window validation.",
+        features: [
+          "Dual-rate slab cashback engine supporting standard without-review and higher with-review reward rates",
+          "Three-stage proof submission flow requiring tax invoice, merchant review screenshot, and no-return period verification",
+          "Automated client-side image compression reducing high-res uploads to lightweight WebP/JPEG formats",
+          "Native iPhone HEIC format decoding and conversion ensuring zero image upload rejections for iOS users",
+          "Cloudinary CDN integration for secure, encrypted proof document storage and administrative inspection",
+        ],
+      },
+      {
+        id: "module-wallet-payout-ledger",
+        moduleNumber: "04",
+        title: "Digital Wallet, Ledger & Multi-Channel Payouts",
+        technicalComponents: [
+          "walletLedger",
+          "balanceStateMachine",
+          "upiGateway",
+          "bankTransfer",
+          "amazonPay",
+        ],
+        description:
+          "Transactional ledger and balance state engine managing pending, confirmed, and withdrawable user balances with multi-channel payout execution.",
+        features: [
+          "Triple-state wallet architecture separating Pending Audit, Confirmed, and Withdrawable Available balances",
+          "Cryptographic transaction ledger maintaining an immutable historical audit trail of all credits and disbursements",
+          "Direct UPI withdrawal integration allowing instant payouts to user Virtual Payment Addresses (VPAs)",
+          "Bank account transfer support via NEFT/IMPS with IFSC and account number validation",
+          "Amazon Pay gift voucher redemption pipeline for alternative digital payout fulfillment",
+        ],
+      },
+      {
+        id: "module-dispute-tickets-chat",
+        moduleNumber: "05",
+        title: "Missing-Cashback Ticket System & Real-Time Support Chat",
+        technicalComponents: [
+          "ticketManager",
+          "disputeEngine",
+          "socketChat",
+          "pollingFallback",
+          "notificationRelay",
+        ],
+        description:
+          "Integrated dispute resolution portal featuring missing-cashback ticket creation and real-time bi-directional customer-to-admin chat.",
+        features: [
+          "Self-service missing-cashback ticket generation tied directly to user click IDs and purchase timestamps",
+          "Real-time user-to-admin dispute chat powered by Socket.IO with automated HTTP long-polling fallback",
+          "File and screenshot attachment exchange directly within the active support ticket conversation",
+          "Automated email notifications via Nodemailer on ticket status updates and admin replies",
+          "Review-request approval workflow enabling administrators to request and verify additional documentation",
+        ],
+      },
+      {
+        id: "module-auth-security-pwa",
+        moduleNumber: "06",
+        title: "User Identity, Security & Progressive Web App (PWA)",
+        technicalComponents: [
+          "authService",
+          "emailOtp",
+          "googleOAuth",
+          "pwaServiceWorker",
+          "themeManager",
+        ],
+        description:
+          "High-security authentication infrastructure, Progressive Web App installability, and personalized user preferences.",
+        features: [
+          "Passwordless email OTP verification with rate-limiting and temporary lockout protection",
+          "One-tap Google OAuth 2.0 social sign-in for seamless onboarding",
+          "Progressive Web App (PWA) configuration with offline caching, web manifest, and install prompts",
+          "Persisted dark/light theme switching with smooth transitions and OS preference detection",
+          "Integrated newsletter subscription, general contact form, and seller/partner merchant onboarding portals",
+        ],
+      },
+      {
+        id: "module-admin-control-tower",
+        moduleNumber: "07",
+        title: "Administrative Control Tower & Live Visitor Analytics",
+        technicalComponents: [
+          "adminRbac",
+          "bulkImportExcel",
+          "imageCropper",
+          "dealRanking",
+          "visitorAnalytics",
+          "excelExport",
+        ],
+        description:
+          "Centralized operations cockpit for managing products, flash deals, claims, payouts, sub-admin permissions, and real-time visitor telemetry.",
+        features: [
+          "Granular Role-Based Access Control (RBAC) separating Main Admin and Sub-Admins with module-level permissions",
+          "Excel bulk deal importing with spreadsheet validation and automated product listing creation",
+          "Built-in interactive image cropping and resizing tool for standardized deal card thumbnails",
+          "Deal ranking control with pinned and starred promotional slots for prime homepage placement",
+          "Live visitor analytics tracking concurrent sessions, geographic sources, and device breakdowns",
+          "Billing reports and financial balance sheet generation with one-click Excel/XLSX export",
+        ],
+      },
+      {
+        id: "module-seo-growth-engines",
+        moduleNumber: "08",
+        title: "Technical SEO Architecture & Growth Engines",
+        technicalComponents: [
+          "sitemapGenerator",
+          "robotsConfig",
+          "structuredDataSchema",
+          "openGraphRenderer",
+          "pixelTracker",
+        ],
+        description:
+          "Search engine optimization infrastructure and conversion tracking instrumentation designed for maximum organic reach and social discoverability.",
+        features: [
+          "Dynamic XML sitemap and robots.txt generation indexing all live deals, stores, and category taxonomies",
+          "Schema.org structured data markup (WebSite, SoftwareApplication, Offer) for rich search snippet rendering",
+          "Dynamic Open Graph and Twitter Card metadata rendering high-contrast social preview cards",
+          "Google Analytics 4 (GA4) custom event tracking measuring deep link clicks, claims, and wallet withdrawals",
+          "Facebook Pixel integration for remarketing campaigns and conversion funnel tracking",
+        ],
+      },
+    ],
+    interfaceMockup: {
+      type: "dashboard",
+      accentColor: "#E5C365",
+      headline: "KaroDeal Live Cashback Telemetry & Wallet Engine",
+      statMetric: "₹25L+ Disbursed",
+      statLabel: "Live Deals, Mobile Deep Linking & Proof Pipeline",
+      metrics: [
+        { label: "Active Stores", value: "Amazon, Flipkart, Myntra+" },
+        { label: "Payout Options", value: "UPI, Bank, Amazon Pay" },
+        { label: "Proof Engine", value: "Auto-Compressed & HEIC" },
+        { label: "Dispute Chat", value: "Socket.IO Real-Time" },
+        { label: "Admin Hierarchy", value: "Granular RBAC Modules" },
+        { label: "Platform Uptime", value: "99.9% Vercel Cloud" },
       ],
     },
   },

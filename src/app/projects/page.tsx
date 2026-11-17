@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { featuredProjects, getAllProjects } from "@/config/projects";
+import { getAllProjects } from "@/config/projects";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
 import { ScrollDepthSection } from "@/components/shared/Motion";
@@ -14,8 +14,10 @@ export const metadata: Metadata = {
   keywords: [
     "Netu Techno projects",
     "Netutechno case studies",
+    "KaroDeal cashback platform",
     "OrderOS ERP",
     "multi-channel ecommerce ERP",
+    "cashback and deals platform India",
     "warehouse management software",
     "enterprise software development",
     "Amazon SP-API integration",
@@ -84,7 +86,7 @@ export default function ProjectsPage() {
           description: project.shortDescription,
           url: `${siteConfig.url}/projects/${project.slug}`,
           applicationCategory: project.category,
-          operatingSystem: "Web, Cloud, Windows Desktop (PrintBridge)",
+          operatingSystem: project.operatingSystem || "Web, Cloud",
           provider: {
             "@type": "Organization",
             name: siteConfig.name,

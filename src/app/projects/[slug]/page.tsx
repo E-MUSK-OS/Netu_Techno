@@ -1,11 +1,11 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { featuredProjects, getProjectBySlug, ProjectItem } from "@/config/projects";
+import { featuredProjects, getProjectBySlug } from "@/config/projects";
 import { CTASection } from "@/components/shared/CTASection";
-import { Button } from "@/components/shared/Button";
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,16 +16,11 @@ import {
   Sparkles,
   Server,
   Database,
-  Cpu,
   ChevronRight,
-  ShieldCheck,
-  Zap,
   Printer,
-  Video,
   HardDrive,
   Code2,
   ExternalLink,
-  Activity,
   Boxes,
 } from "lucide-react";
 
@@ -63,7 +58,7 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: "/images/netu-techno-clean.png",
+          url: project.image || "/images/netu-techno-clean.png",
           width: 1200,
           height: 630,
           alt: project.title,
@@ -74,7 +69,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: project.title,
       description: project.shortDescription,
-      images: ["/images/netu-techno-clean.png"],
+      images: [project.image || "/images/netu-techno-clean.png"],
     },
   };
 }
@@ -107,6 +102,8 @@ async function CaseStudyContent({
   if (!project) {
     notFound();
   }
+
+  const isKaroDeal = project.slug === "karodeal";
 
   const currentIndex = featuredProjects.findIndex((p) => p.slug === project.slug);
   const prevProject =
@@ -165,6 +162,9 @@ async function CaseStudyContent({
           },
         },
         articleSection: project.category,
+        image: project.image
+          ? `${siteConfig.url}${project.image}`
+          : `${siteConfig.url}/images/netu-techno-clean.png`,
       },
     ],
   };
@@ -249,7 +249,7 @@ async function CaseStudyContent({
             <div>
               <span className="text-slate-500 block uppercase text-[10px]">Architecture Spec:</span>
               <span className="font-semibold text-emerald-700 mt-0.5 block">
-                Enterprise Production
+                {isKaroDeal ? "Production Web & PWA" : "Enterprise Production"}
               </span>
             </div>
           </div>
@@ -290,12 +290,69 @@ async function CaseStudyContent({
               </span>
             ))}
           </div>
+
+          {/* Action Row */}
+          <div className="pt-4 flex flex-wrap items-center gap-3">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center font-semibold text-xs sm:text-sm px-5 py-2.5 gap-2 rounded-xl bg-gradient-to-r from-[#C59B27] via-[#D8AD34] to-[#C59B27] text-white hover:brightness-105 active:brightness-95 shadow-[0_4px_16px_-2px_rgba(197,155,39,0.38)] hover:shadow-[0_8px_24px_-2px_rgba(197,155,39,0.5)] border border-[#E5C365]/50 transition-all duration-200"
+              >
+                <span>Visit Live Platform</span>
+                <ExternalLink className="w-4 h-4 ml-0.5" />
+              </a>
+            )}
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center font-semibold text-xs sm:text-sm px-5 py-2.5 gap-2 rounded-xl bg-white/95 text-[#273138] border border-[#DFD9CD] hover:bg-white hover:border-[#C59B27]/80 hover:shadow-md transition-all duration-200"
+            >
+              <span>Discuss Architecture Blueprint</span>
+              <ArrowRight className="w-4 h-4 ml-0.5 text-[#C59B27]" />
+            </Link>
+          </div>
         </header>
       </div>
 
       {/* Main Body Content */}
       <main className="py-16 lg:py-24 bg-[#EFEBE1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+          {/* Platform Interface Preview */}
+          {project.image && (
+            <section className="card-luxury rounded-3xl p-4 sm:p-6 lg:p-8 card-hairline-gold overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#DFD9CD] text-xs font-mono text-slate-500">
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />
+                  <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
+                  <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
+                  <span className="ml-2 font-semibold text-[#273138]">{project.title} — Production Platform Preview</span>
+                </div>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[#8C6D15] hover:text-[#5F4909] font-semibold"
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
+              <div className="relative rounded-2xl overflow-hidden border border-[#DFD9CD] bg-[#10161E] aspect-video">
+                <Image
+                  src={project.image}
+                  alt={`${project.title} — Production Platform Screenshot Preview`}
+                  width={1200}
+                  height={675}
+                  className="w-full h-full object-cover"
+                  priority
+                />
+              </div>
+            </section>
+          )}
+
           {/* Executive Overview & Problem Statement Cards */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left: Executive Overview */}
@@ -305,15 +362,16 @@ async function CaseStudyContent({
                 <span>EXECUTIVE OVERVIEW & MISSION</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#273138] tracking-tight">
-                Engineering a Unified Operational Spine
+                {isKaroDeal
+                  ? "Engineering a Scalable Consumer Deals & Cashback Ecosystem"
+                  : "Engineering a Unified Operational Spine"}
               </h2>
               <div className="space-y-4 text-base text-slate-700 leading-relaxed font-normal">
                 <p>{project.fullOverview}</p>
                 <p>
-                  By abstracting complex third-party marketplace API contracts into resilient,
-                  decoupled queue workers and providing operators with instant visual and audio
-                  telemetry, the platform turns high-velocity order fulfillment into an
-                  error-immune, auditable workflow.
+                  {isKaroDeal
+                    ? "By bridging native mobile app deep linking with an automated client-side proof compression pipeline and dual-rate slab calculations, KaroDeal delivers an intuitive user experience while maintaining rigorous fraud protection and real-time operational control."
+                    : "By abstracting complex third-party marketplace API contracts into resilient, decoupled queue workers and providing operators with instant visual and audio telemetry, the platform turns high-velocity order fulfillment into an error-immune, auditable workflow."}
                 </p>
               </div>
 
@@ -321,8 +379,9 @@ async function CaseStudyContent({
                 <span className="font-bold block text-[#8C6D15] uppercase tracking-wider text-[10px] mb-1">
                   Key Architectural Priority:
                 </span>
-                High throughput resilience, double-entry auditability, and zero-latency hardware
-                thermal printing on fast-paced conveyor packing lines.
+                {isKaroDeal
+                  ? "Preserving affiliate attribution via app deep links, automated proof compression (including iPhone HEIC), and instant dispute resolution via real-time WebSocket communication."
+                  : "High throughput resilience, double-entry auditability, and zero-latency hardware thermal printing on fast-paced conveyor packing lines."}
               </div>
             </div>
 
@@ -362,8 +421,9 @@ async function CaseStudyContent({
                 Four Pillars of Resilient Architecture
               </h2>
               <p className="text-sm sm:text-base text-slate-600">
-                An end-to-end engineered software topology designed for high concurrency, zero data
-                loss, and low-latency hardware execution.
+                {isKaroDeal
+                  ? "An end-to-end engineered software topology designed for high affiliate conversion, automated proof compression, and transactional wallet reliability."
+                  : "An end-to-end engineered software topology designed for high concurrency, zero data loss, and low-latency hardware execution."}
               </p>
             </div>
 
@@ -375,13 +435,15 @@ async function CaseStudyContent({
                   <Printer className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#273138]">
-                  Frontend & Desktop Hardware Layer
+                  {isKaroDeal ? "Frontend, Mobile PWA & App Deep Linking" : "Frontend & Desktop Hardware Layer"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
                   {project.architectureOverview.frontend}
                 </p>
                 <div className="pt-2 text-xs font-mono text-[#8C6D15]">
-                  • Next.js App Router • Tailwind CSS • PrintBridge Daemon • Socket.IO Client
+                  {isKaroDeal
+                    ? "• Next.js • React • Tailwind CSS • Swiper • Mobile Deep Links • PWA"
+                    : "• Next.js App Router • Tailwind CSS • PrintBridge Daemon • Socket.IO Client"}
                 </div>
               </div>
 
@@ -391,13 +453,15 @@ async function CaseStudyContent({
                   <Server className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#273138]">
-                  Layered API, Cron & WebSocket Services
+                  {isKaroDeal ? "REST API & Real-Time Event Engine" : "Layered API, Cron & WebSocket Services"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
                   {project.architectureOverview.backend}
                 </p>
                 <div className="pt-2 text-xs font-mono text-[#8C6D15]">
-                  • Node.js & Express • Controller-Service-Repository • Dual WS • Background Crons
+                  {isKaroDeal
+                    ? "• Node.js & Express • Socket.IO • Nodemailer OTP • Google OAuth"
+                    : "• Node.js & Express • Controller-Service-Repository • Dual WS • Background Crons"}
                 </div>
               </div>
 
@@ -407,13 +471,15 @@ async function CaseStudyContent({
                   <Database className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#273138]">
-                  Relational Persistence & Schema Integrity
+                  {isKaroDeal ? "Relational Ledger & Balance Store" : "Relational Persistence & Schema Integrity"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
                   {project.architectureOverview.database}
                 </p>
                 <div className="pt-2 text-xs font-mono text-[#8C6D15]">
-                  • PostgreSQL • Prisma ORM • 30+ Schema Migrations • Composite Indexes
+                  {isKaroDeal
+                    ? "• PostgreSQL • Prisma ORM • ACID Transactions • Indexed Schemas"
+                    : "• PostgreSQL • Prisma ORM • 30+ Schema Migrations • Composite Indexes"}
                 </div>
               </div>
 
@@ -423,7 +489,7 @@ async function CaseStudyContent({
                   <HardDrive className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#273138]">
-                  Storage & Real-Time Telemetry Layer
+                  {isKaroDeal ? "Cloud Media Pipeline & Proof Storage" : "Storage & Real-Time Telemetry Layer"}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">
                   {project.architectureOverview.storage ||
@@ -431,7 +497,9 @@ async function CaseStudyContent({
                     "Enterprise hybrid storage architecture with local server and Network Attached Storage (NAS) paths."}
                 </p>
                 <div className="pt-2 text-xs font-mono text-[#8C6D15]">
-                  • NAS Network Paths • FFmpeg Video Transcoding • Real-Time WebSockets
+                  {isKaroDeal
+                    ? "• Cloudinary CDN • iPhone HEIC Conversion • Client Compression • WebSockets"
+                    : "• NAS Network Paths • FFmpeg Video Transcoding • Real-Time WebSockets"}
                 </div>
               </div>
             </div>

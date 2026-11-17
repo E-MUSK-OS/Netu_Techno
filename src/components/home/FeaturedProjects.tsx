@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Terminal,
   AlertTriangle,
-  Layers,
   Sparkles,
   ExternalLink,
 } from "lucide-react";
@@ -125,7 +124,18 @@ export function FeaturedProjects() {
                           )}
                         </div>
 
-                        <div className="flex items-center gap-3 shrink-0">
+                        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-[#FAF6EC] text-[#273138] border border-[#DFD9CD] text-xs sm:text-sm font-semibold shadow-xs transition-all duration-200"
+                            >
+                              <span>Live Site</span>
+                              <ExternalLink className="w-3.5 h-3.5 text-[#C59B27]" />
+                            </a>
+                          )}
                           <Link
                             href={`/projects/${project.slug}`}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#181F28] hover:bg-black text-[#E5C365] text-xs sm:text-sm font-bold shadow-md transition-all duration-200 group/link"

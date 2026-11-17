@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E141C"/>
+      <stop offset="50%" stop-color="#161F2B"/>
+      <stop offset="100%" stop-color="#101721"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C365"/>
+      <stop offset="50%" stop-color="#C59B27"/>
+      <stop offset="100%" stop-color="#8C6D15"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2836"/>
+      <stop offset="100%" stop-color="#131B26"/>
+    </linearGradient>
+    <linearGradient id="accentEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Grid Pattern -->
+  <g opacity="0.06" stroke="#FFFFFF" stroke-width="1">
+    <path d="M0 75 H1200 M0 150 H1200 M0 225 H1200 M0 300 H1200 M0 375 H1200 M0 450 H1200 M0 525 H1200 M0 600 H1200"/>
+    <path d="M100 0 V675 M200 0 V675 M300 0 V675 M400 0 V675 M500 0 V675 M600 0 V675 M700 0 V675 M800 0 V675 M900 0 V675 M1000 0 V675 M1100 0 V675"/>
+  </g>
+
+  <!-- Ambient Glows -->
+  <circle cx="200" cy="150" r="180" fill="#C59B27" opacity="0.12" filter="blur(60px)"/>
+  <circle cx="1000" cy="500" r="220" fill="#059669" opacity="0.10" filter="blur(80px)"/>
+
+  <!-- Browser Frame Wrapper -->
+  <rect x="40" y="30" width="1120" height="615" rx="18" fill="#131A24" stroke="#2B384A" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- Window Chrome Header -->
+  <path d="M40 30 h1120 r18 18 v40 h-1120 v-40 z" fill="#1A2432"/>
+  <rect x="40" y="30" width="1120" height="52" rx="18" fill="#182230"/>
+  <rect x="40" y="70" width="1120" height="12" fill="#182230"/>
+  <line x1="40" y1="82" x2="1160" y2="82" stroke="#2B384A" stroke-width="1"/>
+
+  <!-- Window Dots -->
+  <circle cx="68" cy="56" r="6" fill="#EF4444"/>
+  <circle cx="90" cy="56" r="6" fill="#F59E0B"/>
+  <circle cx="112" cy="56" r="6" fill="#10B981"/>
+
+  <!-- URL Address Bar -->
+  <rect x="360" y="44" width="480" height="26" rx="13" fill="#0F1621" stroke="#283547" stroke-width="1"/>
+  <circle cx="376" cy="57" r="4" fill="#10B981"/>
+  <text x="390" y="61" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="500">https://karodeal.in — India's Cashback &amp; Deals Platform</text>
+  <rect x="806" y="50" width="22" height="14" rx="3" fill="#202D3E"/>
+  <text x="811" y="60" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">PROD</text>
+
+  <!-- App Header Navigation Bar -->
+  <rect x="40" y="82" width="1120" height="62" fill="#141D29"/>
+  <line x1="40" y1="144" x2="1160" y2="144" stroke="#243040" stroke-width="1"/>
+
+  <!-- KaroDeal Logo -->
+  <rect x="68" y="98" width="32" height="32" rx="8" fill="url(#goldGrad)"/>
+  <path d="M78 106 L78 122 M78 114 L88 106 M82 113 L89 122" stroke="#101721" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="110" y="117" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.5">Karo<tspan fill="#E5C365">Deal</tspan></text>
+  <text x="110" y="128" fill="#64748B" font-family="-apple-system, sans-serif" font-size="9" font-weight="600" letter-spacing="1">CASHBACK &amp; DEALS</text>
+
+  <!-- Top Navigation Links -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600">
+    <text x="260" y="118" fill="#E5C365">Deals</text>
+    <circle cx="295" cy="115" r="2" fill="#C59B27"/>
+    <text x="310" y="118" fill="#94A3B8">Stores</text>
+    <text x="370" y="118" fill="#94A3B8">Categories</text>
+    <text x="455" y="118" fill="#94A3B8">Claim Cashback</text>
+    <text x="570" y="118" fill="#94A3B8">Support Tickets</text>
+  </g>
+
+  <!-- Search Bar -->
+  <rect x="690" y="98" width="240" height="32" rx="8" fill="#0E1520" stroke="#2A374A" stroke-width="1"/>
+  <circle cx="708" cy="114" r="5" stroke="#64748B" stroke-width="1.5" fill="none"/>
+  <line x1="712" y1="118" x2="717" y2="123" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="726" y="118" fill="#64748B" font-family="-apple-system, sans-serif" font-size="11">Search Amazon, Flipkart, deals...</text>
+
+  <!-- User Profile / Wallet Chip in Header -->
+  <rect x="946" y="96" width="186" height="36" rx="10" fill="#1C2634" stroke="#C59B27" stroke-width="1"/>
+  <circle cx="966" cy="114" r="10" fill="url(#goldGrad)"/>
+  <text x="962" y="118" fill="#101721" font-family="-apple-system, sans-serif" font-size="11" font-weight="800">₹</text>
+  <text x="984" y="112" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">₹1,850.00</text>
+  <text x="984" y="124" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Wallet Balance</text>
+
+  <!-- MAIN APP BODY -->
+  <!-- Left Column: Featured Cashback Deal & Mobile Deep Linking -->
+  <g transform="translate(68, 166)">
+    <!-- Deal Card 1 (Amazon Prime Big Deals) -->
+    <rect x="0" y="0" width="490" height="270" rx="16" fill="url(#cardGrad)" stroke="#2B394D" stroke-width="1"/>
+    
+    <!-- Store Tag & Badge -->
+    <rect x="20" y="20" width="76" height="24" rx="6" fill="#FF9900" opacity="0.15"/>
+    <text x="32" y="36" fill="#FF9900" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">AMAZON</text>
+
+    <rect x="106" y="20" width="130" height="24" rx="6" fill="#059669" opacity="0.15"/>
+    <text x="116" y="36" fill="#34D399" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">✓ APP DEEP LINK</text>
+
+    <rect x="360" y="20" width="110" height="24" rx="6" fill="#C59B27" opacity="0.2"/>
+    <text x="372" y="36" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">SLAB CASHBACK</text>
+
+    <!-- Deal Headline -->
+    <text x="20" y="74" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="18" font-weight="700">Electronics, Laptops &amp; Smartphones</text>
+    <text x="20" y="94" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12">Shop via tracked deep link &amp; get withdrawable wallet credit.</text>
+
+    <!-- Cashback Rate Slabs Box -->
+    <rect x="20" y="112" width="450" height="78" rx="10" fill="#0F1722" stroke="#253244" stroke-width="1"/>
+    
+    <g transform="translate(36, 128)">
+      <text x="0" y="14" fill="#64748B" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" text-transform="uppercase">WITHOUT REVIEW</text>
+      <text x="0" y="38" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="20" font-weight="800">Flat 6.5%</text>
+      <text x="0" y="52" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Auto Claim Available</text>
+    </g>
+
+    <line x1="245" y1="122" x2="245" y2="180" stroke="#253244" stroke-width="1"/>
+
+    <g transform="translate(265, 128)">
+      <text x="0" y="14" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="10" font-weight="600" text-transform="uppercase">WITH 5★ REVIEW SLAB</text>
+      <text x="0" y="38" fill="#34D399" font-family="-apple-system, sans-serif" font-size="20" font-weight="800">Up to 12.0%</text>
+      <text x="0" y="52" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="9">Invoice + Review Proof Upload</text>
+    </g>
+
+    <!-- Action Buttons -->
+    <rect x="20" y="206" width="220" height="44" rx="10" fill="url(#goldGrad)"/>
+    <text x="64" y="233" fill="#101721" font-family="-apple-system, sans-serif" font-size="13" font-weight="800">SHOP ON AMAZON APP ↗</text>
+
+    <rect x="250" y="206" width="220" height="44" rx="10" fill="#1C2736" stroke="#334358" stroke-width="1"/>
+    <text x="290" y="233" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="12" font-weight="600">CLAIM CASHBACK PROOF</text>
+  </g>
+
+  <!-- Right Column Top: Live Wallet & Payout Gateway -->
+  <g transform="translate(582, 166)">
+    <rect x="0" y="0" width="550" height="150" rx="16" fill="url(#cardGrad)" stroke="#2B394D" stroke-width="1"/>
+    
+    <text x="24" y="32" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1">INTEGRATED WALLET LEDGER</text>
+    <text x="24" y="52" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="16" font-weight="700">Digital Balances &amp; Instant UPI Payouts</text>
+
+    <!-- Wallet Sub-Balances Grid -->
+    <g transform="translate(24, 70)">
+      <!-- Pending -->
+      <rect x="0" y="0" width="154" height="60" rx="8" fill="#0E1520" stroke="#253244" stroke-width="1"/>
+      <text x="14" y="20" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">PENDING AUDIT</text>
+      <text x="14" y="44" fill="#F59E0B" font-family="-apple-system, sans-serif" font-size="16" font-weight="800">₹450.00</text>
+
+      <!-- Confirmed -->
+      <rect x="174" y="0" width="154" height="60" rx="8" fill="#0E1520" stroke="#253244" stroke-width="1"/>
+      <text x="14" y="20" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">CONFIRMED</text>
+      <text x="14" y="44" fill="#60A5FA" font-family="-apple-system, sans-serif" font-size="16" font-weight="800">₹620.00</text>
+
+      <!-- Available -->
+      <rect x="348" y="0" width="154" height="60" rx="8" fill="#0E1520" stroke="#059669" stroke-width="1.5"/>
+      <text x="14" y="20" fill="#34D399" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">WITHDRAWABLE</text>
+      <text x="14" y="44" fill="#34D399" font-family="-apple-system, sans-serif" font-size="16" font-weight="800">₹780.00</text>
+    </g>
+
+    <!-- Payout Chips -->
+    <rect x="350" y="20" width="176" height="26" rx="6" fill="#10B981" opacity="0.15"/>
+    <text x="360" y="37" fill="#34D399" font-family="-apple-system, sans-serif" font-size="10" font-weight="700">UPI • BANK • AMAZON PAY</text>
+  </g>
+
+  <!-- Right Column Bottom: Claim Flow & Image Proof Verification -->
+  <g transform="translate(582, 332)">
+    <rect x="0" y="0" width="550" height="104" rx="16" fill="url(#cardGrad)" stroke="#2B394D" stroke-width="1"/>
+    
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="40" height="40" rx="10" fill="#1C2837" stroke="#37485E" stroke-width="1"/>
+      <!-- Upload Icon -->
+      <path d="M20 12 L20 28 M14 18 L20 12 L26 18 M12 28 H28" stroke="#E5C365" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <text x="54" y="16" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">Proof Verification &amp; Compression Pipeline</text>
+      <text x="54" y="32" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10">Auto image optimization with native iPhone HEIC format conversion via Cloudinary</text>
+
+      <rect x="54" y="42" width="120" height="20" rx="5" fill="#0F1722"/>
+      <text x="62" y="55" fill="#34D399" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">✓ Tax Invoice Verified</text>
+
+      <rect x="182" y="42" width="130" height="20" rx="5" fill="#0F1722"/>
+      <text x="190" y="55" fill="#34D399" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">✓ 5★ Review Screenshot</text>
+
+      <rect x="320" y="42" width="130" height="20" rx="5" fill="#0F1722"/>
+      <text x="328" y="55" fill="#34D399" font-family="-apple-system, sans-serif" font-size="9" font-weight="700">✓ No-Return Window OK</text>
+    </g>
+  </g>
+
+  <!-- Bottom Row: Admin Control Tower & Telemetry Bar -->
+  <g transform="translate(68, 452)">
+    <rect x="0" y="0" width="1064" height="154" rx="16" fill="#0F1622" stroke="#253346" stroke-width="1.5"/>
+    
+    <!-- Admin Ribbon -->
+    <rect x="20" y="16" width="1024" height="34" rx="8" fill="#16202D"/>
+    <text x="36" y="38" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1">ADMIN CONTROL TOWER</text>
+    <circle cx="210" cy="34" r="3" fill="#10B981"/>
+    <text x="220" y="38" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Socket.IO Real-Time Stream Connected</text>
+    
+    <text x="640" y="38" fill="#64748B" font-family="-apple-system, sans-serif" font-size="10">RBAC: <tspan fill="#E2E8F0" font-weight="700">Main Admin &amp; Granular Sub-Admins</tspan></text>
+    <text x="890" y="38" fill="#64748B" font-family="-apple-system, sans-serif" font-size="10">Reports: <tspan fill="#E2E8F0" font-weight="700">Excel / XLSX Export</tspan></text>
+
+    <!-- 4 Admin Telemetry Modules -->
+    <g transform="translate(20, 62)">
+      <!-- Box 1 -->
+      <rect x="0" y="0" width="244" height="74" rx="10" fill="#141D2B" stroke="#233142" stroke-width="1"/>
+      <text x="16" y="24" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">DEALS &amp; BULK IMPORTS</text>
+      <text x="16" y="48" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="15" font-weight="700">Excel Bulk Import + Cropper</text>
+      <text x="16" y="62" fill="#E5C365" font-family="-apple-system, sans-serif" font-size="9">Pin/Star Ranking Slots Active</text>
+
+      <!-- Box 2 -->
+      <rect x="260" y="0" width="244" height="74" rx="10" fill="#141D2B" stroke="#233142" stroke-width="1"/>
+      <text x="16" y="24" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">CLAIMS &amp; PAYOUTS</text>
+      <text x="16" y="48" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="15" font-weight="700">Automated Audit Queue</text>
+      <text x="16" y="62" fill="#34D399" font-family="-apple-system, sans-serif" font-size="9">Instant Disbursal Pipeline</text>
+
+      <!-- Box 3 -->
+      <rect x="520" y="0" width="244" height="74" rx="10" fill="#141D2B" stroke="#233142" stroke-width="1"/>
+      <text x="16" y="24" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">DISPUTE CHAT</text>
+      <text x="16" y="48" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="15" font-weight="700">Socket.IO Live Chat</text>
+      <text x="16" y="62" fill="#60A5FA" font-family="-apple-system, sans-serif" font-size="9">Missing Cashback Ticket System</text>
+
+      <!-- Box 4 -->
+      <rect x="780" y="0" width="244" height="74" rx="10" fill="#141D2B" stroke="#233142" stroke-width="1"/>
+      <text x="16" y="24" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">LIVE VISITOR ANALYTICS</text>
+      <text x="16" y="48" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="15" font-weight="700">Traffic, Devices &amp; Sessions</text>
+      <text x="16" y="62" fill="#F472B6" font-family="-apple-system, sans-serif" font-size="9">GA4 &amp; Facebook Pixel Enabled</text>
+    </g>
+  </g>
+</svg>
