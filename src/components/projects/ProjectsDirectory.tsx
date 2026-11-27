@@ -72,11 +72,11 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#FAF4E4] text-[#8C6D15] border border-[#E8D7A5]">
                   <Sparkles className="w-3.5 h-3.5 text-[#C59B27]" />
-                  <span>Flagship Production Platform</span>
+                  <span>Flagship Enterprise Platform</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>Live & Active Enterprise Production</span>
+                  <span>{flagshipProject.status}</span>
                 </span>
               </div>
 
@@ -258,7 +258,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                       {project.category}
                     </span>
                     <span className="text-xs font-mono text-slate-500">
-                      {project.isInternalDemo ? "Sanitized Spec" : "Production"}
+                      {project.isInternalDemo ? "Sanitized Spec" : project.status || "Production"}
                     </span>
                   </div>
 

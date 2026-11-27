@@ -280,7 +280,7 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" className={`${poppins.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -305,7 +305,10 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-[#EFEBE1] text-[#273138] selection:bg-amber-100 selection:text-amber-950">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans bg-[#EFEBE1] text-[#273138] selection:bg-amber-100 selection:text-amber-950"
+      >
         <SmoothScrollProvider>
           <ScrollProgress />
           {/* Accessible skip link */}

@@ -116,9 +116,9 @@ function FirstSection({
                 scale,
                 y,
                 opacity,
-                filter,
+                ...(blurAmount > 0 ? { filter } : {}),
                 transformOrigin: "center center",
-                willChange: "transform, filter, opacity",
+                willChange: blurAmount > 0 ? "transform, filter, opacity" : "transform, opacity",
               }
             : undefined
         }
@@ -173,9 +173,9 @@ function LastSection({
                 scale,
                 y,
                 opacity,
-                filter,
+                ...(blurAmount > 0 ? { filter } : {}),
                 transformOrigin: "center center",
-                willChange: "transform, filter, opacity",
+                willChange: blurAmount > 0 ? "transform, filter, opacity" : "transform, opacity",
               }
             : undefined
         }
@@ -286,9 +286,9 @@ function MiddleSection({
                 scale,
                 y,
                 opacity,
-                filter,
+                ...(blurAmount > 0 ? { filter } : {}),
                 transformOrigin: "center center",
-                willChange: "transform, filter, opacity",
+                willChange: blurAmount > 0 ? "transform, filter, opacity" : "transform, opacity",
               }
             : undefined
         }

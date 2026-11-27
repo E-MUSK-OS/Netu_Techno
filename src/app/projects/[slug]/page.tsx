@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
@@ -218,7 +217,7 @@ async function CaseStudyContent({
 
           {/* Title & Subtitle */}
           <div className="space-y-4">
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#273138] leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-[#273138] leading-[1.12]">
               {project.title}
             </h1>
             <p className="text-lg sm:text-2xl text-[#8C6D15] font-semibold leading-relaxed">
@@ -318,41 +317,6 @@ async function CaseStudyContent({
       {/* Main Body Content */}
       <main className="py-16 lg:py-24 bg-[#EFEBE1]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-          {/* Platform Interface Preview */}
-          {project.image && (
-            <section className="card-luxury rounded-3xl p-4 sm:p-6 lg:p-8 card-hairline-gold overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#DFD9CD] text-xs font-mono text-slate-500">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
-                  <span className="ml-2 font-semibold text-[#273138]">{project.title} — Production Platform Preview</span>
-                </div>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#8C6D15] hover:text-[#5F4909] font-semibold"
-                  >
-                    <span>Visit Live Site</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-              <div className="relative rounded-2xl overflow-hidden border border-[#DFD9CD] bg-[#10161E] aspect-video">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} — Production Platform Screenshot Preview`}
-                  width={1200}
-                  height={675}
-                  className="w-full h-full object-cover"
-                  priority
-                />
-              </div>
-            </section>
-          )}
-
           {/* Executive Overview & Problem Statement Cards */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left: Executive Overview */}

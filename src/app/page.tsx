@@ -10,7 +10,6 @@ import { FeaturedProjects } from "@/components/home/FeaturedProjects";
 import { ProcessSection } from "@/components/home/ProcessSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/shared/CTASection";
-import { ScrollDepthSection } from "@/components/shared/Motion";
 
 import { siteConfig } from "@/config/site";
 
@@ -125,50 +124,30 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <ScrollDepthSection isFirst>
-        <Hero />
-      </ScrollDepthSection>
+      <Hero />
 
-      <ScrollDepthSection>
-        <ProblemSection />
-      </ScrollDepthSection>
+      <ProblemSection />
 
-      <ScrollDepthSection>
-        <ServicesSection />
-      </ScrollDepthSection>
+      <ServicesSection />
 
-      <ScrollDepthSection>
-        <SolutionPlanner />
-      </ScrollDepthSection>
+      <SolutionPlanner />
 
-      <ScrollDepthSection>
-        <WhyUsSection />
-      </ScrollDepthSection>
+      <WhyUsSection />
 
-      <ScrollDepthSection>
-        <TechStackSection />
-      </ScrollDepthSection>
+      <TechStackSection />
 
-      <ScrollDepthSection>
-        <FeaturedProjects />
-      </ScrollDepthSection>
+      <FeaturedProjects />
 
-      <ScrollDepthSection>
-        <ProcessSection />
-      </ScrollDepthSection>
+      <ProcessSection />
 
-      <ScrollDepthSection>
-        <TestimonialsSection />
-      </ScrollDepthSection>
+      <TestimonialsSection />
 
-      <ScrollDepthSection isLast>
-        <CTASection
-          headline="Have a Business Challenge in Mind?"
-          description="Tell us what you want to build, automate, integrate, or improve. Netu Techno (Netutechno) engineers will evaluate your requirements and craft a practical technical solution."
-          primaryButtonText="Start a Project Discussion"
-          primaryButtonHref="/contact"
-        />
-      </ScrollDepthSection>
+      <CTASection
+        headline="Have a Business Challenge in Mind?"
+        description="Tell us what you want to build, automate, integrate, or improve. Netu Techno (Netutechno) engineers will evaluate your requirements and craft a practical technical solution."
+        primaryButtonText="Start a Project Discussion"
+        primaryButtonHref="/contact"
+      />
     </>
   );
 }

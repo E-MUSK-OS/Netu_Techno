@@ -165,29 +165,42 @@ export function Header() {
     </div>
 
       {/* Mobile Drawer Overlay */}
-      {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 md:hidden animate-in fade-in duration-200"
-          onClick={closeMobileMenu}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Mobile Menu Panel */}
       <div
         className={cn(
-          "absolute top-full left-0 right-0 bg-[#EFEBE1] border-b border-[#DFD9CD] p-5 sm:p-6 z-40 shadow-2xl md:hidden transition-all duration-200 ease-in-out max-h-[calc(100dvh-100%)] overflow-y-auto overscroll-contain",
-          mobileMenuOpen ? "block" : "hidden"
+          "fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 md:hidden transition-opacity duration-300",
+          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        )}
+        onClick={closeMobileMenu}
+        aria-hidden="true"
+      />
+
+      {/* Mobile Right-Side Slide-Out Drawer */}
+      <div
+        className={cn(
+          "fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-[#EFEBE1] border-l border-[#DFD9CD] p-5 sm:p-6 z-[60] shadow-2xl md:hidden flex flex-col justify-between overflow-y-auto overscroll-contain transition-transform duration-300 ease-out",
+          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         )}
         id="mobile-navigation"
+        aria-hidden={!mobileMenuOpen}
       >
-        <div className="mb-4 pb-3 border-b border-[#DFD9CD] flex items-center justify-between text-sm text-slate-600">
-          <span className="font-semibold uppercase tracking-wider text-[#273138]">Navigation</span>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/80 text-emerald-800 border border-[#DFD9CD]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Engineering Guild Online</span>
+        <div>
+          <div className="mb-5 pb-3.5 border-b border-[#DFD9CD] flex items-center justify-between text-sm text-slate-600">
+            <div className="flex items-center gap-2.5">
+              <span className="font-semibold uppercase tracking-wider text-[#273138]">Navigation</span>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/80 text-emerald-800 border border-[#DFD9CD]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span>Online</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={closeMobileMenu}
+              className="p-1.5 rounded-lg text-slate-600 hover:bg-[#E5DFCF] hover:text-[#273138] transition-colors"
+              aria-label="Close navigation menu"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
-        </div>
 
         <nav className="flex flex-col space-y-2">
           {siteConfig.navigation.map((item) => {
@@ -223,6 +236,7 @@ export function Header() {
             );
           })}
         </nav>
+        </div>
 
         <div className="pt-6 mt-4 border-t border-[#DFD9CD] flex flex-col gap-3">
           <Button

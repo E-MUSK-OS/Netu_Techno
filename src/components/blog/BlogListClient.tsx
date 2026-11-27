@@ -4,7 +4,24 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { BlogPost, blogCategories } from "@/config/blogs";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/shared/Motion";
-import { Search, Clock, ArrowRight, Tag, BookOpen, Sparkles, Calendar, Layers } from "lucide-react";
+import { CustomSelect, SelectOption } from "@/components/shared/CustomSelect";
+import {
+  Search,
+  Clock,
+  ArrowRight,
+  Tag,
+  BookOpen,
+  Sparkles,
+  Calendar,
+  Layers,
+  LayoutGrid,
+  BrainCircuit,
+  Globe,
+  Cloud,
+  Database,
+  ShieldCheck,
+  Workflow,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface BlogListClientProps {
@@ -35,6 +52,26 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
   const featuredPost = useMemo(() => {
     return initialPosts.find((p) => p.featured) || initialPosts[0];
   }, [initialPosts]);
+
+  // Category options with tailored icons for mobile dropdown
+  const categoryOptions: SelectOption[] = useMemo(() => {
+    const categoryIcons: Record<string, React.ReactNode> = {
+      All: <LayoutGrid className="w-4 h-4" />,
+      "Artificial Intelligence": <BrainCircuit className="w-4 h-4" />,
+      "Web Engineering": <Globe className="w-4 h-4" />,
+      "Software Architecture": <Layers className="w-4 h-4" />,
+      "Cloud & DevOps": <Cloud className="w-4 h-4" />,
+      "Database Engineering": <Database className="w-4 h-4" />,
+      "Cybersecurity & APIs": <ShieldCheck className="w-4 h-4" />,
+      "Enterprise Automation": <Workflow className="w-4 h-4" />,
+    };
+
+    return blogCategories.map((category) => ({
+      value: category,
+      label: category,
+      icon: categoryIcons[category] ?? <Tag className="w-4 h-4" />,
+    }));
+  }, []);
 
   return (
     <div className="space-y-12 sm:space-y-16">
@@ -67,8 +104,22 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
           </div>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 scrollbar-none px-2">
+        {/* Mobile / Small Screen Category Dropdown */}
+        <div className="md:hidden max-w-2xl mx-auto">
+          <label htmlFor="blog-category-select" className="sr-only">
+            Filter articles by category
+          </label>
+          <CustomSelect
+            id="blog-category-select"
+            value={selectedCategory}
+            onChange={setSelectedCategory}
+            options={categoryOptions}
+            placeholder="All Categories"
+          />
+        </div>
+
+        {/* Desktop Category Filter Pills */}
+        <div className="hidden md:flex items-center justify-center flex-wrap gap-2 pb-2 px-2">
           {blogCategories.map((category) => {
             const isActive = selectedCategory === category;
             return (

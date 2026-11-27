@@ -71,23 +71,23 @@ export const featuredProjects: ProjectItem[] = [
   {
     id: "orderos",
     slug: "orderos",
-    title: "OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
-    name: "OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
+    title: "Netu OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
+    name: "Netu OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
     subtitle:
       "Unified Marketplace Sync, Multi-Warehouse WMS, Video Packing Verification, API Gateway & Accounting Engine",
     category: "Enterprise ERP & WMS",
     industry: "High-Volume Multi-Channel Retail & Logistics",
     client: "Confidential High-Volume Multi-Channel Brand & Logistics Seller",
-    timeline: "Production Deployment (Enterprise Scale)",
-    status: "Live & Active Production",
+    timeline: "In Active Development (Enterprise Scale)",
+    status: "In Development",
     featured: true,
     isInternalDemo: false,
     badgeText: "Flagship Enterprise Case Study",
-    liveUrl: "https://chakudee.com",
+    liveUrl: "https://netuorderos.io/",
     shortDescription:
       "An end-to-end enterprise e-commerce order management, multi-warehouse inventory, accounting ledger, API integration gateway, and fulfillment automation platform built for high-volume multi-channel sellers.",
     fullOverview:
-      "OrderOS is an enterprise-grade multi-channel e-commerce order management, multi-warehouse inventory, double-entry accounting ledger, and fulfillment automation platform engineered for high-volume brand operators. Architected to eliminate fractured data silos between marketplaces (Amazon SP-API, Myntra, custom webstores) and on-the-ground warehouse operations, OrderOS unifies real-time order ingestion, multi-location variant matrices, automated video packing verification (VMS), thermal label printing hardware integration (PrintBridge), double-entry party ledgers, event-driven workflow state orchestration, and resilient API gateway middleware under a single, highly resilient software architecture.",
+      "Netu OrderOS is an enterprise-grade multi-channel e-commerce order management, multi-warehouse inventory, double-entry accounting ledger, and fulfillment automation platform engineered for high-volume brand operators. Architected to eliminate fractured data silos between marketplaces (Amazon SP-API, Myntra, custom webstores) and on-the-ground warehouse operations, Netu OrderOS unifies real-time order ingestion, multi-location variant matrices, automated video packing verification (VMS), thermal label printing hardware integration (PrintBridge), double-entry party ledgers, event-driven workflow state orchestration, and resilient API gateway middleware under a single, highly resilient software architecture.",
     businessChallenge:
       "High-volume multi-channel sellers struggle with fragmented order sync delays, stock discrepancies across regional warehouses, packing dispute fraud, manual spreadsheet coordination, incompatible third-party API schemas, and disconnected accounting ledgers causing costly fulfillment errors and administrative friction.",
     solutionDelivered:
@@ -440,7 +440,7 @@ export const featuredProjects: ProjectItem[] = [
     interfaceMockup: {
       type: "dashboard",
       accentColor: "#C59B27",
-      headline: "OrderOS Central Fulfillment & Inventory Live Telemetry",
+      headline: "Netu OrderOS Central Fulfillment & Inventory Live Telemetry",
       statMetric: "100k+ Orders / mo",
       statLabel: "Automated Fulfillment with VMS & PrintBridge Sync",
       metrics: [
@@ -465,7 +465,7 @@ export const featuredProjects: ProjectItem[] = [
     client: "Own Product",
     year: "2026",
     timeline: "2026 Production Deployment",
-    status: "Live & Active Production",
+    status: "Production",
     featured: true,
     isInternalDemo: false,
     badgeText: "Consumer Platform & Admin Ecosystem",
@@ -789,6 +789,336 @@ export const featuredProjects: ProjectItem[] = [
         { label: "Dispute Chat", value: "Socket.IO Real-Time" },
         { label: "Admin Hierarchy", value: "Granular RBAC Modules" },
         { label: "Platform Uptime", value: "99.9% Vercel Cloud" },
+      ],
+    },
+  },
+  {
+    id: "whatsmsg",
+    slug: "whatsmsg",
+    title: "WhatsMsg — Official Meta WhatsApp Campaign Platform",
+    name: "WhatsMsg — Official Meta WhatsApp Campaign Platform",
+    subtitle:
+      "Official Meta Cloud API SaaS, Named Contact Sheets, Rich Media Templates, BullMQ Broadcast Queues & Live Webhooks",
+    category: "SaaS & Messaging Infrastructure",
+    industry: "Business Messaging & Marketing Automation",
+    client: "Own Product",
+    year: "2026",
+    timeline: "In Active Development (2026 Beta)",
+    status: "In Development",
+    featured: true,
+    isInternalDemo: false,
+    badgeText: "Official Business Cloud SaaS",
+    liveUrl: "https://netutechno.tech/",
+    operatingSystem: "Web Cloud SaaS (Next.js, BullMQ, Meta Cloud API)",
+    shortDescription:
+      "A production-grade WhatsApp bulk messaging SaaS powered by the official Meta Cloud API—enabling businesses to organize E.164-sanitized contact sheets, design approved rich templates, and broadcast campaigns with real-time webhook delivery tracking.",
+    fullOverview:
+      "WhatsMsg is an official Meta WhatsApp Cloud API SaaS platform engineered to eliminate the account-ban risks of unofficial WhatsApp Web scrapers and QR-code automation tools. Businesses can import contacts via Excel, CSV, or PDF into dedicated, server-paginated contact sheets with automatic E.164 global phone sanitization and smart duplicate replacement. Campaigns are composed using approved image, PDF catalog, or text templates with dynamic personalization variables, dispatched asynchronously through BullMQ background queues with zero browser timeouts, and tracked in real time via verifiable Meta delivery and read webhooks.",
+    businessChallenge:
+      "Businesses running WhatsApp outreach frequently suffer from sudden number bans caused by unofficial browser scrapers, messy unformatted contact spreadsheets with duplicate records, browser timeouts during large broadcasts, and unreliable delivery metrics.",
+    solutionDelivered:
+      "Built a multi-tenant Next.js Cloud SaaS integrated directly with the official Meta WhatsApp Cloud API. Implemented automated Excel/CSV/PDF contact parsing with E.164 normalization and smart per-sheet duplicate replacement, real-time template previews with dynamic variables, controlled BullMQ background batch queuing, and live Meta webhook listeners for Queued, Sent, Delivered, Read, and Failed receipts.",
+    problemStatement: [
+      "Unofficial Scraper & QR Automation Bans: Relying on unofficial WhatsApp Web automation exposes business phone numbers to permanent platform bans and unreliable session disconnects.",
+      "Unstructured Contact Lists & Duplicate Records: Uploading raw Excel, CSV, or PDF contact lists without E.164 normalization or per-sheet deduplication causes failed sends and repeated outreach.",
+      "Browser Timeouts on Bulk Broadcasts: Sending campaigns to thousands of recipients synchronously from the client interface triggers request timeouts and dropped messages.",
+      "Lack of Verifiable Delivery Telemetry: Many bulk tools display fabricated counters rather than authentic Sent, Delivered, Read, and Failed statuses from Meta callbacks.",
+    ],
+    keyOutcomes: [
+      "100% ban-free campaign delivery via Official Meta Cloud API infrastructure (zero unofficial scrapers)",
+      "99.9% delivery SLA with real-time Meta webhook receipts (Queued, Sent, Delivered, Read, Failed)",
+      "Zero-timeout sheet-wide broadcasts powered by controlled BullMQ background queue batching",
+      "Automated Excel, CSV & PDF contact parsing with E.164 sanitization and smart duplicate replacement",
+      "Server-side paginated contact sheets (10 records/page) with end-to-end multi-tenant isolation",
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Meta Cloud API",
+      "BullMQ",
+      "Webhooks",
+      "E.164 Sanitization",
+      "Excel / CSV / PDF Parser",
+    ],
+    keyMetrics: [
+      {
+        label: "Delivery SLA",
+        value: "99.9% Delivery",
+        description: "Official Meta Cloud API infrastructure with live webhook receipts",
+      },
+      {
+        label: "Queue Engine",
+        value: "BullMQ Batches",
+        description: "Zero browser timeouts on sheet-wide bulk campaign broadcasts",
+      },
+      {
+        label: "Compliance",
+        value: "Zero Number Bans",
+        description: "Approved rich templates with no unofficial WhatsApp Web scrapers",
+      },
+      {
+        label: "Data Hygiene",
+        value: "E.164 + Dedup",
+        description: "Global phone sanitization and smart per-sheet duplicate replacement",
+      },
+    ],
+    architectureOverview: {
+      frontend:
+        "Next.js App Router with React, TypeScript, and Tailwind CSS delivering a dark-themed SaaS portal, real-time template previewer with {{name}} variable interpolation, and server-side paginated contact sheets.",
+      backend:
+        "BullMQ background queue workers dispatching controlled campaign batches alongside official Meta Cloud API webhook handlers for verifiable delivery and read status updates.",
+      database:
+        "End-to-end tenant-isolated data layer storing named contact sheets, normalized E.164 phone records, approved templates, and verifiable Meta callback logs.",
+      realtimeAndHardware:
+        "Real-time Meta webhook ingestion pipeline tracking Queued, Sent, Delivered, Read, and Failed states with zero fabricated counters.",
+    },
+    coreModules: [
+      {
+        id: "module-contact-sheets-e164",
+        moduleNumber: "01",
+        title: "Named Contact Sheets & E.164 Sanitization",
+        technicalComponents: ["contactSheets", "excelCsvPdfParser", "e164Normalizer", "smartDedup"],
+        description:
+          "Dedicated contact list management with automated file parsing, global phone formatting, and smart duplicate handling.",
+        features: [
+          "Upload Excel, CSV, or PDF files to automatically parse and store mobile numbers with zero data loss",
+          "Global E.164 phone number sanitization ensuring Meta Cloud API formatting compliance",
+          "Smart duplicate replacement updating matching numbers within the same sheet while preserving cross-sheet records",
+          "Server-side pagination (10 records per page) for lag-free browsing across large contact lists",
+        ],
+      },
+      {
+        id: "module-rich-templates",
+        moduleNumber: "02",
+        title: "Image, PDF & Text Template Builder",
+        technicalComponents: ["metaTemplateSync", "mediaAttachments", "variablePreview"],
+        description:
+          "Official Meta-approved message template composer supporting rich media attachments and dynamic personalization.",
+        features: [
+          "Supports image attachments, PDF product catalogs, and plain text campaign templates",
+          "Real-time message preview with dynamic personalization variables such as {{name}}",
+          "Direct alignment with official Meta Cloud API template approval guidelines",
+        ],
+      },
+      {
+        id: "module-bullmq-broadcasts",
+        moduleNumber: "03",
+        title: "BullMQ Sheet-Wide Broadcast Engine",
+        technicalComponents: ["bullmqWorker", "batchDispatcher", "rateController"],
+        description:
+          "Asynchronous campaign execution engine built to process large contact sheets without browser timeouts.",
+        features: [
+          "Single-click targeting for an entire contact sheet or all contacts with pre-launch recipient verification",
+          "Controlled batch delivery via BullMQ background queues preventing API throttling and UI freezes",
+          "Sample message preview and recipient count validation before campaign dispatch",
+        ],
+      },
+      {
+        id: "module-webhook-delivery-reports",
+        moduleNumber: "04",
+        title: "Real-Time Meta Webhook Delivery Reports",
+        technicalComponents: ["metaWebhooks", "statusTracker", "tenantIsolation"],
+        description:
+          "Verifiable campaign telemetry powered exclusively by official Meta Cloud API status callbacks.",
+        features: [
+          "Live status tracking across Queued, Sent, Delivered, Read, and Failed message states",
+          "Zero fabricated counters—every metric is backed by authentic Meta webhook callbacks",
+          "End-to-end tenant isolation separating client accounts, templates, and campaign analytics",
+        ],
+      },
+    ],
+    interfaceMockup: {
+      type: "pipeline",
+      accentColor: "#25D366",
+      headline: "WhatsMsg Official Meta Cloud API & BullMQ Telemetry",
+      statMetric: "99.9% Delivery",
+      statLabel: "Official Meta Webhooks & Zero-Timeout Queue Engine",
+      metrics: [
+        { label: "Infrastructure", value: "Official Meta Cloud API" },
+        { label: "Queue Engine", value: "BullMQ Batch Worker" },
+        { label: "Ban Risk", value: "Zero Scraper Bans" },
+        { label: "Contact Import", value: "Excel, CSV & PDF" },
+        { label: "Phone Format", value: "E.164 Normalized" },
+        { label: "Delivery Telemetry", value: "Live Meta Webhooks" },
+      ],
+    },
+  },
+  {
+    id: "hros",
+    slug: "hros",
+    title: "HROS — Team Workspace, HR Operations & Task Management",
+    name: "HROS — Team Workspace, HR Operations & Task Management",
+    subtitle:
+      "WhatsApp-Grade WebSocket Team Chat, Visual Kanban Boards, Automated Leave Lifecycle, RBAC Org Hierarchy & Sovereign Audit Trail",
+    category: "Enterprise HR & Workplace OS",
+    industry: "Enterprise Team Collaboration & HR Operations",
+    client: "Own Product",
+    year: "2026",
+    timeline: "2026 Production Deployment",
+    status: "In Development",
+    featured: true,
+    isInternalDemo: false,
+    badgeText: "Premier Workplace OS & HR Platform",
+    liveUrl: "https://hros-frontend.vercel.app/",
+    operatingSystem: "Web Cloud SaaS (Next.js 14, WebSocket, PostgreSQL)",
+    shortDescription:
+      "An all-in-one enterprise Team Workspace, HR Operations & Task Management platform unifying real-time WhatsApp-grade team chat, drag-and-drop Kanban sprint boards, automated leave workflows, org hierarchy, and sovereign audit compliance.",
+    fullOverview:
+      "HROS (Human Resources & Operations Operating System) is a unified workplace operating system engineered by Netu Techno to replace fragmented SaaS subscriptions (chat, sprint tracking, leave spreadsheets, and org charts) with one cohesive platform. Built on Next.js 14, TypeScript, WebSockets, and PostgreSQL, HROS delivers sub-20ms WhatsApp-grade team messaging with voice notes and audit-preserved soft-deletions, interactive React DnD + Zustand Kanban pipelines, 30-second automated leave applications with one-click manager approvals, multi-tier RBAC department hierarchies, company-wide broadcast pinboards, and an append-only AES-256 sovereign audit trail.",
+    businessChallenge:
+      "Modern organizations lose velocity to fragmented tooling—teams chase leave approvals across email spreadsheets, scatter critical project context across consumer chat apps without security boundaries, and lack immutable forensic audit trails for sensitive role changes or deleted messages.",
+    solutionDelivered:
+      "Engineered a unified multi-tenant workplace OS featuring ultra-low-latency (<20ms) WebSocket team chat with voice notes and immutable soft-delete preservation, fluid React DnD Kanban sprint boards with Zustand state management, an automated event-driven leave quota engine, multi-tier RBAC org charts, priority company broadcast pinboards, and an append-only AES-256 sovereign audit log.",
+    problemStatement: [
+      "Manual Leave Tracking & Spreadsheets: Chasing managers across email threads and manually reconciling leave quotas and public holidays creates operational friction and balance disputes.",
+      "Disconnected Communication Silos: Critical sprint deliverables and team discussions scattered across consumer messaging apps lack department-gated security boundaries and task context.",
+      "Compliance & Audit Blindspots: Organizations unable to verify who modified tasks, escalated admin privileges, or deleted messages face severe security and compliance vulnerabilities.",
+    ],
+    keyOutcomes: [
+      "Sub-20ms WebSocket team chat latency with voice notes, rich media, emoji reactions, and audit-grade soft-deletions",
+      "60-second workspace onboarding with multi-tier RBAC boundaries and structured department org hierarchies",
+      "30-second leave applications with one-click manager approvals and automatic public holiday quota deduction",
+      "Cryptographically immutable append-only AES-256 audit trail capturing millisecond timestamps and actor IDs",
+      "Fluid React DnD + Zustand Kanban sprint boards and company broadcast pinboards with read-receipt tracking",
+    ],
+    techStack: [
+      "Next.js 14",
+      "TypeScript",
+      "WebSocket",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "React DnD",
+      "Zustand",
+      "RBAC Engine",
+      "AES-256",
+    ],
+    keyMetrics: [
+      {
+        label: "WebSocket Latency",
+        value: "< 20ms",
+        description: "Real-time WhatsApp-grade streaming with zero layout shift",
+      },
+      {
+        label: "Leave Workflows",
+        value: "30s Apply",
+        description: "One-click manager approvals and automated quota balances",
+      },
+      {
+        label: "Workspace Setup",
+        value: "60 Seconds",
+        description: "Instant org registration with departments, quotas, and RBAC",
+      },
+      {
+        label: "Audit Integrity",
+        value: "AES-256 Logs",
+        description: "Append-only sovereign audit trail preserving soft-deletions",
+      },
+    ],
+    architectureOverview: {
+      frontend:
+        "Next.js 14 (App Router) with TypeScript, Tailwind CSS, React DnD for fluid drag-and-drop Kanban pipelines, and Zustand for predictable client state management across dark and light themes.",
+      backend:
+        "Persistent bidirectional WebSocket engine for sub-20ms team chat, audio voice note streaming, event-driven leave approval triggers, and multi-tier RBAC authorization.",
+      database:
+        "PostgreSQL with relational schemas for workspaces, department org trees, Kanban tasks, leave quotas, broadcast read receipts, and append-only AES-256 audit logs.",
+      realtimeAndHardware:
+        "Ultra-low-latency WebSocket channels powering live typing indicators, message quotes, emoji reactions, voice note playback, and priority company broadcast alerts.",
+    },
+    coreModules: [
+      {
+        id: "module-hros-team-chat",
+        moduleNumber: "01",
+        title: "WhatsApp-Grade Team Chat & Voice Notes",
+        technicalComponents: ["websocketStream", "voiceNotes", "softDeleteAudit", "mediaPipeline"],
+        description:
+          "Real-time WebSocket team messaging engineered for sub-20ms delivery with department-gated channels and audit-grade deletion preservation.",
+        features: [
+          "Persistent WebSocket bidirectional channels, direct messaging, typing indicators, quotes, and emoji reactions",
+          "One-click audio voice note recording, instant playback, and drag-and-drop rich media sharing",
+          "Sovereign soft-delete preservation retaining original content in immutable audit logs",
+        ],
+      },
+      {
+        id: "module-hros-kanban-boards",
+        moduleNumber: "02",
+        title: "Interactive Kanban Sprint & Task Pipelines",
+        technicalComponents: ["reactDnd", "zustandStore", "priorityTags", "workloadBalancer"],
+        description:
+          "Visual drag-and-drop project tracking boards with priority tagging, milestone deadlines, and assignee workload balancing.",
+        features: [
+          "Fluid React DnD drag-and-drop task pipelines synchronized via Zustand and PostgreSQL",
+          "Priority tagging, milestone deadline tracking, and real-time team velocity visibility",
+          "Assignee workload balancing across engineering, design, marketing, and sales departments",
+        ],
+      },
+      {
+        id: "module-hros-leave-management",
+        moduleNumber: "03",
+        title: "Automated Leave & Time-Off Engine",
+        technicalComponents: ["leaveLifecycle", "quotaEngine", "managerApprovals", "holidayCalendar"],
+        description:
+          "Frictionless 30-second leave applications with one-click manager approvals, team absence calendars, and automated quota deductions.",
+        features: [
+          "Multi-tier one-click manager approval workflows with instant status notifications",
+          "Real-time leave balance calculations with automatic public holiday deduction",
+          "Shared team absence calendar preventing sprint and operational scheduling conflicts",
+        ],
+      },
+      {
+        id: "module-hros-org-rbac",
+        moduleNumber: "04",
+        title: "Department Org Hierarchy & RBAC",
+        technicalComponents: ["orgTree", "rbacEngine", "departmentManagers", "teamDirectory"],
+        description:
+          "Structured organization charts, department manager assignments, and multi-tier Role-Based Access Control boundaries.",
+        features: [
+          "Visual organization tree mapping departments, reporting lines, and team directories",
+          "Granular multi-tier RBAC boundaries and manager approval delegations",
+          "Fast employee onboarding via workspace invite links and organization codes",
+        ],
+      },
+      {
+        id: "module-hros-broadcasts",
+        moduleNumber: "05",
+        title: "Company Broadcasts & Pinboard",
+        technicalComponents: ["priorityBanners", "expiryScheduler", "readReceipts"],
+        description:
+          "Centralized company announcement hub with priority alert banners, scheduled expirations, and read-receipt confirmation tracking.",
+        features: [
+          "Priority alert banners for urgent organization-wide communications",
+          "Rich media announcements with automated expiry schedules",
+          "Read confirmation tracking verifying employee acknowledgement",
+        ],
+      },
+      {
+        id: "module-hros-sovereign-audit",
+        moduleNumber: "06",
+        title: "Sovereign Audit Trail & Immutable Logs",
+        technicalComponents: ["appendOnlyLog", "aes256Vault", "forensicAttribution"],
+        description:
+          "Enterprise compliance vault tracking every message deletion, role escalation, task change, and administrative override.",
+        features: [
+          "Cryptographically immutable append-only AES-256 audit log storage",
+          "Exact millisecond timestamps and actor ID attribution for every sensitive event",
+          "Full forensic visibility into soft-deleted messages and privilege escalations",
+        ],
+      },
+    ],
+    interfaceMockup: {
+      type: "dashboard",
+      accentColor: "#3B82F6",
+      headline: "HROS v2.4 Unified Workplace OS & HR Operations Telemetry",
+      statMetric: "< 20ms Sync",
+      statLabel: "WebSocket Chat, Kanban Pipelines & Sovereign Audit",
+      metrics: [
+        { label: "Chat Latency", value: "< 20ms WebSocket" },
+        { label: "Workspace Setup", value: "60-Second Onboarding" },
+        { label: "Leave Approvals", value: "1-Click Manager Flow" },
+        { label: "Kanban Engine", value: "React DnD + Zustand" },
+        { label: "Access Control", value: "Multi-Tier RBAC" },
+        { label: "Audit Compliance", value: "AES-256 Append-Only" },
       ],
     },
   },

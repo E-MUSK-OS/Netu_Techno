@@ -3,7 +3,6 @@ import { siteConfig } from "@/config/site";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { CTASection } from "@/components/shared/CTASection";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "@/components/shared/Motion";
-import { ScrollDepthSection } from "@/components/shared/Motion";
 import {
   Compass,
   Layers,
@@ -142,8 +141,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutStructuredData) }}
       />
       {/* Hero Section */}
-      <ScrollDepthSection isFirst>
-        <section className="bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-16 pb-20 border-b border-[#DFD9CD]">
+      <section className="bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-16 pb-20 border-b border-[#DFD9CD]">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               badge="About Netu Techno (Netutechno)"
@@ -159,11 +157,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </ScrollDepthSection>
 
       {/* Mission & Vision Section */}
-      <ScrollDepthSection>
-        <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
+      <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
               {/* Our Mission */}
@@ -218,11 +214,9 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-      </ScrollDepthSection>
 
       {/* Engineering Principles */}
-      <ScrollDepthSection>
-        <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
+      <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               badge="Core Philosophy"
@@ -267,11 +261,9 @@ export default function AboutPage() {
             </FadeInStagger>
           </div>
         </section>
-      </ScrollDepthSection>
 
       {/* Team & Leadership */}
-      <ScrollDepthSection>
-        <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
+      <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               badge="Leadership & Expertise"
@@ -306,11 +298,9 @@ export default function AboutPage() {
             </FadeIn>
           </div>
         </section>
-      </ScrollDepthSection>
 
       {/* Trust & Technical Expertise */}
-      <ScrollDepthSection>
-        <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
+      <section className="py-16 lg:py-24 bg-[#EFEBE1] border-b border-[#DFD9CD]">
           <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               badge="Commitment to Integrity"
@@ -378,17 +368,14 @@ export default function AboutPage() {
             </FadeInStagger>
           </div>
         </section>
-      </ScrollDepthSection>
 
       {/* CTA */}
-      <ScrollDepthSection isLast>
-        <CTASection
-          headline="Let's Solve the Right Problem First."
-          description="Schedule a technical discussion with Netu Techno (Netutechno) engineering leads to explore your business requirements, architecture options, and feasibility."
-          primaryButtonText="Talk to Our Team"
-          primaryButtonHref="/contact"
-        />
-      </ScrollDepthSection>
+      <CTASection
+        headline="Let's Solve the Right Problem First."
+        description="Schedule a technical discussion with Netu Techno (Netutechno) engineering leads to explore your business requirements, architecture options, and feasibility."
+        primaryButtonText="Talk to Our Team"
+        primaryButtonHref="/contact"
+      />
     </>
   );
 }
