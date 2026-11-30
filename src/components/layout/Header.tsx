@@ -95,7 +95,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden md:flex items-center gap-1.5 lg:gap-2.5"
+            className="hidden lg:flex items-center gap-1 xl:gap-2"
           >
             {siteConfig.navigation.map((item) => {
               const isActive =
@@ -109,7 +109,7 @@ export function Header() {
                   href={item.href}
                   onClick={handleNavClick}
                   className={cn(
-                    "px-4 py-2 rounded-lg text-sm transition-all duration-150 relative",
+                    "px-3 xl:px-4 py-2 rounded-lg text-sm transition-all duration-150 relative whitespace-nowrap",
                     isActive
                       ? "text-[#273138] font-bold bg-[#E6E0D0]/80 shadow-2xs"
                       : "text-slate-700 font-medium hover:text-[#273138] hover:bg-[#EAE4D6]/60"
@@ -118,7 +118,7 @@ export function Header() {
                 >
                   {item.title}
                   {isActive && (
-                    <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-[#C59B27] rounded-full" />
+                    <span className="absolute bottom-1 left-3 xl:left-4 right-3 xl:right-4 h-[2px] bg-[#C59B27] rounded-full" />
                   )}
                 </Link>
               );
@@ -126,8 +126,8 @@ export function Header() {
           </nav>
 
           {/* Desktop CTA Action & Status */}
-          <div className="hidden md:flex items-center gap-3.5">
-            <div className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/70 text-slate-700 border border-[#DFD9CD] shadow-2xs">
+          <div className="hidden lg:flex items-center gap-3.5">
+            <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/70 text-slate-700 border border-[#DFD9CD] shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Accepting New Inquiries</span>
             </div>
@@ -144,8 +144,8 @@ export function Header() {
             </Button>
           </div>
 
-          {/* Mobile Menu Hamburger Button */}
-          <div className="flex md:hidden">
+          {/* Mobile / Tablet Menu Hamburger Button */}
+          <div className="flex lg:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -167,7 +167,7 @@ export function Header() {
       {/* Mobile Drawer Overlay */}
       <div
         className={cn(
-          "fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 md:hidden transition-opacity duration-300",
+          "fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-50 lg:hidden transition-opacity duration-300",
           mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
         onClick={closeMobileMenu}
@@ -177,7 +177,7 @@ export function Header() {
       {/* Mobile Right-Side Slide-Out Drawer */}
       <div
         className={cn(
-          "fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-[#EFEBE1] border-l border-[#DFD9CD] p-5 sm:p-6 z-[60] shadow-2xl md:hidden flex flex-col justify-between overflow-y-auto overscroll-contain transition-transform duration-300 ease-out",
+          "fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-[#EFEBE1] border-l border-[#DFD9CD] p-5 sm:p-6 z-[60] shadow-2xl lg:hidden flex flex-col justify-between overflow-y-auto overscroll-contain transition-transform duration-300 ease-out",
           mobileMenuOpen ? "translate-x-0" : "translate-x-full"
         )}
         id="mobile-navigation"

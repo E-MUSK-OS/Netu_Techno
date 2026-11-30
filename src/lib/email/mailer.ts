@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 
 interface ContactLeadEmailPayload {
   fullName: string;
@@ -10,20 +10,86 @@ interface ContactLeadEmailPayload {
   submittedAt: string;
 }
 
+interface SmtpConfig {
+  isConfigured: boolean;
+  recipient: string;
+  sender: string;
+  transporter: Transporter | null;
+}
+
+function getSmtpConfig(senderLabel: string): SmtpConfig {
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_SECURE,
+    SMTP_USER,
+    SMTP_PASSWORD,
+    SMTP_PASS,
+    EMAIL_FROM,
+    MAIL_FROM,
+    EMAIL_TO,
+    MAIL_TO,
+    SMTP_SERVICE,
+  } = process.env;
+
+  const password = SMTP_PASSWORD || SMTP_PASS;
+  const recipient = EMAIL_TO || MAIL_TO || "netutechno@gmail.com";
+  const fromAddress = EMAIL_FROM || MAIL_FROM;
+  const sender = fromAddress
+    ? fromAddress.includes("<")
+      ? fromAddress
+      : `"${senderLabel}" <${fromAddress}>`
+    : `"${senderLabel}" <${SMTP_USER || "netutechno@gmail.com"}>`;
+
+  const isConfigured = Boolean((SMTP_HOST || SMTP_USER) && password);
+  if (!isConfigured) {
+    return { isConfigured: false, recipient, sender, transporter: null };
+  }
+
+  const isGmail =
+    SMTP_SERVICE?.toLowerCase() === "gmail" ||
+    SMTP_HOST?.toLowerCase().includes("gmail") ||
+    Boolean(SMTP_USER?.toLowerCase().includes("@gmail.com") && !SMTP_HOST);
+
+  const cleanPassword = password ? password.replace(/\s+/g, "").trim() : "";
+  const port = Number(SMTP_PORT) || 587;
+  const secure = SMTP_SECURE ? SMTP_SECURE.toLowerCase() === "true" : port === 465;
+
+  const transporter = nodemailer.createTransport(
+    isGmail
+      ? {
+          service: "gmail",
+          auth: {
+            user: SMTP_USER,
+            pass: cleanPassword,
+          },
+        }
+      : {
+          host: SMTP_HOST,
+          port,
+          secure,
+          auth: {
+            user: SMTP_USER,
+            pass: cleanPassword,
+          },
+        }
+  );
+
+  return { isConfigured: true, recipient, sender, transporter };
+}
+
 export async function sendContactNotification(payload: ContactLeadEmailPayload): Promise<{
   success: boolean;
   simulated?: boolean;
   messageId?: string;
   error?: string;
 }> {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM, EMAIL_TO, SMTP_SERVICE } = process.env;
+  const { isConfigured, recipient, sender, transporter } = getSmtpConfig("Netu Techno Contact Form");
 
-  const isSmtpConfigured = Boolean((SMTP_HOST || SMTP_USER) && SMTP_PASSWORD);
-
-  if (!isSmtpConfigured) {
+  if (!isConfigured || !transporter) {
     // Graceful dev/fallback mode: log operational event without exposing private details
     console.info(
-      `[Netu Techno Mailer] SMTP credentials not configured. Simulated email notification for lead from ${payload.workEmail.replace(/(.{2})(.*)(@.*)/, "$1***$3")} -> Target recipient: ${EMAIL_TO || "netutechno@gmail.com"}`
+      `[Netu Techno Mailer] SMTP credentials not configured. Simulated email notification for lead from ${payload.workEmail.replace(/(.{2})(.*)(@.*)/, "$1***$3")} -> Target recipient: ${recipient}`
     );
     return {
       success: true,
@@ -32,35 +98,6 @@ export async function sendContactNotification(payload: ContactLeadEmailPayload):
   }
 
   try {
-    const isGmail =
-      SMTP_SERVICE?.toLowerCase() === "gmail" ||
-      SMTP_HOST?.toLowerCase().includes("gmail") ||
-      Boolean(SMTP_USER?.toLowerCase().includes("@gmail.com") && !SMTP_HOST);
-
-    const cleanPassword = SMTP_PASSWORD ? SMTP_PASSWORD.replace(/\s+/g, "").trim() : "";
-
-    const transporter = nodemailer.createTransport(
-      isGmail
-        ? {
-            service: "gmail",
-            auth: {
-              user: SMTP_USER,
-              pass: cleanPassword,
-            },
-          }
-        : {
-            host: SMTP_HOST,
-            port: Number(SMTP_PORT) || 587,
-            secure: Number(SMTP_PORT) === 465,
-            auth: {
-              user: SMTP_USER,
-              pass: cleanPassword,
-            },
-          }
-    );
-
-    const recipient = EMAIL_TO || "netutechno@gmail.com";
-    const sender = EMAIL_FROM || `"Netu Techno Contact Form" <${SMTP_USER || "netutechno@gmail.com"}>`;
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #172033; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
@@ -146,11 +183,9 @@ export async function sendCareerApplicationNotification(payload: CareerApplicati
   messageId?: string;
   error?: string;
 }> {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM, EMAIL_TO, SMTP_SERVICE } = process.env;
-  const isSmtpConfigured = Boolean((SMTP_HOST || SMTP_USER) && SMTP_PASSWORD);
-  const recipient = EMAIL_TO || "netutechno@gmail.com";
+  const { isConfigured, recipient, sender, transporter } = getSmtpConfig("Netu Techno Careers");
 
-  if (!isSmtpConfigured) {
+  if (!isConfigured || !transporter) {
     console.info(
       `[Netu Techno Mailer] SMTP credentials not configured. Simulated career application for ${payload.roleTitle} from ${payload.email} -> Target recipient: ${recipient}`
     );
@@ -161,34 +196,6 @@ export async function sendCareerApplicationNotification(payload: CareerApplicati
   }
 
   try {
-    const isGmail =
-      SMTP_SERVICE?.toLowerCase() === "gmail" ||
-      SMTP_HOST?.toLowerCase().includes("gmail") ||
-      Boolean(SMTP_USER?.toLowerCase().includes("@gmail.com") && !SMTP_HOST);
-
-    const cleanPassword = SMTP_PASSWORD ? SMTP_PASSWORD.replace(/\s+/g, "").trim() : "";
-
-    const transporter = nodemailer.createTransport(
-      isGmail
-        ? {
-            service: "gmail",
-            auth: {
-              user: SMTP_USER,
-              pass: cleanPassword,
-            },
-          }
-        : {
-            host: SMTP_HOST,
-            port: Number(SMTP_PORT) || 587,
-            secure: Number(SMTP_PORT) === 465,
-            auth: {
-              user: SMTP_USER,
-              pass: cleanPassword,
-            },
-          }
-    );
-
-    const sender = EMAIL_FROM || `"Netu Techno Careers" <${SMTP_USER || "netutechno@gmail.com"}>`;
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #172033; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">

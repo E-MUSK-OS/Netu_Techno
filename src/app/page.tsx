@@ -1,14 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { ProblemSection } from "@/components/home/ProblemSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { SolutionPlanner } from "@/components/home/SolutionPlanner";
-import { WhyUsSection } from "@/components/home/WhyUsSection";
-import { TechStackSection } from "@/components/home/TechStackSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/shared/CTASection";
 
 import { siteConfig } from "@/config/site";
@@ -126,21 +120,9 @@ export default function HomePage() {
       />
       <Hero />
 
-      <ProblemSection />
-
       <ServicesSection />
 
-      <SolutionPlanner />
-
-      <WhyUsSection />
-
-      <TechStackSection />
-
       <FeaturedProjects />
-
-      <ProcessSection />
-
-      <TestimonialsSection />
 
       <CTASection
         headline="Have a Business Challenge in Mind?"

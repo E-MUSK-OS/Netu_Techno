@@ -40,7 +40,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-12 pb-20 lg:pt-20 lg:pb-32 border-b border-[#DFD9CD]">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-[#DFD9CD]">
       {/* Background grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -86,9 +86,9 @@ export function Hero() {
             {/* Description */}
             <motion.p
               variants={itemVariants}
-              className="text-lg sm:text-xl text-slate-700 leading-relaxed font-normal max-w-2xl"
+              className="text-base sm:text-lg text-slate-700 leading-relaxed font-normal max-w-2xl"
             >
-              <strong className="font-semibold text-[#181F28]">Netu Techno</strong> (also known as <strong className="font-semibold text-[#181F28]">Netutechno</strong>) is an IT and custom software development company based in Surat, Gujarat. We help businesses solve complex operational challenges and scale online revenue through custom software, intelligent automation, modern web platforms, and resilient digital architectures.
+              Based in Surat, Gujarat, <strong className="font-semibold text-[#181F28]">Netu Techno</strong> engineers custom web platforms, SaaS products, and workflow automation built around your business operations.
             </motion.p>
 
             {/* Supporting Text Card */}

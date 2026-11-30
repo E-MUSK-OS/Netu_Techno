@@ -41,11 +41,7 @@ const perkIcons: Record<string, React.ElementType> = {
 export function CareersClient() {
   const [selectedRole, setSelectedRole] = useState<CareerItem | null>(null);
   const [filter, setFilter] = useState<string>("all");
-  const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({
-    "frontend-developer": true,
-    "backend-developer": true,
-    "fullstack-developer": true,
-  });
+  const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({});
 
   // Modal form state
   const [mounted, setMounted] = useState(false);
@@ -177,7 +173,7 @@ export function CareersClient() {
     <>
       {/* Quick Metrics Strip */}
       <FadeIn direction="up">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3.5 sm:p-6 rounded-3xl bg-white border border-[#DFD9CD] shadow-sm mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-2xl bg-white border border-[#DFD9CD] shadow-sm mb-10">
           <div className="p-3 sm:p-4 rounded-2xl bg-[#FAF6EC] border border-[#E8DDBF]">
             <div className="text-xl sm:text-3xl font-extrabold text-[#273138]">3 Openings</div>
             <div className="text-[11px] sm:text-xs font-mono font-bold text-[#8C6D15] uppercase tracking-wider mt-1">
@@ -265,7 +261,7 @@ export function CareersClient() {
       </div>
 
       {/* Role Cards List */}
-      <div className="space-y-8 mb-24">
+      <div className="space-y-5 mb-14">
         {filteredRoles.map((role) => {
           const isExpanded = expandedRoles[role.id];
 
@@ -273,7 +269,7 @@ export function CareersClient() {
             <FadeIn key={role.id} direction="up">
               <div
                 id={role.slug}
-                className="card-luxury card-hairline-gold rounded-3xl p-6 sm:p-8 lg:p-10 transition-all duration-300 relative overflow-hidden"
+                className="card-luxury card-hairline-gold rounded-2xl p-5 sm:p-6 transition-all duration-300 relative overflow-hidden"
               >
                 {/* Top Corner Glow */}
                 <div className="absolute top-0 right-0 w-48 h-48 bg-[#C59B27]/5 rounded-bl-full pointer-events-none" />
