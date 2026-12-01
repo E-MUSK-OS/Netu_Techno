@@ -4,6 +4,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Button } from "@/components/shared/Button";
 import { CTASection } from "@/components/shared/CTASection";
 import { FadeIn } from "@/components/shared/Motion";
+import { ServicesJumpDropdown } from "@/components/services/ServicesJumpDropdown";
 import { siteConfig } from "@/config/site";
 import {
   Code2,
@@ -141,8 +142,11 @@ export default function ServicesPage() {
             titleAs="h1"
           />
 
-          {/* Jump Navigation Pills */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          {/* Mobile / Small Screen Service Jump Dropdown */}
+          <ServicesJumpDropdown />
+
+          {/* Desktop Jump Navigation Pills */}
+          <div className="hidden md:flex mt-8 flex-wrap items-center justify-center gap-2">
             {servicesData.map((service) => (
               <a
                 key={service.id}

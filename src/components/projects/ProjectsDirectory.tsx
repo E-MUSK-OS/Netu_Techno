@@ -4,7 +4,18 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { ProjectItem } from "@/config/projects";
 import { FadeIn } from "@/components/shared/Motion";
-import { ArrowRight, CheckCircle2, Layers, ExternalLink } from "lucide-react";
+import { CustomSelect, SelectOption } from "@/components/shared/CustomSelect";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Layers,
+  ExternalLink,
+  LayoutGrid,
+  Boxes,
+  ShoppingBag,
+  MessageSquare,
+  Users,
+} from "lucide-react";
 
 interface ProjectsDirectoryProps {
   projects: ProjectItem[];
@@ -18,6 +29,22 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
     return ["All", ...unique];
   }, [projects]);
 
+  const categoryOptions: SelectOption[] = useMemo(() => {
+    const categoryIcons: Record<string, React.ReactNode> = {
+      All: <LayoutGrid className="w-4 h-4" />,
+      "Enterprise ERP & WMS": <Boxes className="w-4 h-4" />,
+      "Web Application & E-Commerce": <ShoppingBag className="w-4 h-4" />,
+      "SaaS & Messaging Infrastructure": <MessageSquare className="w-4 h-4" />,
+      "Enterprise HR & Workplace OS": <Users className="w-4 h-4" />,
+    };
+
+    return categories.map((category) => ({
+      value: category,
+      label: category === "All" ? `All (${projects.length})` : category,
+      icon: categoryIcons[category] ?? <Layers className="w-4 h-4" />,
+    }));
+  }, [categories, projects.length]);
+
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "All") return projects;
     return projects.filter((p) => p.category === selectedCategory);
@@ -25,8 +52,22 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
 
   return (
     <div className="space-y-10">
-      {/* Category Filter Navigation */}
-      <div className="flex flex-wrap items-center justify-center gap-2">
+      {/* Mobile / Small Screen Category Dropdown */}
+      <div className="md:hidden max-w-md mx-auto">
+        <label htmlFor="projects-category-select" className="sr-only">
+          Filter projects by category
+        </label>
+        <CustomSelect
+          id="projects-category-select"
+          value={selectedCategory}
+          onChange={setSelectedCategory}
+          options={categoryOptions}
+          placeholder="All Projects"
+        />
+      </div>
+
+      {/* Desktop Category Filter Navigation */}
+      <div className="hidden md:flex flex-wrap items-center justify-center gap-2">
         {categories.map((category) => {
           const isActive = selectedCategory === category;
           return (
