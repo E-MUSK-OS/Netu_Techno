@@ -1,9 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
+import { ProcessSection } from "@/components/home/ProcessSection";
+import { AboutOverviewSection } from "@/components/home/AboutOverviewSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { FeaturedProjects } from "@/components/home/FeaturedProjects";
-import { CTASection } from "@/components/shared/CTASection";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { HomeContactSection } from "@/components/home/HomeContactSection";
 
 import { siteConfig } from "@/config/site";
 
@@ -120,16 +123,17 @@ export default function HomePage() {
       />
       <Hero />
 
+      <ProcessSection />
+
+      <AboutOverviewSection />
+
       <ServicesSection />
 
       <FeaturedProjects />
 
-      <CTASection
-        headline="Have a Business Challenge in Mind?"
-        description="Tell us what you want to build, automate, integrate, or improve. Netu Techno (Netutechno) engineers will evaluate your requirements and craft a practical technical solution."
-        primaryButtonText="Start a Project Discussion"
-        primaryButtonHref="/contact"
-      />
+      <TestimonialsSection />
+
+      <HomeContactSection />
     </>
   );
 }

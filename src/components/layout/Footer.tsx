@@ -17,51 +17,22 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0D1219] text-slate-300 border-t border-slate-800">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
-        {/* Pre-footer Status & Direct Contact Banner */}
-        <div className="mb-14 p-6 sm:p-8 rounded-3xl bg-[#141B24] border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden card-hairline-gold">
-          <div className="space-y-1.5 text-left">
-            <div className="flex items-center gap-2 text-sm font-mono text-[#E5C365]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="uppercase tracking-wider">IT & Software Architecture Scoping 24/7</span>
-            </div>
-            <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Ready to eliminate your operational software bottlenecks?
-            </h4>
-            <p className="text-sm text-slate-400 max-w-xl leading-relaxed">
-              Direct technical feasibility scoping with senior software engineers. Bilateral NDA executed prior to reviewing proprietary workflows.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            onClick={() => scrollToTop(true)}
-            className="w-full sm:w-auto text-center shrink-0 px-6 py-3 rounded-xl bg-[#C59B27] hover:bg-[#AF851A] text-white text-sm font-bold shadow-md transition-colors font-mono tracking-wide"
-          >
-            Schedule Architecture Scoping →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8 mb-16">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
           {/* Brand Info */}
-          <div className="lg:col-span-2 space-y-5">
+          <div className="lg:col-span-2 space-y-3">
             <Link
               href="/"
               onClick={() => scrollToTop(true)}
               className="inline-flex items-center group transition-opacity hover:opacity-90"
-              aria-label="Netu Techno (Netutechno) — Back to Homepage"
+              aria-label="Netu Techno — Back to Homepage"
             >
-              <NetuLogo variant="horizontal-dark" height={40} priority={false} />
+              <NetuLogo variant="horizontal-dark" height={34} priority={false} />
             </Link>
 
-            <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              <strong className="text-slate-200">Netu Techno (Netutechno)</strong> is a premier IT and custom software development company based in Surat, Gujarat. We engineer purpose-built software, business automation pipelines, and resilient digital architectures designed around your operational goals.
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm">
+              <strong className="text-slate-200">Netu Techno</strong> — Custom software, web platforms, SaaS engineering, and business automation in Surat, Gujarat.
             </p>
-
-            <div className="pt-2 text-sm text-slate-500">
-              <span className="inline-block px-3 py-1.5 rounded-md bg-[#18202A] border border-slate-800 text-[#E5C365] font-semibold">
-                IT & Software Development Company • Surat, Gujarat
-              </span>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -151,7 +122,7 @@ export function Footer() {
         </div>
 
         {/* Footer Bottom Bar */}
-        <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 text-center sm:text-left">
+        <div className="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <p>
               © {currentYear} {siteConfig.name} (Netutechno). All rights reserved. IT & Custom Software Development Company, Surat, Gujarat.
