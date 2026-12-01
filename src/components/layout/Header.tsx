@@ -125,13 +125,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* Desktop CTA Action & Status */}
-          <div className="hidden lg:flex items-center gap-3.5">
-            <div className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium bg-white/70 text-slate-700 border border-[#DFD9CD] shadow-2xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Accepting New Inquiries</span>
-            </div>
-
+          {/* Desktop CTA Action */}
+          <div className="hidden lg:flex items-center">
             <Button
               href={siteConfig.ctas.primary.href}
               onClick={handleNavClick}
@@ -185,13 +180,7 @@ export function Header() {
       >
         <div>
           <div className="mb-5 pb-3.5 border-b border-[#DFD9CD] flex items-center justify-between text-sm text-slate-600">
-            <div className="flex items-center gap-2.5">
-              <span className="font-semibold uppercase tracking-wider text-[#273138]">Navigation</span>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/80 text-emerald-800 border border-[#DFD9CD]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Online</span>
-              </div>
-            </div>
+            <span className="font-semibold uppercase tracking-wider text-[#273138]">Navigation</span>
             <button
               type="button"
               onClick={closeMobileMenu}

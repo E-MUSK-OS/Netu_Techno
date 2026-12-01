@@ -50,7 +50,7 @@ export function Hero() {
           <div className="lg:col-span-6">
             <div className="relative rounded-2xl overflow-hidden border border-[#DFD9CD] shadow-lg bg-white aspect-[16/10]">
               <Image
-                src="/images/home/about-team.png"
+                src="/images/home/hero-team.jpg"
                 alt="Netu Techno software engineering and consulting team collaborating"
                 fill
                 priority
