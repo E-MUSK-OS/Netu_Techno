@@ -62,7 +62,7 @@ export function HomeContactSection() {
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden border border-[#DFD9CD] shadow-md aspect-[4/3] bg-white">
                 <Image
-                  src="/images/home/get-in-touch.jpg"
+                  src="/images/home/consultation-meeting.jpg"
                   alt="Netu Techno client consultation and project planning"
                   fill
                   className="object-cover"

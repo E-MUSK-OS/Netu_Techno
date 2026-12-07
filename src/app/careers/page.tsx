@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { careersData } from "@/config/careers";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTASection } from "@/components/shared/CTASection";
 import { CareersClient } from "@/components/careers/CareersClient";
-import { ScrollDepthSection } from "@/components/shared/Motion";
 
 export const metadata: Metadata = {
   title: "Careers at Netu Techno (Netutechno) — IT & Software Engineering Jobs in Surat",
@@ -125,46 +122,7 @@ export default function CareersPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(careersStructuredData) }}
       />
 
-      {/* Hero / Header Section */}
-      <ScrollDepthSection isFirst>
-        <section className="relative pt-16 pb-12 sm:pt-24 sm:pb-16 bg-[#EFEBE1] border-b border-[#DFD9CD] overflow-hidden">
-          {/* Subtle grid background */}
-          <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none"
-            style={{
-              backgroundImage: `radial-gradient(#181F28 1px, transparent 1px)`,
-              backgroundSize: "32px 32px",
-            }}
-            aria-hidden="true"
-          />
-
-          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <SectionHeading
-              badge="Careers at Netu Techno (Netutechno)"
-              title="Build High-Performance Software in an Engineering-First Culture"
-              description="Join the Netu Techno (Netutechno) IT & software engineering guild in Surat, Gujarat. We build mission-critical digital systems, workflow automations, and scalable platforms."
-              align="center"
-            />
-          </div>
-        </section>
-      </ScrollDepthSection>
-
-      {/* Main Careers Content Area */}
-      <section className="py-16 sm:py-20 bg-[#EFEBE1]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <CareersClient />
-        </div>
-      </section>
-
-      {/* Bottom CTA for Open Pitches */}
-      <ScrollDepthSection isLast>
-        <CTASection
-          headline="Don't See Your Exact Role Listed?"
-          description="At Netu Techno (Netutechno), we are always looking for exceptional software engineers, frontend specialists, and systems architects. Send your portfolio and an introduction directly to our team."
-          primaryButtonText="Send an Open Pitch"
-          primaryButtonHref={`mailto:${siteConfig.contact.careersEmail}?subject=Open%20Engineering%20Pitch%20-%20Netu%20Techno`}
-        />
-      </ScrollDepthSection>
+      <CareersClient />
     </>
   );
 }

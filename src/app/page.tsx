@@ -1,12 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/Hero";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { AboutOverviewSection } from "@/components/home/AboutOverviewSection";
-import { ServicesSection } from "@/components/home/ServicesSection";
-import { FeaturedProjects } from "@/components/home/FeaturedProjects";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { HomeContactSection } from "@/components/home/HomeContactSection";
+import { HomeHero } from "@/components/home/HomeHero";
+import { ProofMetrics } from "@/components/home/ProofMetrics";
+import { StickyProcess } from "@/components/home/StickyProcess";
+import { HorizontalWork } from "@/components/home/HorizontalWork";
+import { CapabilitiesIndex } from "@/components/home/CapabilitiesIndex";
+import { EditorialClosing } from "@/components/home/EditorialClosing";
 
 import { siteConfig } from "@/config/site";
 
@@ -121,19 +120,17 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Hero />
+      <HomeHero />
 
-      <ProcessSection />
+      <ProofMetrics />
 
-      <AboutOverviewSection />
+      <StickyProcess />
 
-      <ServicesSection />
+      <HorizontalWork />
 
-      <FeaturedProjects />
+      <CapabilitiesIndex />
 
-      <TestimonialsSection />
-
-      <HomeContactSection />
+      <EditorialClosing />
     </>
   );
 }

@@ -2,192 +2,360 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import { ProjectItem } from "@/config/projects";
-import { FadeIn } from "@/components/shared/Motion";
-import { CustomSelect, SelectOption } from "@/components/shared/CustomSelect";
+import { siteConfig } from "@/config/site";
 import {
-  ArrowRight,
-  CheckCircle2,
-  Layers,
-  ExternalLink,
-  LayoutGrid,
-  Boxes,
-  ShoppingBag,
-  MessageSquare,
-  Users,
-} from "lucide-react";
+  TextMaskReveal,
+  CountUpNumber,
+} from "@/components/home/MotionPrimitives";
+import { ClosingCtaSection } from "@/components/shared/ClosingCtaSection";
 
 interface ProjectsDirectoryProps {
   projects: ProjectItem[];
 }
 
+function ProjectSchematic({ project }: { project: ProjectItem }) {
+  return (
+    <div className="w-full py-2">
+      {/* Sleek Laptop Display Lid */}
+      <div className="relative mx-auto w-[94%] bg-[#141619] border border-[#2C3036] rounded-t-[14px] p-[7px] sm:p-[9px]">
+        {/* Top Camera Notch */}
+        <div className="absolute top-[7px] sm:top-[9px] left-1/2 -translate-x-1/2 z-10 w-16 sm:w-20 h-[10px] sm:h-[12px] bg-[#141619] rounded-b-[6px] flex items-center justify-center">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2B3038] border border-[#3E4550]" />
+        </div>
+
+        {/* 16:10 Screen Viewport */}
+        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[6px] bg-[#0F1114]">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              unoptimized
+              className="object-cover object-top"
+              sizes="(max-width: 1024px) 100vw, 45vw"
+            />
+          ) : (
+            <div className="w-full h-full bg-[#FAF8F4] p-6 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-[#9A7611]">
+                <span>Architectural Schematic</span>
+                <span>{project.name.split("—")[0].trim()}</span>
+              </div>
+              <div className="flex items-center justify-between text-[11px] font-mono text-[#7D838B] border-t border-[#E4DFD3] pt-3">
+                <span>{project.keyMetrics[0]?.value}</span>
+                <span>{project.techStack.slice(0, 3).join(" • ")}</span>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Laptop Aluminum Base Lip */}
+      <div className="relative mx-auto w-full h-[10px] sm:h-[12px] bg-gradient-to-b from-[#EAE6DC] via-[#D4CEC0] to-[#B5AE9E] border border-[#C9C2B2] rounded-b-[8px]">
+        <div className="mx-auto w-14 sm:w-20 h-[3px] bg-[#9E9686]/55 rounded-b-[3px]" />
+      </div>
+    </div>
+  );
+}
+
 export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [hoveredSlug, setHoveredSlug] = useState<string>(projects[0]?.slug ?? "");
+  const [mobileOpenSlug, setMobileOpenSlug] = useState<string | null>(null);
+  const [cursor, setCursor] = useState({ x: 75, y: 25 });
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(projects.map((p) => p.category)));
     return ["All", ...unique];
   }, [projects]);
 
-  const categoryOptions: SelectOption[] = useMemo(() => {
-    const categoryIcons: Record<string, React.ReactNode> = {
-      All: <LayoutGrid className="w-4 h-4" />,
-      "Enterprise ERP & WMS": <Boxes className="w-4 h-4" />,
-      "Web Application & E-Commerce": <ShoppingBag className="w-4 h-4" />,
-      "SaaS & Messaging Infrastructure": <MessageSquare className="w-4 h-4" />,
-      "Enterprise HR & Workplace OS": <Users className="w-4 h-4" />,
-    };
-
-    return categories.map((category) => ({
-      value: category,
-      label: category === "All" ? `All (${projects.length})` : category,
-      icon: categoryIcons[category] ?? <Layers className="w-4 h-4" />,
-    }));
-  }, [categories, projects.length]);
-
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "All") return projects;
     return projects.filter((p) => p.category === selectedCategory);
   }, [projects, selectedCategory]);
 
+  const activePreview =
+    filteredProjects.find((p) => p.slug === hoveredSlug) || filteredProjects[0];
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setCursor({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
   return (
-    <div className="space-y-10">
-      {/* Mobile / Small Screen Category Dropdown */}
-      <div className="md:hidden max-w-md mx-auto">
-        <label htmlFor="projects-category-select" className="sr-only">
-          Filter projects by category
-        </label>
-        <CustomSelect
-          id="projects-category-select"
-          value={selectedCategory}
-          onChange={setSelectedCategory}
-          options={categoryOptions}
-          placeholder="All Projects"
+    <>
+      {/* 1. Full-Bleed Hero + Thin-Line Oversized Counters */}
+      <section
+        onMouseMove={handleMouseMove}
+        className="relative bg-[#FAF8F4] pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-[#E4DFD3] overflow-hidden"
+        style={{
+          backgroundImage: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(197, 155, 39, 0.08), transparent 65%)`,
+        }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.45]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #EDE8DC 1px, transparent 1px), linear-gradient(to bottom, #EDE8DC 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+          }}
+          aria-hidden="true"
         />
-      </div>
 
-      {/* Desktop Category Filter Navigation */}
-      <div className="hidden md:flex flex-wrap items-center justify-center gap-2">
-        {categories.map((category) => {
-          const isActive = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                isActive
-                  ? "bg-[#181F28] text-[#E5C365] shadow-sm border border-slate-800"
-                  : "bg-white/90 text-[#273138] border border-[#DFD9CD] hover:bg-[#FAF6EC] hover:border-[#C59B27]/60"
-              }`}
-            >
-              {category}
-              {category === "All" && ` (${projects.length})`}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Grid of Projects */}
-      <div className="space-y-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#C59B27]" />
-            <h2 className="text-lg sm:text-xl font-bold text-[#273138] tracking-tight">
-              {selectedCategory === "All" ? "All Case Studies" : selectedCategory}
-            </h2>
+        <div className="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+          <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
+            <span className="text-[#9A7611] font-semibold">
+              Portfolio &amp; Case Studies
+            </span>
+            <span className="hidden sm:inline">Selected Production Systems</span>
           </div>
-          <span className="text-xs font-mono text-slate-500">
-            {filteredProjects.length} {filteredProjects.length === 1 ? "project" : "projects"}
-          </span>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8">
+              <TextMaskReveal>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.5rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.02]">
+                  Work we&apos;re <span className="text-gold-gradient">proud of.</span>
+                </h1>
+              </TextMaskReveal>
+            </div>
+
+            <div className="lg:col-span-4 lg:pb-1">
+              <TextMaskReveal delay={0.1}>
+                <p className="text-sm sm:text-base text-[#4A5058] leading-relaxed">
+                  Enterprise ERPs, consumer cashback platforms, official messaging SaaS, and workplace operating systems.
+                </p>
+              </TextMaskReveal>
+            </div>
+          </div>
+
+          {/* Oversized Animated Counters with Thin Line Above Each (No Boxes) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-4">
+            <div className="border-t border-[#141619] pt-5">
+              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+                <CountUpNumber target={projects.length} />
+              </div>
+              <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
+                Platforms Delivered
+              </div>
+            </div>
+
+            <div className="border-t border-[#141619] pt-5">
+              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+                <CountUpNumber target={4} />
+              </div>
+              <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
+                Industries Served
+              </div>
+            </div>
+
+            <div className="border-t border-[#141619] pt-5">
+              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+                <CountUpNumber target={100} suffix="%" />
+              </div>
+              <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
+                In-House Engineering
+              </div>
+              <p className="mt-1 text-[11px] font-mono text-[#7D838B]">
+                [Placeholder: Add years of experience]
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => (
-            <FadeIn key={project.id} direction="up">
-              <article className="card-luxury rounded-2xl p-6 h-full flex flex-col justify-between group card-hairline-gold">
-                <div className="space-y-3.5">
-                  {/* Category & Status */}
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#FAF4E4] text-[#8C6D15] border border-[#E8D7A5]">
-                      {project.category}
-                    </span>
-                    <span className="text-xs font-mono text-slate-500">
-                      {project.isInternalDemo ? "Sanitized Spec" : project.status || "Production"}
-                    </span>
-                  </div>
+      {/* 2. Text-Only Category Filter + Option A: Full-Width Interactive List */}
+      <section className="py-16 lg:py-24 bg-white border-b border-[#E4DFD3]">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+          {/* Text-Only Category Filter with Animated Underline (No Pills/Buttons) */}
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-[#E4DFD3] pb-4">
+            {categories.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(category);
+                    setMobileOpenSlug(null);
+                  }}
+                  className={`relative pb-2 text-base sm:text-lg font-display font-bold tracking-tight transition-colors cursor-pointer ${
+                    isActive ? "text-[#141619]" : "text-[#7D838B] hover:text-[#141619]"
+                  }`}
+                >
+                  <span>{category}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="projectFilterUnderline"
+                      className="absolute bottom-[-17px] left-0 right-0 h-[2px] bg-[#C59B27]"
+                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-                  {/* Title */}
-                  <div>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#273138] group-hover:text-[#8C6D15] transition-colors">
-                      <Link href={`/projects/${project.slug}`}>{project.title}</Link>
-                    </h3>
-                  </div>
+          {/* Interactive Split: Full-Width Headline Rows (Left) + Fading Preview (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-7 divide-y divide-[#E4DFD3] border-t border-b border-[#E4DFD3]">
+              <AnimatePresence mode="popLayout">
+                {filteredProjects.map((project, idx) => {
+                  const num = String(idx + 1).padStart(2, "0");
+                  const shortTitle = project.name.split("—")[0].trim();
+                  const isMobileExpanded = mobileOpenSlug === project.slug;
 
-                  <p className="text-sm text-slate-600 leading-relaxed line-clamp-2">
-                    {project.shortDescription}
-                  </p>
-
-                  {/* Key Outcomes (compact) */}
-                  <ul className="space-y-1.5 text-xs text-slate-600 pt-1">
-                    {project.keyOutcomes.slice(0, 2).map((outcome, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#C59B27] shrink-0 mt-0.5" />
-                        <span className="line-clamp-1">{outcome}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Tech stack */}
-                  <div className="pt-3 border-t border-[#DFD9CD] flex flex-wrap gap-1.5">
-                    {project.techStack.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-[10px] font-mono bg-white text-[#273138] border border-[#DFD9CD]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.techStack.length > 4 && (
-                      <span className="text-[10px] font-mono text-slate-500 px-1 py-0.5">
-                        +{project.techStack.length - 4}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Footer Link */}
-                <div className="pt-4 mt-5 border-t border-[#DFD9CD] flex items-center justify-between gap-2">
-                  <span className="text-xs font-mono text-slate-500 truncate">
-                    {project.timeline}
-                  </span>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-slate-600 hover:text-[#8C6D15] transition-colors"
-                      >
-                        <span>Live Site</span>
-                        <ExternalLink className="w-3 h-3 text-[#C59B27]" />
-                      </a>
-                    )}
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6D15] group-hover:text-[#5F4909] transition-colors"
+                  return (
+                    <motion.div
+                      key={project.id}
+                      layout
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.25 }}
+                      onMouseEnter={() => setHoveredSlug(project.slug)}
+                      className="group"
                     >
-                      <span>Read Case Study</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            </FadeIn>
-          ))}
+                      {/* Desktop Row (Link directly to case study) */}
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="hidden lg:grid grid-cols-12 gap-4 items-baseline py-8 px-2 transition-all duration-300 hover:translate-x-2"
+                      >
+                        <span className="col-span-1 text-xs font-mono font-bold text-[#9A7611]">
+                          {num}
+                        </span>
+                        <span className="col-span-5 font-display text-2xl xl:text-3xl font-bold text-[#141619] group-hover:text-[#9A7611] tracking-tight transition-colors">
+                          {shortTitle}
+                        </span>
+                        <span className="col-span-4 text-xs font-mono text-[#7D838B] truncate">
+                          {project.industry}
+                        </span>
+                        <span className="col-span-2 text-right text-xs font-mono text-[#4A5058] group-hover:text-[#9A7611]">
+                          {project.year || "2026"} &nbsp;→
+                        </span>
+                      </Link>
+
+                      {/* Mobile Row (Tap to expand preview, then open case study) */}
+                      <div className="lg:hidden py-6">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileOpenSlug(isMobileExpanded ? null : project.slug)
+                          }
+                          className="w-full text-left flex items-baseline justify-between gap-4 cursor-pointer"
+                        >
+                          <div className="space-y-1">
+                            <div className="text-[11px] font-mono text-[#9A7611] font-semibold">
+                              {num} / {project.industry}
+                            </div>
+                            <h3 className="font-display text-2xl font-bold text-[#141619] tracking-tight">
+                              {shortTitle}
+                            </h3>
+                          </div>
+                          <span className="font-mono text-sm text-[#9A7611] shrink-0">
+                            {isMobileExpanded ? "−" : "+"}
+                          </span>
+                        </button>
+
+                        <AnimatePresence initial={false}>
+                          {isMobileExpanded && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.25 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pt-5 space-y-4">
+                                <ProjectSchematic project={project} />
+                                <p className="text-sm text-[#4A5058] leading-relaxed">
+                                  {project.shortDescription}
+                                </p>
+                                <div className="flex flex-wrap items-center gap-6">
+                                  <Link
+                                    href={`/projects/${project.slug}`}
+                                    className="inline-block text-sm font-semibold text-[#141619] hover:text-[#9A7611]"
+                                  >
+                                    Open Case Study →
+                                  </Link>
+                                  {project.liveUrl && (
+                                    <a
+                                      href={project.liveUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-block text-sm font-semibold text-[#9A7611] hover:text-[#141619] transition-colors"
+                                    >
+                                      Live Link ↗
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+            </div>
+
+            {/* Desktop Sticky Side Visual Reveal */}
+            <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
+              {activePreview && (
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activePreview.slug}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="space-y-4"
+                  >
+                    <ProjectSchematic project={activePreview} />
+                    <div className="flex items-center justify-between text-xs font-mono text-[#9A7611]">
+                      <span>{activePreview.category}</span>
+                      <span>{activePreview.status}</span>
+                    </div>
+                    <p className="text-sm text-[#4A5058] leading-relaxed">
+                      {activePreview.shortDescription}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-6">
+                      <Link
+                        href={`/projects/${activePreview.slug}`}
+                        className="inline-block text-sm font-semibold text-[#141619] hover:text-[#9A7611] transition-colors"
+                      >
+                        View Case Study →
+                      </Link>
+                      {activePreview.liveUrl && (
+                        <a
+                          href={activePreview.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-block text-sm font-semibold text-[#9A7611] hover:text-[#141619] transition-colors"
+                        >
+                          Live Link ↗
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* 3. Closing Call to Action */}
+      <ClosingCtaSection
+        eyebrow="Next Build"
+        headline="Have a project in mind?"
+        ctaText="Start a Conversation"
+      />
+    </>
   );
 }

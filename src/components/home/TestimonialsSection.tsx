@@ -122,12 +122,13 @@ export function TestimonialsSection() {
   const marqueeItems = [...reviews, ...reviews];
 
   return (
-    <section className="py-14 lg:py-20 bg-white/60 border-b border-[#DFD9CD] overflow-hidden">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-16 lg:py-20 bg-white border-b border-[#E4DFD3] overflow-hidden">
+      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
         <SectionHeading
-          badge="Client Reviews"
-          title="What Our Clients Say"
-          description="Trusted by businesses for reliable software delivery and long-term support."
+          badge="Client Feedback"
+          title="Trusted by Growing Teams"
+          description="Feedback from founders and engineering leads we've built with."
+          align="left"
         />
       </div>
 

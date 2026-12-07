@@ -107,6 +107,25 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const trimmedPortfolio = typeof portfolioUrl === "string" ? portfolioUrl.trim() : "";
+    let hasValidPortfolioUrl = false;
+    try {
+      const parsed = new URL(trimmedPortfolio);
+      hasValidPortfolioUrl =
+        parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      hasValidPortfolioUrl = false;
+    }
+    if (!trimmedPortfolio || !hasValidPortfolioUrl) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Please provide a valid GitHub or portfolio URL (required).",
+        },
+        { status: 422 }
+      );
+    }
+
     // Compulsory PDF Resume Validation
     if (!resumeFile || resumeFile.size === 0) {
       return NextResponse.json(

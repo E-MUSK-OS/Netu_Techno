@@ -2,24 +2,18 @@
 
 import React, { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   contactFormSchema,
   ContactFormData,
   SERVICE_OPTIONS,
 } from "@/lib/validation/contact";
-import { Button } from "@/components/shared/Button";
-import { CustomSelect } from "@/components/shared/CustomSelect";
-import {
-  CheckCircle2,
-  AlertCircle,
-  Send,
-  Loader2,
-  Lock,
-} from "lucide-react";
+import { MagneticWrap } from "@/components/home/MotionPrimitives";
 
 export function ContactForm() {
+  const shouldReduceMotion = useReducedMotion();
+  const [serviceOpen, setServiceOpen] = useState(false);
   const [submissionState, setSubmissionState] = useState<{
     status: "idle" | "submitting" | "success" | "error";
     message?: string;
@@ -47,7 +41,6 @@ export function ContactForm() {
   });
 
   const selectedService = watch("service");
-  const otherServiceText = watch("otherService");
 
   const onSubmit = async (data: ContactFormData) => {
     setSubmissionState({ status: "submitting" });
@@ -87,95 +80,82 @@ export function ContactForm() {
   };
 
   return (
-    <div className="w-full card-luxury card-hairline-gold rounded-3xl p-6 sm:p-8 lg:p-10 relative">
-      {/* Header Info */}
-      <div className="mb-8">
-        <h3 className="text-2xl font-bold text-[#273138] tracking-tight">
-          Project Requirements Form
-        </h3>
-        <p className="mt-2 text-sm text-slate-600">
-          Fields marked with an asterisk (<span className="text-rose-500 font-bold">*</span>) are required so our engineers can properly evaluate your project scope.
+    <div className="w-full border-t-2 border-[#141619] bg-[#FFFFFF] border-x border-b border-x-[#E4DFD3] border-b-[#E4DFD3] p-6 sm:p-10">
+      <div className="mb-8 pb-6 border-b border-[#E4DFD3]">
+        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A7611] mb-2">
+          Project Brief
+        </div>
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#141619] tracking-[-0.02em]">
+          Scope Your System
+        </h2>
+        <p className="mt-2 text-sm text-[#4A5058]">
+          Fields marked with <span className="text-[#9A7611] font-bold">*</span> are required so our engineers can evaluate your scope.
         </p>
       </div>
 
-      {/* Success Notification Alert */}
+      {/* Success Banner */}
       {submissionState.status === "success" && (
         <div
           role="alert"
-          className="mb-8 p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3.5"
+          className="mb-8 p-6 border border-[#C59B27] bg-[#FAF8F4] space-y-3"
         >
-          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-          <div>
-            <h4 className="text-sm font-bold text-emerald-950">Inquiry Received Successfully</h4>
-            <p className="mt-1 text-sm text-emerald-800 leading-relaxed">
-              {submissionState.message}
-            </p>
-            <button
-              type="button"
-              onClick={() => setSubmissionState({ status: "idle" })}
-              className="mt-3 text-sm font-semibold text-emerald-900 hover:underline"
-            >
-              Submit another inquiry
-            </button>
+          <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A7611] font-semibold">
+            Inquiry Received
           </div>
+          <p className="text-sm text-[#141619] leading-relaxed">
+            {submissionState.message}
+          </p>
+          <button
+            type="button"
+            onClick={() => setSubmissionState({ status: "idle" })}
+            className="font-mono text-xs uppercase tracking-[0.16em] text-[#9A7611] hover:text-[#141619] transition-colors cursor-pointer"
+          >
+            Submit another inquiry →
+          </button>
         </div>
       )}
 
-      {/* Error Notification Alert */}
+      {/* Error Banner */}
       {submissionState.status === "error" && (
         <div
           role="alert"
-          className="mb-8 p-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-3.5"
+          className="mb-8 p-5 border border-rose-300 bg-rose-50/70 text-rose-900"
         >
-          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-          <div>
-            <h4 className="text-sm font-bold text-rose-950">Submission Could Not Complete</h4>
-            <p className="mt-1 text-sm text-rose-800 leading-relaxed">
-              {submissionState.message}
-            </p>
+          <div className="font-mono text-xs uppercase tracking-[0.16em] font-semibold mb-1">
+            Submission Error
           </div>
+          <p className="text-sm">{submissionState.message}</p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
-        {/* Anti-spam honeypot field (hidden from screen reader & visual UI) */}
-        <div className="hidden" aria-hidden="true">
-          <label htmlFor="_honeyPot">Do not fill this field</label>
-          <input
-            id="_honeyPot"
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            {...register("_honeyPot")}
-          />
-        </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+        {/* Honeypot anti-spam field */}
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          className="hidden"
+          aria-hidden="true"
+          {...register("_honeyPot")}
+        />
 
-        {/* Row 1: Full Name & Work Email */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label
               htmlFor="fullName"
-              className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
+              className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
             >
-              Full Name <span className="text-rose-500">*</span>
+              Full Name *
             </label>
             <input
               id="fullName"
               type="text"
-              autoComplete="name"
-              placeholder="e.g. Alex Henderson"
-              disabled={isSubmitting}
-              className={`w-full px-4 py-3 rounded-lg text-sm bg-white border transition-colors ${
-                errors.fullName
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
-                  : "border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27]"
-              }`}
+              placeholder="Your full name"
               {...register("fullName")}
-              aria-invalid={Boolean(errors.fullName)}
-              aria-describedby={errors.fullName ? "fullName-error" : undefined}
+              className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
             />
             {errors.fullName && (
-              <p id="fullName-error" className="mt-1.5 text-sm text-rose-600 font-medium">
+              <p className="mt-1.5 text-xs text-rose-600">
                 {errors.fullName.message}
               </p>
             )}
@@ -184,283 +164,210 @@ export function ContactForm() {
           <div>
             <label
               htmlFor="workEmail"
-              className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
+              className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
             >
-              Work Email <span className="text-rose-500">*</span>
+              Work Email *
             </label>
             <input
               id="workEmail"
               type="email"
-              autoComplete="email"
-              placeholder="alex@company.com"
-              disabled={isSubmitting}
-              className={`w-full px-4 py-3 rounded-lg text-sm bg-white border transition-colors ${
-                errors.workEmail
-                  ? "border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
-                  : "border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27]"
-              }`}
+              placeholder="you@company.com"
               {...register("workEmail")}
-              aria-invalid={Boolean(errors.workEmail)}
-              aria-describedby={errors.workEmail ? "workEmail-error" : undefined}
+              className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
             />
             {errors.workEmail && (
-              <p id="workEmail-error" className="mt-1.5 text-sm text-rose-600 font-medium">
+              <p className="mt-1.5 text-xs text-rose-600">
                 {errors.workEmail.message}
               </p>
             )}
           </div>
         </div>
 
-        {/* Row 2: Company Name (Optional) & Phone Number (Optional) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
             <label
               htmlFor="companyName"
-              className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
+              className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
             >
-              Company Name <span className="text-slate-400 font-normal lowercase">(optional)</span>
+              Company / Organization
             </label>
             <input
               id="companyName"
               type="text"
-              autoComplete="organization"
-              placeholder="e.g. Acme Logistics"
-              disabled={isSubmitting}
-              className="w-full px-4 py-3 rounded-lg text-sm bg-white border border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27] transition-colors"
+              placeholder="Company name"
               {...register("companyName")}
+              className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
             />
-            {errors.companyName && (
-              <p className="mt-1.5 text-sm text-rose-600 font-medium">
-                {errors.companyName.message}
-              </p>
-            )}
           </div>
 
           <div>
             <label
               htmlFor="phone"
-              className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
+              className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
             >
-              Phone Number <span className="text-rose-500">*</span>
+              Phone / WhatsApp
             </label>
-            <Controller
-              name="phone"
-              control={control}
-              render={({ field }) => (
-                <input
-                  id="phone"
-                  type="tel"
-                  inputMode="numeric"
-                  pattern="[0-9]{10}"
-                  maxLength={10}
-                  autoComplete="tel"
-                  placeholder="(10 digits)"
-                  disabled={isSubmitting}
-                  className={`w-full px-4 py-3 rounded-lg text-sm bg-white border transition-colors ${
-                    errors.phone
-                      ? "border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
-                      : "border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27]"
-                  }`}
-                  value={field.value || ""}
-                  onChange={(e) => {
-                    const onlyDigits = e.target.value.replace(/\D/g, "").slice(0, 10);
-                    field.onChange(onlyDigits);
-                  }}
-                  onKeyDown={(e) => {
-                    // Allow navigation, deletion, selection, and clipboard shortcuts
-                    if (
-                      [
-                        "Backspace",
-                        "Delete",
-                        "Tab",
-                        "Escape",
-                        "Enter",
-                        "ArrowLeft",
-                        "ArrowRight",
-                        "ArrowUp",
-                        "ArrowDown",
-                        "Home",
-                        "End",
-                      ].includes(e.key) ||
-                      e.ctrlKey ||
-                      e.metaKey ||
-                      e.altKey
-                    ) {
-                      return;
-                    }
-                    // Prevent any character that is not a numeric digit (0-9)
-                    if (!/^[0-9]$/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                  onPaste={(e) => {
-                    e.preventDefault();
-                    const pastedText = e.clipboardData.getData("text");
-                    const onlyDigits = pastedText.replace(/\D/g, "");
-                    const current = field.value || "";
-                    const target = e.target as HTMLInputElement;
-                    const start = target.selectionStart ?? current.length;
-                    const end = target.selectionEnd ?? current.length;
-                    const nextVal = (
-                      current.slice(0, start) +
-                      onlyDigits +
-                      current.slice(end)
-                    ).replace(/\D/g, "").slice(0, 10);
-                    field.onChange(nextVal);
-                  }}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? "phone-error" : undefined}
-                />
-              )}
+            <input
+              id="phone"
+              type="tel"
+              placeholder="+91 ..."
+              {...register("phone")}
+              className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
             />
             {errors.phone && (
-              <p id="phone-error" className="mt-1.5 text-sm text-rose-600 font-medium">
+              <p className="mt-1.5 text-xs text-rose-600">
                 {errors.phone.message}
               </p>
             )}
           </div>
         </div>
 
-        {/* Row 3: Service Required */}
-        <div>
-          <label
-            htmlFor="service"
-            className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
-          >
-            Service Required <span className="text-rose-500">*</span>
-          </label>
+        {/* Custom Animated Service Selector */}
+        <div className="relative">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2">
+            Service Required *
+          </div>
           <Controller
             name="service"
             control={control}
             render={({ field }) => (
-              <CustomSelect
-                id="service"
-                name={field.name}
-                value={field.value}
-                onChange={field.onChange}
-                options={SERVICE_OPTIONS}
-                placeholder="Select the service you need..."
-                displayValue={otherServiceText}
-                disabled={isSubmitting}
-                error={Boolean(errors.service)}
-                aria-describedby={errors.service ? "service-error" : undefined}
-                aria-invalid={Boolean(errors.service)}
-              />
+              <>
+                <button
+                  type="button"
+                  aria-expanded={serviceOpen}
+                  onClick={() => setServiceOpen((prev) => !prev)}
+                  className="w-full px-4 py-3 flex items-center justify-between text-left text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none cursor-pointer"
+                >
+                  <span
+                    className={
+                      field.value ? "text-[#141619] font-medium" : "text-[#7D838B]"
+                    }
+                  >
+                    {field.value || "Select an engineering discipline"}
+                  </span>
+                  <motion.span
+                    animate={{ rotate: serviceOpen ? 180 : 0 }}
+                    transition={{ duration: 0.22 }}
+                    className="font-mono text-xs text-[#9A7611]"
+                  >
+                    ▾
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {serviceOpen && (
+                    <motion.div
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { opacity: 0, y: -6, height: 0 }
+                      }
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={
+                        shouldReduceMotion
+                          ? undefined
+                          : { opacity: 0, y: -6, height: 0 }
+                      }
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden border border-t-0 border-[#E4DFD3] bg-[#FAF8F4] divide-y divide-[#E4DFD3]"
+                    >
+                      {SERVICE_OPTIONS.map((option, idx) => {
+                        const isSelected = field.value === option;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => {
+                              field.onChange(option);
+                              setServiceOpen(false);
+                            }}
+                            className={`w-full px-4 py-2.5 flex items-center justify-between text-left text-sm transition-colors cursor-pointer ${
+                              isSelected
+                                ? "bg-[#FFFFFF] text-[#9A7611] font-semibold"
+                                : "text-[#4A5058] hover:bg-[#FFFFFF] hover:text-[#141619]"
+                            }`}
+                          >
+                            <span>{option}</span>
+                            <span className="font-mono text-[11px] text-[#9A7611]">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </>
             )}
           />
           {errors.service && (
-            <p id="service-error" className="mt-1.5 text-sm text-rose-600 font-medium">
+            <p className="mt-1.5 text-xs text-rose-600">
               {errors.service.message}
             </p>
           )}
-
-          {/* Compulsory custom specification text box when "Other" is selected */}
-          <AnimatePresence>
-            {selectedService === "Other" && (
-              <motion.div
-                initial={{ opacity: 0, height: 0, y: -6 }}
-                animate={{ opacity: 1, height: "auto", y: 0 }}
-                exit={{ opacity: 0, height: 0, y: -6 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="overflow-hidden mt-3"
-              >
-                <div className="p-4 rounded-2xl bg-[#FAF6EC] border border-[#E8DDBF] space-y-2">
-                  <div className="flex items-center justify-between">
-                    <label
-                      htmlFor="otherService"
-                      className="block text-xs font-bold text-[#273138] uppercase tracking-wider"
-                    >
-                      Specify Your Required Service <span className="text-rose-500">*</span>
-                    </label>
-                    <span className="text-[10px] font-mono font-bold text-[#8C6D15] bg-[#FAF4E4] border border-[#E8D7A5] px-2 py-0.5 rounded-full">
-                      COMPULSORY
-                    </span>
-                  </div>
-                  <input
-                    id="otherService"
-                    type="text"
-                    placeholder="e.g. AI Workflow Integration, Microservices Audit, Mobile App..."
-                    disabled={isSubmitting}
-                    className={`w-full px-4 py-3 rounded-xl text-sm bg-white border transition-colors ${
-                      errors.otherService
-                        ? "border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
-                        : "border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27]"
-                    }`}
-                    {...register("otherService")}
-                    aria-invalid={Boolean(errors.otherService)}
-                    aria-describedby={errors.otherService ? "otherService-error" : undefined}
-                  />
-                  {errors.otherService && (
-                    <p id="otherService-error" className="text-xs text-rose-600 font-medium">
-                      {errors.otherService.message}
-                    </p>
-                  )}
-                  <p className="text-[11px] text-slate-500 leading-normal">
-                    The custom service name you type here directly replaces &quot;Other&quot; in the selector above and will be reviewed by our architecture team.
-                  </p>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
-        {/* Row 4: Project Description */}
+        {/* Conditional Other Service Field */}
+        {selectedService === "Other" && (
+          <div>
+            <label
+              htmlFor="otherService"
+              className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
+            >
+              Specify Service *
+            </label>
+            <input
+              id="otherService"
+              type="text"
+              placeholder="Describe the service or integration needed"
+              {...register("otherService")}
+              className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
+            />
+            {errors.otherService && (
+              <p className="mt-1.5 text-xs text-rose-600">
+                {errors.otherService.message}
+              </p>
+            )}
+          </div>
+        )}
+
         <div>
           <label
             htmlFor="projectDescription"
-            className="block text-sm font-semibold text-[#273138] uppercase tracking-wider mb-2"
+            className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
           >
-            Project Description & Operational Challenge <span className="text-rose-500">*</span>
+            Project Requirements &amp; Context *
           </label>
           <textarea
             id="projectDescription"
             rows={5}
-            placeholder="Please outline the problem you are solving, your current bottlenecks, any legacy software or APIs to integrate with, and desired outcomes..."
-            disabled={isSubmitting}
-            className={`w-full px-4 py-3 rounded-lg text-sm bg-white border transition-colors resize-y ${
-              errors.projectDescription
-                ? "border-rose-400 focus:border-rose-500 focus:ring-1 focus:ring-rose-500"
-                : "border-[#DFD9CD] focus:border-[#C59B27] focus:ring-1 focus:ring-[#C59B27]"
-            }`}
+            placeholder="Describe your workflow bottleneck, target users, integrations, or timeline..."
             {...register("projectDescription")}
-            aria-invalid={Boolean(errors.projectDescription)}
-            aria-describedby={
-              errors.projectDescription ? "projectDescription-error" : undefined
-            }
+            className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B] resize-y"
           />
           {errors.projectDescription && (
-            <p id="projectDescription-error" className="mt-1.5 text-sm text-rose-600 font-medium">
+            <p className="mt-1.5 text-xs text-rose-600">
               {errors.projectDescription.message}
             </p>
           )}
         </div>
 
-        {/* Submit Actions */}
-        <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm text-slate-500">
-            <Lock className="w-3.5 h-3.5 text-slate-400" />
-            <span>Strict privacy. We never share your data.</span>
-          </div>
+        <div className="pt-4 border-t border-[#E4DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span className="font-mono text-xs text-[#7D838B]">
+            Protected under mutual NDA upon request.
+          </span>
 
-          <Button
-            type="submit"
-            variant="gold"
-            size="lg"
-            loading={isSubmitting}
-            rightIcon={!isSubmitting ? <Send className="w-4 h-4 ml-1" /> : undefined}
-            disabled={isSubmitting}
-            className="w-full sm:w-auto"
-            id="submit-contact-button"
-          >
-            {isSubmitting ? (
-              <span className="flex items-center gap-2">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Submitting Requirements...
+          <MagneticWrap>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#141619] hover:bg-[#C59B27] disabled:opacity-60 text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+            >
+              <span>
+                {isSubmitting ? "Sending Inquiry..." : "Send Project Inquiry →"}
               </span>
-            ) : (
-              "Submit Project Requirements"
-            )}
-          </Button>
+            </button>
+          </MagneticWrap>
         </div>
       </form>
     </div>

@@ -84,6 +84,7 @@ export const featuredProjects: ProjectItem[] = [
     isInternalDemo: false,
     badgeText: "Flagship Enterprise Case Study",
     liveUrl: "https://netuorderos.io/",
+    image: "/images/projects/{4FB1A74A-C7C6-4BC2-820D-4E6CAD6B52B6}.png",
     shortDescription:
       "An end-to-end enterprise e-commerce order management, multi-warehouse inventory, accounting ledger, API integration gateway, and fulfillment automation platform built for high-volume multi-channel sellers.",
     fullOverview:
@@ -470,7 +471,7 @@ export const featuredProjects: ProjectItem[] = [
     isInternalDemo: false,
     badgeText: "Consumer Platform & Admin Ecosystem",
     liveUrl: "https://karodeal.in",
-    image: "/images/projects/karodeal-preview.svg",
+    image: "/images/projects/{32BF39FF-1E53-4BB9-BADC-90DE45C79236}.png",
     operatingSystem: "Web, Mobile PWA, Cloud (Next.js, Node.js)",
     shortDescription:
       "KaroDeal is a cashback and deals platform where users find verified offers from stores like Amazon, Flipkart and Myntra, shop through tracked links, and earn real withdrawable cashback in a wallet.",
@@ -809,6 +810,7 @@ export const featuredProjects: ProjectItem[] = [
     isInternalDemo: false,
     badgeText: "Official Business Cloud SaaS",
     liveUrl: "https://netutechno.tech/",
+    image: "/images/projects/{036704A8-AB55-44CA-8638-A31BA4B44DCA}.png",
     operatingSystem: "Web Cloud SaaS (Next.js, BullMQ, Meta Cloud API)",
     shortDescription:
       "A production-grade WhatsApp bulk messaging SaaS powered by the official Meta Cloud API—enabling businesses to organize E.164-sanitized contact sheets, design approved rich templates, and broadcast campaigns with real-time webhook delivery tracking.",
@@ -962,6 +964,7 @@ export const featuredProjects: ProjectItem[] = [
     isInternalDemo: false,
     badgeText: "Premier Workplace OS & HR Platform",
     liveUrl: "https://hros-frontend.vercel.app/",
+    image: "/images/projects/{7C71C07B-ADD5-4E63-AA67-985D00B4BBF0}.png",
     operatingSystem: "Web Cloud SaaS (Next.js 14, WebSocket, PostgreSQL)",
     shortDescription:
       "An all-in-one enterprise Team Workspace, HR Operations & Task Management platform unifying real-time WhatsApp-grade team chat, drag-and-drop Kanban sprint boards, automated leave workflows, org hierarchy, and sovereign audit compliance.",

@@ -2,9 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { blogsData } from "@/config/blogs";
-import { SectionHeading } from "@/components/shared/SectionHeading";
 import { BlogListClient } from "@/components/blog/BlogListClient";
-import { CTASection } from "@/components/shared/CTASection";
 
 export const metadata: Metadata = {
   title: "Tech Blog & Engineering Insights — Netu Techno (Netutechno)",
@@ -108,35 +106,11 @@ export default function BlogPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogStructuredData) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogStructuredData),
+        }}
       />
-
-      {/* Hero Header Banner */}
-      <section className="bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-14 pb-16 border-b border-[#DFD9CD]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            badge="IT & Engineering Insights"
-            title="Modern Software, Agentic AI & Cloud Architecture"
-            description="Practical engineering blueprints, deep architectural teardowns, and actionable insights from Netu Techno (Netutechno) for teams building resilient, high-performance digital systems."
-            titleAs="h1"
-          />
-        </div>
-      </section>
-
-      {/* Main Blog Articles Feed */}
-      <section className="py-12 lg:py-16 bg-[#EFEBE1]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-          <BlogListClient initialPosts={blogsData} />
-        </div>
-      </section>
-
-      {/* Project CTA Section */}
-      <CTASection
-        headline="Have a Business Problem That Demands Deep Technical Rigor?"
-        description="Whether you're architecting an autonomous AI agent workflow, modernizing a legacy system, or scaling full-stack web platforms, Netu Techno (Netutechno) engineers are ready to assist."
-        primaryButtonText="Schedule Architecture Consultation"
-        primaryButtonHref="/contact"
-      />
+      <BlogListClient initialPosts={blogsData} />
     </>
   );
 }
