@@ -19,7 +19,7 @@ export function CapabilitiesIndex() {
               Capabilities Index
             </span>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em]">
-              Full-Spectrum Software Engineering
+              Complete Software Engineering
             </h2>
           </div>
           <div className="lg:col-span-5 lg:text-right">

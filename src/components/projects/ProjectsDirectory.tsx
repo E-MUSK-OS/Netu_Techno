@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, Check } from "lucide-react";
 import { ProjectItem } from "@/config/projects";
 import { siteConfig } from "@/config/site";
 import {
@@ -64,7 +65,37 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [hoveredSlug, setHoveredSlug] = useState<string>(projects[0]?.slug ?? "");
   const [mobileOpenSlug, setMobileOpenSlug] = useState<string | null>(null);
+  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState<boolean>(false);
+  const filterDropdownRef = useRef<HTMLDivElement>(null);
   const [cursor, setCursor] = useState({ x: 75, y: 25 });
+
+  useEffect(() => {
+    if (!isFilterDropdownOpen) return;
+
+    const handleClickOutside = (event: MouseEvent | TouchEvent) => {
+      if (
+        filterDropdownRef.current &&
+        !filterDropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsFilterDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsFilterDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFilterDropdownOpen]);
 
   const categories = useMemo(() => {
     const unique = Array.from(new Set(projects.map((p) => p.category)));
@@ -158,10 +189,10 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                 <CountUpNumber target={100} suffix="%" />
               </div>
               <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
-                In-House Engineering
+                Dedicated Engineering
               </div>
               <p className="mt-1 text-[11px] font-mono text-[#7D838B]">
-                [Placeholder: Add years of experience]
+                Engineering reliable software since 2021
               </p>
             </div>
           </div>
@@ -171,8 +202,78 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
       {/* 2. Text-Only Category Filter + Option A: Full-Width Interactive List */}
       <section className="py-16 lg:py-24 bg-white border-b border-[#E4DFD3]">
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
-          {/* Text-Only Category Filter with Animated Underline (No Pills/Buttons) */}
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-[#E4DFD3] pb-4">
+          {/* Mobile / Tablet Compact Category Dropdown */}
+          <div ref={filterDropdownRef} className="relative lg:hidden">
+            <button
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded={isFilterDropdownOpen}
+              aria-label="Filter projects by category"
+              onClick={() => setIsFilterDropdownOpen((prev) => !prev)}
+              className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border bg-[#FAF8F4] text-left font-display text-base font-bold tracking-tight text-[#141619] shadow-[0_1px_2px_rgba(20,22,25,0.04)] transition-colors cursor-pointer ${
+                isFilterDropdownOpen
+                  ? "border-[#C59B27]"
+                  : "border-[#E4DFD3] hover:border-[#C59B27]/60"
+              }`}
+            >
+              <span className="min-w-0 flex-1 truncate">
+                {selectedCategory === "All" ? "All Categories" : selectedCategory}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 shrink-0 text-[#9A7611] transition-transform duration-200 ${
+                  isFilterDropdownOpen ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            <AnimatePresence>
+              {isFilterDropdownOpen && (
+                <motion.div
+                  role="listbox"
+                  aria-label="Project categories"
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute left-0 right-0 top-full mt-2 z-30 rounded-lg border border-[#E4DFD3] bg-white py-1.5 shadow-[0_12px_32px_-8px_rgba(20,22,25,0.14)] overflow-hidden"
+                >
+                  {categories.map((category) => {
+                    const isActive = selectedCategory === category;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        role="option"
+                        aria-selected={isActive}
+                        onClick={() => {
+                          setSelectedCategory(category);
+                          setMobileOpenSlug(null);
+                          setIsFilterDropdownOpen(false);
+                        }}
+                        className={`w-full flex items-center justify-between gap-3 px-4 py-3 text-left text-sm sm:text-base font-display tracking-tight transition-colors cursor-pointer ${
+                          isActive
+                            ? "bg-[#FAF8F4] text-[#141619] font-bold"
+                            : "text-[#4A5058] font-medium hover:bg-[#FAF8F4]/70 hover:text-[#141619]"
+                        }`}
+                      >
+                        <span className="leading-snug">{category}</span>
+                        {isActive && (
+                          <Check
+                            className="w-4 h-4 shrink-0 text-[#9A7611]"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Desktop Text-Only Category Filter with Animated Underline (No Pills/Buttons) */}
+          <div className="hidden lg:flex flex-wrap items-center gap-x-8 gap-y-3 border-b border-[#E4DFD3] pb-4">
             {categories.map((category) => {
               const isActive = selectedCategory === category;
               return (

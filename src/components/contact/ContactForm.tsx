@@ -80,8 +80,8 @@ export function ContactForm() {
   };
 
   return (
-    <div className="w-full border-t-2 border-[#141619] bg-[#FFFFFF] border-x border-b border-x-[#E4DFD3] border-b-[#E4DFD3] p-6 sm:p-10">
-      <div className="mb-8 pb-6 border-b border-[#E4DFD3]">
+    <div className="w-full border-t-2 border-[#141619] bg-[#FFFFFF] border-x border-b border-x-[#E4DFD3] border-b-[#E4DFD3] p-5 sm:p-10">
+      <div className="mb-6 pb-5 sm:mb-8 sm:pb-6 border-b border-[#E4DFD3]">
         <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A7611] mb-2">
           Project Brief
         </div>
@@ -205,13 +205,20 @@ export function ContactForm() {
               htmlFor="phone"
               className="block font-mono text-[11px] uppercase tracking-[0.18em] text-[#4A5058] mb-2"
             >
-              Phone / WhatsApp
+              Phone / WhatsApp *
             </label>
             <input
               id="phone"
               type="tel"
-              placeholder="+91 ..."
-              {...register("phone")}
+              inputMode="numeric"
+              maxLength={10}
+              pattern="[0-9]{10}"
+              placeholder="10-digit mobile number"
+              {...register("phone", {
+                onChange: (e) => {
+                  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                },
+              })}
               className="w-full px-4 py-3 text-sm bg-[#FAF8F4] border border-[#E4DFD3] focus:border-[#141619] focus:outline-none text-[#141619] placeholder:text-[#7D838B]"
             />
             {errors.phone && (
@@ -361,7 +368,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-[#141619] hover:bg-[#C59B27] disabled:opacity-60 text-white text-sm font-semibold transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#141619] hover:bg-[#C59B27] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer"
             >
               <span>
                 {isSubmitting ? "Sending Inquiry..." : "Send Project Inquiry →"}

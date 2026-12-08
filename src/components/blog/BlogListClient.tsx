@@ -95,7 +95,7 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
                 </TextMaskReveal>
               </h1>
               <p className="text-base sm:text-lg text-[#4A5058] leading-relaxed max-w-2xl">
-                Deep technical teardowns on multi-tenant SaaS, autonomous workflows, database reliability, and cloud systems from the Netu Techno guild.
+                Deep technical teardowns on cloud SaaS, autonomous workflows, database reliability, and cloud systems from the Netu Techno guild.
               </p>
             </div>
 

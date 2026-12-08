@@ -20,14 +20,14 @@ export const servicesData: ServiceItem[] = [
     slug: "custom-software-development",
     title: "Custom Software Development",
     shortDescription:
-      "Purpose-built software tailored to your proprietary operational workflows, business rules, and scaling needs.",
+      "Dedicated software tailored to your proprietary operational workflows, business rules, and scaling needs.",
     summary:
       "We design and build bespoke software applications engineered specifically around your company's unique operational requirements and customer workflows.",
     iconName: "Code2",
     whoNeedsThis:
-      "Organizations whose specialized workflows outgrow off-the-shelf software or companies requiring proprietary digital systems to establish competitive operational advantage.",
+      "Organizations whose specialized workflows outgrow packaged software or companies requiring proprietary digital systems to establish competitive operational advantage.",
     problemsSolved: [
-      "Rigid off-the-shelf SaaS platforms that force suboptimal business workarounds",
+      "Rigid packaged SaaS platforms that force suboptimal business workarounds",
       "Manual data handoffs across disconnected departmental spreadsheets",
       "Legacy software that cannot be extended with new capabilities or modern integrations",
       "High licensing costs for software where 80% of features remain unused",
@@ -35,7 +35,7 @@ export const servicesData: ServiceItem[] = [
     whatWeDeliver: [
       "Comprehensive requirements discovery and domain architecture specification",
       "Tailored web applications built with TypeScript, Next.js, and modern relational databases",
-      "Role-based access control (RBAC), multi-level audit logs, and security controls",
+      "Granular access control (RBAC), detailed audit logs, and security controls",
       "Clean, modular codebase with automated testing, CI/CD pipelines, and maintainable documentation",
     ],
     technicalApproach:
@@ -43,7 +43,7 @@ export const servicesData: ServiceItem[] = [
     businessOutcomes: [
       "100% operational alignment with your specific business logic",
       "Elimination of recurring seat-based license bloat",
-      "Zero dependency on rigid third-party feature roadmaps",
+      "Zero dependency on rigid external vendor roadmaps",
       "High data integrity and team productivity across departments",
     ],
     technologies: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Tailwind CSS"],
@@ -54,12 +54,12 @@ export const servicesData: ServiceItem[] = [
     slug: "custom-wordpress-development",
     title: "Custom & WordPress Web Development",
     shortDescription:
-      "High-converting custom websites, bespoke WordPress themes & plugins, headless CMS architectures, and lightning-fast digital experiences.",
+      "Conversion focused custom websites, tailored WordPress themes and plugins, headless CMS architectures, and fast digital experiences.",
     summary:
-      "We build bespoke custom websites and high-performance WordPress platforms engineered with clean code, intuitive admin controls, enterprise security, and sub-second page loads.",
+      "We build custom websites and WordPress platforms engineered with clean code, intuitive admin controls, enterprise security, and rapid page loads.",
     iconName: "Globe",
     whoNeedsThis:
-      "Businesses seeking professional, high-converting digital storefronts, marketing sites, or custom WordPress web solutions without generic bloated themes and security vulnerabilities.",
+      "Businesses seeking professional, conversion focused digital storefronts, marketing sites, or custom WordPress web solutions without generic bloated themes and security vulnerabilities.",
     problemsSolved: [
       "Slow, bloated WordPress templates with security vulnerabilities and plugin conflicts",
       "Rigid page builders that break after updates and create vendor lock-in",
@@ -68,7 +68,7 @@ export const servicesData: ServiceItem[] = [
     ],
     whatWeDeliver: [
       "Bespoke custom WordPress themes & native Gutenberg block architectures",
-      "Custom WordPress plugins built without third-party security vulnerabilities",
+      "Custom WordPress plugins built without external plugin vulnerabilities",
       "Headless WordPress paired with Next.js/React frontends for maximum speed",
       "Enterprise-grade speed optimization, caching layers, SEO architecture, and hardened security",
     ],
@@ -88,9 +88,9 @@ export const servicesData: ServiceItem[] = [
     slug: "saas-product-engineering",
     title: "SaaS Product Engineering",
     shortDescription:
-      "Scalable multi-tenant architectures, subscription billing, reliable authentication, and responsive product dashboards.",
+      "Scalable shared tenant architectures, subscription billing, reliable authentication, and responsive product dashboards.",
     summary:
-      "From MVP conception to high-concurrency SaaS platforms, we build resilient, secure, and intuitive cloud software products.",
+      "From MVP conception to high concurrency SaaS platforms, we build resilient, secure, and intuitive cloud software products.",
     iconName: "Layers",
     whoNeedsThis:
       "B2B startups and established enterprises launching digital subscription products, client portals, or customer-facing SaaS platforms.",
@@ -122,7 +122,7 @@ export const servicesData: ServiceItem[] = [
     slug: "api-system-integration",
     title: "API & System Integration",
     shortDescription:
-      "Bi-directional data sync, third-party platform connectors, webhook pipelines, and robust error recovery systems.",
+      "Two way data sync, external platform connectors, webhook pipelines, and reliable error recovery systems.",
     summary:
       "Eliminate data silos by interconnecting ERPs, CRMs, payment gateways, internal databases, and external partner APIs.",
     iconName: "Workflow",
@@ -132,7 +132,7 @@ export const servicesData: ServiceItem[] = [
       "Fragmented customer and financial data split across disparate systems",
       "Manual data re-entry leading to costly discrepancies and order delays",
       "Silent sync failures and untracked API rate limits causing lost records",
-      "Complex third-party API changes breaking mission-critical business workflows",
+      "Complex external API changes breaking core business workflows",
     ],
     whatWeDeliver: [
       "Custom RESTful & GraphQL API gateway connectors",
@@ -141,9 +141,9 @@ export const servicesData: ServiceItem[] = [
       "Bi-directional data transformation, schema mapping, and validation layers",
     ],
     technicalApproach:
-      "We build resilient integration middleware using asynchronous queues (BullMQ/Redis) and idempotent handlers. Every event is logged with transaction IDs to provide total auditability and self-healing recovery.",
+      "We build resilient integration middleware using asynchronous queues (BullMQ/Redis) and idempotent handlers. Every event is logged with transaction IDs to provide total auditability and automated recovery.",
     businessOutcomes: [
-      "Real-time synchronized data across CRM, ERP, and operational tools",
+      "Live synchronized data across CRM, ERP, and operational tools",
       "Elimination of manual export/import and CSV spreadsheet headaches",
       "Near-zero data loss during network blips or external vendor downtime",
       "Accelerated partner onboarding through standardized API endpoints",
@@ -156,9 +156,9 @@ export const servicesData: ServiceItem[] = [
     slug: "amazon-advertising-services",
     title: "Amazon Advertising & Marketing Services",
     shortDescription:
-      "Full-funnel Amazon Ads campaign management, Sponsored Products, Brands, Display, DSP programmatic media, and profit-driven ROAS scaling.",
+      "Complete funnel Amazon Ads campaign management, Sponsored Products, Brands, Display, DSP programmatic media, and ROI focused ROAS scaling.",
     summary:
-      "We provide end-to-end advertising management for brands, vendors, and marketplace sellers across the Amazon ecosystem. From algorithmic bid optimization and keyword harvesting to DSP programmatic retargeting and Amazon Marketing Cloud (AMC) attribution, we scale ad revenues while protecting profit margins.",
+      "We provide comprehensive advertising management for brands, vendors, and marketplace sellers across the Amazon ecosystem. From algorithmic bid optimization and keyword harvesting to DSP programmatic retargeting and Amazon Marketing Cloud attribution, we scale ad revenues while protecting profit margins.",
     iconName: "Megaphone",
     whoNeedsThis:
       "Brand owners, manufacturers, enterprise marketplace sellers, and agencies looking to scale advertising revenue, improve ACOS/ROAS efficiency, launch new products profitably, and gain market share across Amazon marketplaces.",
@@ -179,7 +179,7 @@ export const servicesData: ServiceItem[] = [
       "We combine programmatic bid rules, search query volume modeling, and automated reporting pipelines via the Amazon Advertising API. Every campaign is segmented by customer intent (brand defense, competitor conquesting, category discovery) with strict budget allocation and hourly bid adjustments to maximize top-of-search conversion rates.",
     businessOutcomes: [
       "Measurable decrease in blended ACOS with elevated Return on Ad Spend (ROAS)",
-      "Accelerated organic search rankings fueled by targeted, high-converting ad velocity",
+      "Accelerated organic search rankings fueled by targeted, conversion focused ad velocity",
       "Expanded brand visibility and category market share defense against competitors",
       "Predictable advertising revenue scaling backed by transparent attribution reporting",
     ],
@@ -199,12 +199,12 @@ export const servicesData: ServiceItem[] = [
     slug: "ecommerce-technology",
     title: "E-Commerce Technology",
     shortDescription:
-      "Custom checkout experiences, multi-channel marketplace integrations, inventory sync, and fulfillment automation.",
+      "Custom checkout experiences, marketplace integrations, inventory sync, and fulfillment automation.",
     summary:
-      "Enterprise e-commerce engineering that optimizes order routing, keeps multi-channel inventory synchronized, and streamlines customer purchasing.",
+      "Enterprise ecommerce engineering that optimizes order routing, keeps marketplace inventory synchronized, and streamlines customer purchasing.",
     iconName: "ShoppingCart",
     whoNeedsThis:
-      "Direct-to-consumer (D2C) brands, B2B wholesale distributors, and multi-channel retailers seeking seamless checkout, automated inventory, and order fulfillment.",
+      "Direct to consumer (D2C) brands, B2B wholesale distributors, and marketplace retailers seeking seamless checkout, automated inventory, and order fulfillment.",
     problemsSolved: [
       "Overselling and stock discrepancies across marketplaces and web storefronts",
       "High checkout drop-off rates caused by sluggish or rigid cart interfaces",
@@ -213,12 +213,12 @@ export const servicesData: ServiceItem[] = [
     ],
     whatWeDeliver: [
       "Headless storefronts and custom checkout flows with microsecond response times",
-      "Centralized real-time inventory synchronization engine across multi-warehouses",
+      "Centralized live inventory synchronization engine across distributed warehouses",
       "Automated shipping carrier API integrations (rate calculation, label creation, tracking)",
       "B2B quote-to-order portals with corporate account hierarchy and price rule tables",
     ],
     technicalApproach:
-      "We design headless e-commerce architectures utilizing edge caching, optimistic UI updates, and webhook-driven inventory ledger updates to prevent concurrency conflicts during flash sales.",
+      "We design headless ecommerce architectures utilizing edge caching, optimistic UI updates, and webhook powered inventory ledger updates to prevent concurrency conflicts during flash sales.",
     businessOutcomes: [
       "Higher checkout conversion rates from optimized checkout speed",
       "Substantial drop in fulfillment labor hours via automated workflows",
@@ -235,7 +235,7 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       "Intelligent workflows, document processing, notification pipelines, and automated reporting systems.",
     summary:
-      "Automate repetitive operational procedures, document generation, approval hierarchies, and alert systems so your team focuses on high-leverage growth.",
+      "Automate repetitive operational procedures, document generation, approval hierarchies, and alert systems so your team focuses on strategic growth.",
     iconName: "Cpu",
     whoNeedsThis:
       "Companies spending hundreds of employee hours on repetitive data transcription, status tracking, manual invoicing, and multi-step approval coordination.",
@@ -246,7 +246,7 @@ export const servicesData: ServiceItem[] = [
       "Lack of centralized visibility into where internal requests are stalled",
     ],
     whatWeDeliver: [
-      "End-to-end workflow automation bots and rule engines",
+      "Complete workflow automation bots and rule engines",
       "Automated PDF document compilation, template merging, and delivery pipelines",
       "Multi-stage approval triggers integrated with Slack, Email, and SMS notifications",
       "Automated reconciliations, metric aggregations, and executive PDF digest reports",
@@ -269,7 +269,7 @@ export const servicesData: ServiceItem[] = [
     shortDescription:
       "Infrastructure modernization, database query indexing, Core Web Vitals performance tuning, and 24/7 reliability.",
     summary:
-      "Make your applications lightning fast, resilient under load, cost-efficient, and easy to maintain with modern cloud best practices.",
+      "Make your applications fast, resilient under load, cost efficient, and easy to maintain with modern cloud best practices.",
     iconName: "Cloud",
     whoNeedsThis:
       "Businesses experiencing slow page load times, high cloud server bills, database timeouts, or deployment anxiety.",
@@ -282,13 +282,13 @@ export const servicesData: ServiceItem[] = [
     whatWeDeliver: [
       "Comprehensive performance audit (Core Web Vitals, API latency, DB query profiling)",
       "Database schema indexing, connection pooling (PgBouncer), and caching architecture",
-      "Modern CI/CD automated deployment pipelines with zero-downtime rolling updates",
+      "Modern CI/CD automated deployment pipelines with zero downtime rolling updates",
       "Proactive error tracking (Sentry), uptime telemetry, and health check endpoints",
     ],
     technicalApproach:
       "We pinpoint exact system latency bottlenecks using profilers and APM telemetry. We apply edge caching, bundle size reduction, database index optimization, and right-sized compute resources.",
     businessOutcomes: [
-      "Sub-second page load times improving conversion rates and SEO rankings",
+      "Rapid page load times improving conversion rates and SEO rankings",
       "Reduction in monthly cloud infrastructure hosting expenses",
       "High reliability with graceful error degradation and automated recovery",
       "Confidence in releasing updates multiple times daily without customer disruption",

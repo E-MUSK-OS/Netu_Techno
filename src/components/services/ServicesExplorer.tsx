@@ -85,7 +85,7 @@ export function ServicesExplorer() {
             <div className="lg:col-span-4 lg:pb-1">
               <TextMaskReveal delay={0.1}>
                 <p className="text-sm sm:text-base text-[#4A5058] leading-relaxed">
-                  Eight focused engineering disciplines—from custom SaaS and marketplace APIs to high-speed web platforms.
+                  Eight focused engineering disciplines covering custom SaaS, marketplace APIs, and fast web platforms.
                 </p>
               </TextMaskReveal>
             </div>
@@ -125,20 +125,20 @@ export function ServicesExplorer() {
       <section className="bg-white border-b border-[#E4DFD3]">
         <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E4DFD3]">
-            <div className="py-10 sm:py-12 sm:pr-8">
-              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+            <div className="py-8 sm:py-10 sm:pr-8">
+              <div className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#141619]">
                 <CountUpNumber target={8} />
               </div>
               <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
                 Core Disciplines
               </div>
               <p className="mt-1 text-xs text-[#7D838B]">
-                Full-stack engineering, commerce, APIs &amp; cloud
+                Complete engineering, commerce, APIs &amp; cloud
               </p>
             </div>
 
-            <div className="py-10 sm:py-12 sm:px-8">
-              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+            <div className="py-8 sm:py-10 sm:px-8">
+              <div className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#141619]">
                 <CountUpNumber target={100} suffix="%" />
               </div>
               <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">
@@ -149,8 +149,8 @@ export function ServicesExplorer() {
               </p>
             </div>
 
-            <div className="py-10 sm:py-12 sm:pl-8">
-              <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
+            <div className="py-8 sm:py-10 sm:pl-8">
+              <div className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-[#141619]">
                 <CountUpNumber target={1} suffix=" Day" />
               </div>
               <div className="mt-2 text-xs font-mono uppercase tracking-wider text-[#9A7611] font-semibold">

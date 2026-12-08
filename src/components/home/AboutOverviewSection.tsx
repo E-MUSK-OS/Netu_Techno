@@ -36,7 +36,7 @@ export function AboutOverviewSection() {
             </p>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Every project is built with clean code, clear milestones, and 100% source code ownership—focused on real business results rather than unnecessary complexity.
+              Every project is built with clean code, clear milestones, and 100% source code ownership, focused on real business results rather than unnecessary complexity.
             </p>
 
             <div className="pt-2">

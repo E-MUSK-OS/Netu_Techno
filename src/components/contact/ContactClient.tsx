@@ -18,7 +18,7 @@ const ENGAGEMENT_STEPS = [
     num: "02",
     title: "1-Business-Day Response",
     detail:
-      "Every inquiry goes directly to our principal engineering team—not a generic sales script.",
+      "Every inquiry goes directly to our principal engineering team, not a generic sales script.",
   },
   {
     num: "03",
@@ -59,7 +59,7 @@ export function ContactClient() {
       {/* 1. Opening Hero + Hairline Contact Strip */}
       <section
         onMouseMove={handleMouseMove}
-        className="relative bg-[#FAF8F4] pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-[#E4DFD3] overflow-hidden"
+        className="relative bg-[#FAF8F4] pt-8 pb-10 sm:pt-14 sm:pb-20 border-b border-[#E4DFD3] overflow-hidden"
         style={{
           backgroundImage: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(197, 155, 39, 0.08), transparent 65%)`,
         }}
@@ -81,43 +81,43 @@ export function ContactClient() {
           </div>
 
           {/* Thin Hairline Direct Contact Strip */}
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#E4DFD3]">
-            <div className="py-5 sm:pr-6 border-b lg:border-b-0 lg:border-r border-[#E4DFD3]">
+          <div className="mt-8 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-[#E4DFD3]">
+            <div className="py-4 sm:py-5 sm:pr-6 border-b lg:border-b-0 sm:border-r border-[#E4DFD3]">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7D838B]">
                 Email
               </div>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="mt-2 block text-sm font-medium text-[#141619] hover:text-[#9A7611] transition-colors"
+                className="mt-1.5 sm:mt-2 block text-sm font-medium text-[#141619] hover:text-[#9A7611] transition-colors"
               >
                 {siteConfig.contact.email}
               </a>
             </div>
-            <div className="py-5 sm:px-6 border-b lg:border-b-0 lg:border-r border-[#E4DFD3]">
+            <div className="py-4 sm:py-5 sm:pl-6 lg:px-6 border-b lg:border-b-0 lg:border-r border-[#E4DFD3]">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7D838B]">
                 Phone / WhatsApp
               </div>
               <a
                 href={`tel:${siteConfig.contact.phone.replace(/[^0-9+]/g, "")}`}
-                className="mt-2 block text-sm font-medium text-[#141619] hover:text-[#9A7611] transition-colors"
+                className="mt-1.5 sm:mt-2 block text-sm font-medium text-[#141619] hover:text-[#9A7611] transition-colors"
               >
                 {siteConfig.contact.phone}
               </a>
             </div>
-            <div className="py-5 sm:pr-6 lg:px-6 border-b sm:border-b-0 sm:border-r border-[#E4DFD3]">
+            <div className="py-4 sm:py-5 sm:pr-6 lg:px-6 border-b sm:border-b-0 sm:border-r border-[#E4DFD3]">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7D838B]">
                 Studio
               </div>
-              <div className="mt-2 text-sm font-medium text-[#141619]">
+              <div className="mt-1.5 sm:mt-2 text-sm font-medium text-[#141619]">
                 Surat, Gujarat 394107
               </div>
             </div>
-            <div className="py-5 sm:pl-6">
+            <div className="py-4 sm:py-5 sm:pl-6">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7D838B]">
                 Hours
               </div>
-              <div className="mt-2 text-sm font-medium text-[#141619]">
-                Mon – Fri, 9:00 AM – 6:30 PM IST
+              <div className="mt-1.5 sm:mt-2 text-sm font-medium text-[#141619]">
+                Mon to Fri, 9:00 AM to 6:30 PM IST
               </div>
             </div>
           </div>
@@ -125,10 +125,10 @@ export function ContactClient() {
       </section>
 
       {/* 2. Sticky Split Inquiry Workspace */}
-      <section className="py-14 lg:py-24 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section className="py-10 lg:py-24 bg-[#FAF8F4] border-b border-[#E4DFD3]">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Sticky Expectations */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-10">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 lg:space-y-10">
             <div>
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
                 How We Engage

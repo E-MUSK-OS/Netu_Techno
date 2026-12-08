@@ -139,7 +139,7 @@ export function HorizontalWork() {
           {featuredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="snap-start shrink-0 w-[85vw] sm:w-[68vw] lg:w-[44vw] rounded-2xl bg-[#FAF8F4] border border-[#E4DFD3] border-t-2 border-t-[#141619] p-7 sm:p-9 flex flex-col justify-between group hover:bg-white hover:border-[#C59B27]/60 hover:shadow-[0_12px_32px_rgba(20,22,25,0.06)] transition-all duration-300"
+              className="snap-start shrink-0 w-[85vw] sm:w-[68vw] lg:w-[44vw] border-t-2 border-[#141619] pt-6 flex flex-col justify-between group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono">

@@ -62,7 +62,7 @@ export function HomeHero() {
       {/* Top Metadata Coordinates */}
       <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-14 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
         <span className="text-[#9A7611] font-semibold">
-          Netu Techno — Surat, India
+          Netu Techno · Surat, India
         </span>
         <span className="hidden sm:inline">21.1702° N, 72.8311° E</span>
       </div>
@@ -80,7 +80,7 @@ export function HomeHero() {
             </TextMaskReveal>
             <TextMaskReveal delay={0.08}>
               <p className="mt-5 text-base sm:text-lg text-[#4A5058] leading-relaxed max-w-2xl">
-                From multi-channel ERPs and commerce backends to official messaging SaaS and workplace platforms—we architect systems built for 24/7 operational reliability.
+                We build reliable software for enterprise operations, ecommerce, business messaging, and workplace management.
               </p>
             </TextMaskReveal>
           </div>
@@ -88,7 +88,7 @@ export function HomeHero() {
           <div className="lg:col-span-3 space-y-6 lg:pb-2">
             <TextMaskReveal delay={0.12}>
               <p className="text-sm sm:text-base text-[#4A5058] leading-relaxed">
-                Custom web platforms, multi-tenant SaaS, and operational automation—built from scratch with full code ownership.
+                Custom web platforms, cloud SaaS, and operational automation built from scratch with full code ownership.
               </p>
             </TextMaskReveal>
 

@@ -9,21 +9,21 @@ const steps = [
     number: "01",
     title: "System Audit & Scope",
     detail:
-      "We map your existing bottlenecks, spreadsheets, and third-party APIs before writing a single line of code.",
+      "We map your existing bottlenecks, spreadsheets, and external APIs before writing a single line of code.",
     deliverable: "Technical blueprint & fixed milestone plan",
   },
   {
     number: "02",
     title: "Relational Architecture",
     detail:
-      "Schema design, role-based access boundaries, and queue topology built for ACID data integrity from day one.",
+      "Schema design, granular access boundaries, and queue topology built for ACID data integrity from day one.",
     deliverable: "PostgreSQL schema & API contract",
   },
   {
     number: "03",
     title: "Iterative Engineering",
     detail:
-      "Weekly working builds in TypeScript, Next.js, and Node.js—reviewed directly with your operations team.",
+      "Weekly working builds in TypeScript, Next.js, and Node.js, reviewed directly with your operations team.",
     deliverable: "Staging previews & automated checks",
   },
   {

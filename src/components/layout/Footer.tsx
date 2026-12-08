@@ -29,7 +29,7 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-[#B8B3A6] leading-relaxed max-w-sm">
-              Custom software engineering, SaaS platforms, and operational automation — built in Surat, Gujarat for teams worldwide.
+              Custom software engineering, SaaS platforms, and operational automation, built in Surat, Gujarat for teams worldwide.
             </p>
 
             <div className="pt-1 text-xs font-mono text-[#8C877B]">

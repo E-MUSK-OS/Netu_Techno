@@ -142,7 +142,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               <div className="w-full h-full flex flex-col justify-between p-8 md:p-14 bg-[#FFFFFF]">
                 <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-6">
                   <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611]">
-                    System Telemetry // {data.shortTitle}
+                    System Telemetry · {data.shortTitle}
                   </span>
                   <span className="font-mono text-xs text-[#7D838B]">
                     {data.heroVisual.headline}
@@ -221,7 +221,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-5">
-                01 // Overview
+                01 Overview
               </div>
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.18] tracking-[-0.02em] text-[#141619]">
                 {data.overview.leadSentence}
@@ -252,7 +252,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="flex items-center justify-between gap-6 mb-8">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611]">
-              02 // The Challenge
+              02 The Challenge
             </div>
             <div className="font-mono text-xs text-[#7D838B]">
               {String(data.challenge.lines.length).padStart(2, "0")} Core Bottlenecks
@@ -295,7 +295,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                   className="py-6 group hover:pl-3 transition-all duration-300"
                 >
                   <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#9A7611] mb-2">
-                    0{idx + 1} // Friction Point
+                    0{idx + 1} Friction Point
                   </div>
                   <p className="text-sm md:text-base leading-relaxed text-[#4A5058] group-hover:text-[#141619] transition-colors">
                     {line}
@@ -311,7 +311,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
-            03 // The Approach
+            03 The Approach
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
@@ -410,7 +410,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-12">
-            04 // Visual Showcase
+            04 Visual Showcase
           </div>
 
           {/* Differently sized dual-speed frames */}
@@ -420,7 +420,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
               className="lg:col-span-7 border border-[#E4DFD3] bg-[#FAF8F4] p-8 md:p-12 min-h-[340px] flex flex-col justify-between"
             >
               <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#7D838B]">
-                Primary Interface // {data.shortTitle}
+                Primary Interface · {data.shortTitle}
               </div>
               <div className="my-10">
                 <div className="font-display text-2xl md:text-3xl font-bold text-[#141619] leading-tight">
@@ -456,7 +456,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                 ))}
               </div>
               <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D838B]">
-                Zero-latency telemetry
+                Instant telemetry
               </div>
             </motion.div>
           </div>
@@ -510,7 +510,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
-            05 // Results
+            05 Results
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
@@ -546,7 +546,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       <section className="py-14 md:py-28 lg:py-32 bg-[#FFFFFF] border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-10">
-            06 // Tech Stack
+            06 Tech Stack
           </div>
 
           <div className="flex flex-wrap items-baseline gap-x-5 gap-y-4">
@@ -577,13 +577,13 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             className="max-w-[1100px] mx-auto px-6 md:px-12"
           >
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-8">
-              07 // Client Perspective
+              07 Client Perspective
             </div>
             <blockquote className="font-display text-2xl sm:text-4xl md:text-5xl font-bold leading-[1.2] tracking-[-0.02em] text-[#141619]">
               &ldquo;{data.clientQuote.quote}&rdquo;
             </blockquote>
             <div className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-[#7D838B]">
-              {data.clientQuote.author} — {data.clientQuote.role}
+              {data.clientQuote.author}, {data.clientQuote.role}
             </div>
           </motion.div>
         </section>
@@ -601,7 +601,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-6">
             <span>Next Project</span>
             <span>
-              {data.nextProject.industry} — {data.nextProject.year}
+              {data.nextProject.industry} · {data.nextProject.year}
             </span>
           </div>
 

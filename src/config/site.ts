@@ -29,7 +29,7 @@ export const siteConfig = {
     careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL || "info@netutechno.com",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+91 82007 05348",
     address: "83, Sardar Nagar Soc., Amroli Kosad Road, Gujarat Housing Board, Surat, Gujarat 394107, India",
-    workingHours: "Monday – Friday: 9:00 AM – 6:30 PM IST (Global Coverage Available)",
+    workingHours: "Monday to Friday: 9:00 AM to 6:30 PM IST (Global Coverage Available)",
     whatsapp: "https://wa.me/918200705348",
     instagram: "https://www.instagram.com/netu_techno",
     linkedin: "https://www.linkedin.com/company/netu-techno",

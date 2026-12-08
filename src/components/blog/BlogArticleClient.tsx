@@ -210,7 +210,7 @@ export function BlogArticleClient({ post, nextPost }: BlogArticleClientProps) {
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-4">
             <span>Next Article</span>
             <span>
-              {nextPost.category} — {nextPost.readTime}
+              {nextPost.category} · {nextPost.readTime}
             </span>
           </div>
           <div className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-[-0.025em] leading-[1.2] text-[#141619] group-hover:text-[#9A7611] group-hover:translate-x-2 transition-all duration-300 max-w-4xl">

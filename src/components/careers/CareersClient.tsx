@@ -21,7 +21,7 @@ const perks = [
   {
     number: "02",
     title: "Fair pay",
-    line: "Merit-based packages, reviews on time, yearly rewards.",
+    line: "Competitive packages, timely reviews, yearly rewards.",
   },
   {
     number: "03",
@@ -41,7 +41,7 @@ const perks = [
   {
     number: "06",
     title: "Modern stack",
-    line: "Next.js, TypeScript, PostgreSQL, Tailwind, AI-assisted workflows.",
+    line: "Next.js, TypeScript, PostgreSQL, Tailwind, modern workflows.",
   },
 ];
 
@@ -54,12 +54,12 @@ const hiringSteps = [
   {
     number: "02",
     title: "Technical sync",
-    detail: "A 30-minute conversation with an engineering lead about real architecture.",
+    detail: "A 30 minute conversation with an engineering lead about real architecture.",
   },
   {
     number: "03",
     title: "Practical task",
-    detail: "A short, realistic coding exercise mirroring day-to-day work in our stack.",
+    detail: "A short, realistic coding exercise mirroring daily engineering work in our stack.",
   },
   {
     number: "04",
@@ -277,7 +277,7 @@ export function CareersClient() {
         <div className="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
           <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
             <span className="text-[#9A7611] font-semibold">
-              Careers — Surat, India &amp; Hybrid
+              Careers · Surat, India &amp; Hybrid
             </span>
             <span className="hidden sm:inline">Engineering Guild</span>
           </div>

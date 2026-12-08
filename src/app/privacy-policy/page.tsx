@@ -222,7 +222,7 @@ export default function PrivacyPolicyPage() {
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-normal">
                     At <strong className="text-[#273138]">{siteConfig.legalName}</strong> (operating as{" "}
                     <strong className="text-[#273138]">{siteConfig.name}</strong> or{" "}
-                    <strong className="text-[#273138]">Netutechno</strong>), data privacy is not a checkbox — it is an
+                    <strong className="text-[#273138]">Netutechno</strong>), data privacy is not a checkbox. It is an
                     engineering requirement. We build enterprise software architectures, business automation pipelines,
                     and custom web applications with strict isolation, zero data monetization, and end-to-end security.
                   </p>

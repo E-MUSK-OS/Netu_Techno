@@ -8,7 +8,7 @@ import { ClosingCtaSection } from "@/components/shared/ClosingCtaSection";
 const faqs = [
   {
     q: "What types of software does Netu Techno build?",
-    a: "We build custom web applications, multi-tenant SaaS platforms, ERP & inventory systems, API integrations, and workflow automation tailored to your operations.",
+    a: "We build custom web applications, cloud SaaS platforms, ERP & inventory systems, API integrations, and workflow automation tailored to your operations.",
   },
   {
     q: "Do we own 100% of the source code?",
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: "How do projects start?",
-    a: "Every engagement starts with a focused technical discovery call and a clear milestone roadmap—with mutual NDA protection before reviewing proprietary workflows.",
+    a: "Every engagement starts with a focused technical discovery call and a clear milestone roadmap, backed by mutual NDA protection before reviewing proprietary workflows.",
   },
   {
     q: "Do you support teams outside Surat?",

@@ -23,7 +23,7 @@ const proofFigures = [
     suffix: "k+",
     decimals: 0,
     label: "Monthly Orders Synced",
-    note: "Processed across multi-warehouse hubs",
+    note: "Processed across distributed warehouse hubs",
   },
   {
     value: 100,

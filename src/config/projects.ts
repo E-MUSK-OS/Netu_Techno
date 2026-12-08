@@ -74,10 +74,10 @@ export const featuredProjects: ProjectItem[] = [
     title: "Netu OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
     name: "Netu OrderOS — Enterprise Multi-Channel E-Commerce, Warehouse & ERP Platform",
     subtitle:
-      "Unified Marketplace Sync, Multi-Warehouse WMS, Video Packing Verification, API Gateway & Accounting Engine",
+      "Unified Marketplace Sync, Distributed Warehouse WMS, Video Packing Verification, API Gateway & Accounting Engine",
     category: "Enterprise ERP & WMS",
-    industry: "High-Volume Multi-Channel Retail & Logistics",
-    client: "Confidential High-Volume Multi-Channel Brand & Logistics Seller",
+    industry: "High Volume Retail & Logistics",
+    client: "Confidential High Volume Brand & Logistics Seller",
     timeline: "In Active Development (Enterprise Scale)",
     status: "In Development",
     featured: true,
@@ -86,18 +86,18 @@ export const featuredProjects: ProjectItem[] = [
     liveUrl: "https://netuorderos.io/",
     image: "/images/projects/{4FB1A74A-C7C6-4BC2-820D-4E6CAD6B52B6}.png",
     shortDescription:
-      "An end-to-end enterprise e-commerce order management, multi-warehouse inventory, accounting ledger, API integration gateway, and fulfillment automation platform built for high-volume multi-channel sellers.",
+      "A complete enterprise ecommerce order management, distributed warehouse inventory, accounting ledger, API integration gateway, and fulfillment automation platform built for high volume sellers.",
     fullOverview:
-      "Netu OrderOS is an enterprise-grade multi-channel e-commerce order management, multi-warehouse inventory, double-entry accounting ledger, and fulfillment automation platform engineered for high-volume brand operators. Architected to eliminate fractured data silos between marketplaces (Amazon SP-API, Myntra, custom webstores) and on-the-ground warehouse operations, Netu OrderOS unifies real-time order ingestion, multi-location variant matrices, automated video packing verification (VMS), thermal label printing hardware integration (PrintBridge), double-entry party ledgers, event-driven workflow state orchestration, and resilient API gateway middleware under a single, highly resilient software architecture.",
+      "Netu OrderOS is an enterprise ecommerce order management, distributed warehouse inventory, double entry accounting ledger, and fulfillment automation platform engineered for high volume brand operators. Designed to eliminate data silos between marketplaces (Amazon SP API, Myntra, custom webstores) and warehouse operations, Netu OrderOS unifies live order ingestion, variant matrices across locations, automated video packing verification (VMS), thermal label printing hardware integration (PrintBridge), party ledgers, event workflow orchestration, and resilient API gateway middleware.",
     businessChallenge:
-      "High-volume multi-channel sellers struggle with fragmented order sync delays, stock discrepancies across regional warehouses, packing dispute fraud, manual spreadsheet coordination, incompatible third-party API schemas, and disconnected accounting ledgers causing costly fulfillment errors and administrative friction.",
+      "High volume sellers struggle with fragmented order sync delays, stock discrepancies across regional warehouses, packing dispute fraud, manual spreadsheet coordination, incompatible external API schemas, and disconnected accounting ledgers causing costly fulfillment errors and administrative friction.",
     solutionDelivered:
-      "Architected an end-to-end monolithic and micro-service hybrid ERP platform with layered Node.js/Express API, dual HTTP/WebSocket servers, Prisma PostgreSQL database, automated Amazon SP-API cron synchronization, VMS video packing verification, double-entry financial ledgers, zero-dialog PrintBridge desktop thermal printing, event-driven workflow queue workers, and a self-healing API gateway with dead-letter queue recovery.",
+      "Architected a complete ERP platform with a layered Node.js and Express API, dual HTTP and WebSocket servers, Prisma PostgreSQL database, automated Amazon SP API cron synchronization, VMS video packing verification, financial ledgers, instant PrintBridge desktop thermal printing, background workflow queue workers, and an automated API gateway with dead letter queue recovery.",
     problemStatement: [
-      "Marketplace Sync Fragility & Rate-Limiting: High-volume Amazon SP-API and Myntra order flows frequently suffered from API rate-limit throttling, unhandled payload drops, and delayed order status synchronization.",
-      "Multi-Warehouse Inventory Desynchronization: Maintaining real-time stock counts across multiple physical warehouses, tracking raw materials vs. finished product variants, and handling inter-warehouse transit without duplicate bookings caused severe stockouts and overselling.",
-      "Fulfillment Disputes & Packing Fraud: Without tamper-proof packing station auditing, customer return claims, empty box allegations, and carrier discrepancies resulted in significant financial leakage.",
-      "Thermal Shipping Label Bottlenecks: Standard web browser printing dialogues created unacceptable latency (5–10 seconds per order) on high-speed fulfillment conveyor lines.",
+      "Marketplace Sync Fragility & Rate Limiting: High volume Amazon SP API and Myntra order flows suffered from API throttling, unhandled payload drops, and delayed order status synchronization.",
+      "Warehouse Inventory Desynchronization: Maintaining accurate stock counts across multiple physical warehouses, tracking raw materials vs. finished product variants, and handling transfers without duplicate bookings caused stockouts and overselling.",
+      "Fulfillment Disputes & Packing Fraud: Without verified packing station auditing, customer return claims, empty box allegations, and carrier discrepancies resulted in significant financial leakage.",
+      "Thermal Shipping Label Bottlenecks: Standard web browser printing dialogues created unacceptable latency (5 to 10 seconds per order) on high-speed fulfillment conveyor lines.",
       "Disjointed Financial & Party Accounting: Managing purchase challans, sales invoices, tax compliance, and supplier party ledgers across separate accounting spreadsheets led to monthly reconciliation nightmares.",
       "Departmental Siloing & Manual Spreadsheet Coordination: Disjointed multi-step operations requiring manual CSV data entry across internal departments caused multi-day turnaround delays and unlogged stock alteration records.",
       "Third-Party API Incompatibility & Silent Sync Drops: Incompatible legacy partner data payloads (CRM, ERP, and payment providers) caused silent transaction drops and lacked centralized dead-letter recovery.",
@@ -139,12 +139,12 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Core Modules",
         value: "11 Enterprise Modules",
-        description: "End-to-end coverage spanning marketplace ingestion, WMS, VMS packing, accounting, API gateway, and workflow automation",
+        description: "Complete coverage spanning marketplace ingestion, WMS, VMS packing, accounting, API gateway, and workflow automation",
       },
       {
         label: "Hardware Label Sync",
         value: "< 250ms",
-        description: "Zero-dialog one-click thermal printing via native PrintBridge desktop daemon",
+        description: "Instant one click thermal printing via native PrintBridge desktop daemon",
       },
       {
         label: "Batch & Event Throughput",
@@ -154,7 +154,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "API & Sync Health",
         value: "99.98% Uptime",
-        description: "Continuous operational uptime with zero-loss dead-letter queue recovery",
+        description: "Continuous operational uptime with automated dead letter queue recovery",
       },
       {
         label: "Workflow Automation",
@@ -240,7 +240,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-marketplace-order-engine",
         moduleNumber: "01",
-        title: "Multi-Channel Marketplace & Order Engine",
+        title: "Marketplace & Order Synchronization Engine",
         technicalComponents: [
           "amazonOrder",
           "amazonBatch",
@@ -263,7 +263,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-inventory-sku-mapping",
         moduleNumber: "02",
-        title: "Multi-Warehouse Inventory, Products & SKU Mapping",
+        title: "Distributed Warehouse Inventory, Products & SKU Mapping",
         technicalComponents: [
           "warehouse",
           "inventory",
@@ -328,7 +328,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-hr-rbac-operators",
         moduleNumber: "05",
-        title: "HR, Operators & Role-Based Access Control",
+        title: "HR, Operators & Role Based Access Control",
         technicalComponents: [
           "auth",
           "userManagement",
@@ -350,7 +350,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-notifications-analytics",
         moduleNumber: "06",
-        title: "Real-Time Notifications & Analytics Dashboard",
+        title: "Live Notifications & Analytics Dashboard",
         technicalComponents: [
           "notification",
           "amazonAnalytics",
@@ -369,7 +369,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-storage-multitenant-config",
         moduleNumber: "07",
-        title: "Enterprise Storage & Multi-Tenant Configuration",
+        title: "Enterprise Storage & Shared Tenant Configuration",
         technicalComponents: [
           "company",
           "clientConfiguration",
@@ -414,7 +414,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-gateway-proxy",
         moduleNumber: "10",
-        title: "Resilient API Gateway & Dead-Letter Queue (DLQ)",
+        title: "Resilient API Gateway & Dead Letter Queue (DLQ)",
         technicalComponents: ["rateLimiter", "circuitBreaker", "deadLetterQueue", "jsonTransformer"],
         description:
           "High-availability middleware gateway bridging external marketplaces, legacy ERPs, and carriers with zero data loss.",
@@ -427,7 +427,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-analytics-widgets",
         moduleNumber: "11",
-        title: "Server-Driven Operations Console & Streaming Widgets",
+        title: "Server Driven Operations Console & Streaming Widgets",
         technicalComponents: ["streamingRsc", "cacheManager", "rlsPolicy", "metricChart"],
         description:
           "High-performance operations portal built on React Server Components with database row-level security and dynamic widgets.",
@@ -446,7 +446,7 @@ export const featuredProjects: ProjectItem[] = [
       statLabel: "Automated Fulfillment with VMS & PrintBridge Sync",
       metrics: [
         { label: "Active Warehouses", value: "4 Regional Hubs" },
-        { label: "PrintBridge Sync", value: "Zero-Dialog Real-Time" },
+        { label: "PrintBridge Sync", value: "Instant Live Print" },
         { label: "VMS Audit Trail", value: "100% Video Logged" },
         { label: "API Gateway Sync", value: "99.98% Health (0 Errors)" },
         { label: "Workflow Queues", value: "14,820 Jobs / 24h" },
@@ -460,9 +460,9 @@ export const featuredProjects: ProjectItem[] = [
     title: "KaroDeal — India's Cashback & Deals Platform",
     name: "KaroDeal — India's Cashback & Deals Platform",
     subtitle:
-      "Affiliate Tracking Engine, Multi-Store App Deep Linking, Proof Verification Pipeline & Integrated Wallet Ecosystem",
-    category: "Web Application & E-Commerce",
-    industry: "Consumer E-Commerce & Affiliate Cashback",
+      "Affiliate Tracking Engine, Store Deep Linking, Proof Verification Pipeline & Integrated Wallet Ecosystem",
+    category: "Web Application & Ecommerce",
+    industry: "Consumer Ecommerce & Affiliate Cashback",
     client: "Own Product",
     year: "2026",
     timeline: "2026 Production Deployment",
@@ -478,13 +478,13 @@ export const featuredProjects: ProjectItem[] = [
     fullOverview:
       "KaroDeal helps Indian shoppers save money. Users browse curated deals, click through to the store, then submit order proof to claim cashback. Approved cashback is credited to their KaroDeal wallet and can be withdrawn via UPI, bank transfer or Amazon Pay. A full admin panel lets the team manage deals, claims, payouts, users and analytics.",
     businessChallenge:
-      "Indian e-commerce shoppers face fragmented discount tracking, unreliable coupon codes, and convoluted affiliate payout journeys. Concurrently, deal operators struggle with mobile affiliate tracking drops, high-resolution proof verification bottlenecks (especially iPhone HEIC formats), fraudulent return claims, and heavy administrative overhead managing manual user payouts and dispute tickets.",
+      "Indian ecommerce shoppers face fragmented discount tracking, unreliable coupon codes, and confusing affiliate payout journeys. Deal operators also struggle with mobile tracking drops, high resolution proof verification bottlenecks (especially iPhone HEIC formats), fraudulent return claims, and heavy manual work managing payouts and dispute tickets.",
     solutionDelivered:
-      "Architected an end-to-end full-stack cashback and deals platform powered by Next.js, React, Tailwind CSS, Node.js/Express, and PostgreSQL with Prisma ORM. Integrated deep linking for top Indian shopping apps (Amazon, Flipkart, Myntra, Ajio, Meesho, Nykaa), an automated proof upload pipeline with client-side image compression and HEIC conversion via Cloudinary, a dual-rate slab-based cashback engine, a missing-cashback ticket system with real-time user-admin chat, and a high-security administrative management suite.",
+      "Architected a complete cashback and deals platform powered by Next.js, React, Tailwind CSS, Node.js, Express, and PostgreSQL with Prisma ORM. Integrated deep linking for major Indian shopping apps (Amazon, Flipkart, Myntra, Ajio, Meesho, Nykaa), an automated proof upload pipeline with browser image compression and HEIC conversion via Cloudinary, a dual rate slab cashback engine, a missing cashback ticket system with live user and admin chat, and a secure administrative suite.",
     problemStatement: [
-      "Affiliate Attribution & Tracking Drops: Mobile shoppers navigating via browser redirects frequently lose affiliate tracking cookies unless routed directly into native e-commerce apps via mobile deep linking.",
-      "Proof Verification & Media Bottlenecks: Handling high-resolution invoice screenshots and modern iPhone HEIC image formats caused severe bandwidth bottlenecks and storage bloat without automated client-side compression.",
-      "Fraudulent Claims & No-Return Verification: Ensuring users do not cancel or return orders post-cashback disbursement required structured proof submissions (tax invoice, review screenshot, and no-return window validation).",
+      "Affiliate Attribution & Tracking Drops: Mobile shoppers navigating via browser redirects frequently lose affiliate tracking cookies unless routed directly into native shopping apps via mobile deep linking.",
+      "Proof Verification & Media Bottlenecks: Handling high resolution invoice screenshots and modern iPhone HEIC image formats caused bandwidth bottlenecks and storage bloat without automated browser compression.",
+      "Fraudulent Claims & Return Verification: Ensuring users do not cancel or return orders after cashback disbursement required structured proof submissions covering tax invoices, review screenshots, and return window checks.",
       "Complex Payout Workflows: Managing multi-tiered cashback states (pending, confirmed, available) and manual disbursements across UPI, direct bank transfers, and Amazon Pay created administrative delays.",
       "Dispute Resolution & Support Friction: Lack of direct communication channels between shoppers and administrators led to missing-cashback tickets remaining unresolved or dropped.",
       "Administrative Scaling & Deal Velocity: Bulk updating hundreds of flash sales and multi-store offers manually caused stale listings and missed festive promotional windows.",
@@ -521,7 +521,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Primary Platform",
         value: "Next.js & PWA",
-        description: "Mobile-first web application with app deep linking, offline resilience, and bottom nav",
+        description: "Responsive web application with app deep linking, offline resilience, and bottom nav",
       },
       {
         label: "Integrated Stores",
@@ -536,7 +536,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Claim Approval Speed",
         value: "< 2 Hours",
-        description: "Automated proof verification pipeline with client-side image compression",
+        description: "Automated proof verification pipeline with browser image compression",
       },
       {
         label: "Total Cashback Disbursed",
@@ -546,7 +546,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Active Deals & Offers",
         value: "5,000+ Deals",
-        description: "Curated offers with typo-tolerant search and Excel bulk management",
+        description: "Curated offers with typo tolerant search and Excel bulk management",
       },
     ],
     architectureOverview: {
@@ -611,7 +611,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-deal-search-discovery",
         moduleNumber: "01",
-        title: "Deals, Stores & Typo-Tolerant Search Engine",
+        title: "Deals, Stores & Typo Tolerant Search Engine",
         technicalComponents: [
           "dealSearch",
           "storeCatalog",
@@ -651,7 +651,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-cashback-proof-verification",
         moduleNumber: "03",
-        title: "Slab-Based Cashback & Multi-Proof Verification Pipeline",
+        title: "Slab Based Cashback & Proof Verification Pipeline",
         technicalComponents: [
           "cashbackCalculator",
           "proofUploader",
@@ -672,7 +672,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-wallet-payout-ledger",
         moduleNumber: "04",
-        title: "Digital Wallet, Ledger & Multi-Channel Payouts",
+        title: "Digital Wallet, Ledger & Instant Payouts",
         technicalComponents: [
           "walletLedger",
           "balanceStateMachine",
@@ -693,7 +693,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-dispute-tickets-chat",
         moduleNumber: "05",
-        title: "Missing-Cashback Ticket System & Real-Time Support Chat",
+        title: "Missing Cashback Ticket System & Live Support Chat",
         technicalComponents: [
           "ticketManager",
           "disputeEngine",
@@ -786,8 +786,8 @@ export const featuredProjects: ProjectItem[] = [
       metrics: [
         { label: "Active Stores", value: "Amazon, Flipkart, Myntra+" },
         { label: "Payout Options", value: "UPI, Bank, Amazon Pay" },
-        { label: "Proof Engine", value: "Auto-Compressed & HEIC" },
-        { label: "Dispute Chat", value: "Socket.IO Real-Time" },
+        { label: "Proof Engine", value: "Compressed & HEIC" },
+        { label: "Dispute Chat", value: "Socket.IO Live Chat" },
         { label: "Admin Hierarchy", value: "Granular RBAC Modules" },
         { label: "Platform Uptime", value: "99.9% Vercel Cloud" },
       ],
@@ -813,16 +813,16 @@ export const featuredProjects: ProjectItem[] = [
     image: "/images/projects/{036704A8-AB55-44CA-8638-A31BA4B44DCA}.png",
     operatingSystem: "Web Cloud SaaS (Next.js, BullMQ, Meta Cloud API)",
     shortDescription:
-      "A production-grade WhatsApp bulk messaging SaaS powered by the official Meta Cloud API—enabling businesses to organize E.164-sanitized contact sheets, design approved rich templates, and broadcast campaigns with real-time webhook delivery tracking.",
+      "A production WhatsApp bulk messaging SaaS powered by the official Meta Cloud API. Businesses can organize E.164 sanitized contact sheets, design approved rich templates, and broadcast campaigns with live webhook delivery tracking.",
     fullOverview:
-      "WhatsMsg is an official Meta WhatsApp Cloud API SaaS platform engineered to eliminate the account-ban risks of unofficial WhatsApp Web scrapers and QR-code automation tools. Businesses can import contacts via Excel, CSV, or PDF into dedicated, server-paginated contact sheets with automatic E.164 global phone sanitization and smart duplicate replacement. Campaigns are composed using approved image, PDF catalog, or text templates with dynamic personalization variables, dispatched asynchronously through BullMQ background queues with zero browser timeouts, and tracked in real time via verifiable Meta delivery and read webhooks.",
+      "WhatsMsg is an official Meta WhatsApp Cloud API SaaS platform engineered to eliminate the account ban risks of unofficial WhatsApp Web scrapers and QR automation tools. Businesses can import contacts via Excel, CSV, or PDF into dedicated, paginated contact sheets with automatic E.164 global phone sanitization and smart duplicate replacement. Campaigns are composed using approved image, PDF catalog, or text templates with dynamic personalization variables, dispatched asynchronously through BullMQ background queues with zero browser timeouts, and tracked live via verifiable Meta delivery and read webhooks.",
     businessChallenge:
       "Businesses running WhatsApp outreach frequently suffer from sudden number bans caused by unofficial browser scrapers, messy unformatted contact spreadsheets with duplicate records, browser timeouts during large broadcasts, and unreliable delivery metrics.",
     solutionDelivered:
-      "Built a multi-tenant Next.js Cloud SaaS integrated directly with the official Meta WhatsApp Cloud API. Implemented automated Excel/CSV/PDF contact parsing with E.164 normalization and smart per-sheet duplicate replacement, real-time template previews with dynamic variables, controlled BullMQ background batch queuing, and live Meta webhook listeners for Queued, Sent, Delivered, Read, and Failed receipts.",
+      "Built a shared tenant Next.js Cloud SaaS integrated directly with the official Meta WhatsApp Cloud API. Implemented automated Excel, CSV, and PDF contact parsing with E.164 normalization and smart duplicate replacement, live template previews with dynamic variables, controlled BullMQ background batch queuing, and live Meta webhook listeners for Queued, Sent, Delivered, Read, and Failed receipts.",
     problemStatement: [
       "Unofficial Scraper & QR Automation Bans: Relying on unofficial WhatsApp Web automation exposes business phone numbers to permanent platform bans and unreliable session disconnects.",
-      "Unstructured Contact Lists & Duplicate Records: Uploading raw Excel, CSV, or PDF contact lists without E.164 normalization or per-sheet deduplication causes failed sends and repeated outreach.",
+      "Unstructured Contact Lists & Duplicate Records: Uploading raw Excel, CSV, or PDF contact lists without E.164 normalization or sheet deduplication causes failed sends and repeated outreach.",
       "Browser Timeouts on Bulk Broadcasts: Sending campaigns to thousands of recipients synchronously from the client interface triggers request timeouts and dropped messages.",
       "Lack of Verifiable Delivery Telemetry: Many bulk tools display fabricated counters rather than authentic Sent, Delivered, Read, and Failed statuses from Meta callbacks.",
     ],
@@ -853,7 +853,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Queue Engine",
         value: "BullMQ Batches",
-        description: "Zero browser timeouts on sheet-wide bulk campaign broadcasts",
+        description: "Zero browser timeouts on full sheet bulk campaign broadcasts",
       },
       {
         label: "Compliance",
@@ -863,7 +863,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Data Hygiene",
         value: "E.164 + Dedup",
-        description: "Global phone sanitization and smart per-sheet duplicate replacement",
+        description: "Global phone sanitization and smart sheet duplicate replacement",
       },
     ],
     architectureOverview: {
@@ -907,7 +907,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-bullmq-broadcasts",
         moduleNumber: "03",
-        title: "BullMQ Sheet-Wide Broadcast Engine",
+        title: "BullMQ Full Sheet Broadcast Engine",
         technicalComponents: ["bullmqWorker", "batchDispatcher", "rateController"],
         description:
           "Asynchronous campaign execution engine built to process large contact sheets without browser timeouts.",
@@ -920,13 +920,13 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-webhook-delivery-reports",
         moduleNumber: "04",
-        title: "Real-Time Meta Webhook Delivery Reports",
+        title: "Live Meta Webhook Delivery Reports",
         technicalComponents: ["metaWebhooks", "statusTracker", "tenantIsolation"],
         description:
           "Verifiable campaign telemetry powered exclusively by official Meta Cloud API status callbacks.",
         features: [
           "Live status tracking across Queued, Sent, Delivered, Read, and Failed message states",
-          "Zero fabricated counters—every metric is backed by authentic Meta webhook callbacks",
+          "Zero fabricated counters, with every metric backed by authentic Meta webhook callbacks",
           "End-to-end tenant isolation separating client accounts, templates, and campaign analytics",
         ],
       },
@@ -936,7 +936,7 @@ export const featuredProjects: ProjectItem[] = [
       accentColor: "#25D366",
       headline: "WhatsMsg Official Meta Cloud API & BullMQ Telemetry",
       statMetric: "99.9% Delivery",
-      statLabel: "Official Meta Webhooks & Zero-Timeout Queue Engine",
+      statLabel: "Official Meta Webhooks & Timeout Free Queue Engine",
       metrics: [
         { label: "Infrastructure", value: "Official Meta Cloud API" },
         { label: "Queue Engine", value: "BullMQ Batch Worker" },
@@ -953,7 +953,7 @@ export const featuredProjects: ProjectItem[] = [
     title: "HROS — Team Workspace, HR Operations & Task Management",
     name: "HROS — Team Workspace, HR Operations & Task Management",
     subtitle:
-      "WhatsApp-Grade WebSocket Team Chat, Visual Kanban Boards, Automated Leave Lifecycle, RBAC Org Hierarchy & Sovereign Audit Trail",
+      "Instant WebSocket Team Chat, Visual Kanban Boards, Automated Leave Lifecycle, RBAC Org Hierarchy & Sovereign Audit Trail",
     category: "Enterprise HR & Workplace OS",
     industry: "Enterprise Team Collaboration & HR Operations",
     client: "Own Product",
@@ -967,13 +967,13 @@ export const featuredProjects: ProjectItem[] = [
     image: "/images/projects/{7C71C07B-ADD5-4E63-AA67-985D00B4BBF0}.png",
     operatingSystem: "Web Cloud SaaS (Next.js 14, WebSocket, PostgreSQL)",
     shortDescription:
-      "An all-in-one enterprise Team Workspace, HR Operations & Task Management platform unifying real-time WhatsApp-grade team chat, drag-and-drop Kanban sprint boards, automated leave workflows, org hierarchy, and sovereign audit compliance.",
+      "A unified enterprise Team Workspace, HR Operations & Task Management platform combining instant team chat, interactive Kanban sprint boards, automated leave workflows, org hierarchy, and sovereign audit compliance.",
     fullOverview:
-      "HROS (Human Resources & Operations Operating System) is a unified workplace operating system engineered by Netu Techno to replace fragmented SaaS subscriptions (chat, sprint tracking, leave spreadsheets, and org charts) with one cohesive platform. Built on Next.js 14, TypeScript, WebSockets, and PostgreSQL, HROS delivers sub-20ms WhatsApp-grade team messaging with voice notes and audit-preserved soft-deletions, interactive React DnD + Zustand Kanban pipelines, 30-second automated leave applications with one-click manager approvals, multi-tier RBAC department hierarchies, company-wide broadcast pinboards, and an append-only AES-256 sovereign audit trail.",
+      "HROS (Human Resources & Operations Operating System) is a unified workplace operating system engineered by Netu Techno to replace fragmented SaaS subscriptions across chat, sprint tracking, leave spreadsheets, and org charts. Built on Next.js 14, TypeScript, WebSockets, and PostgreSQL, HROS delivers sub 20ms team messaging with voice notes and audit preserved deletions, interactive React DnD and Zustand Kanban pipelines, 30 second automated leave applications with instant manager approvals, RBAC department hierarchies, company broadcast pinboards, and an immutable AES 256 sovereign audit trail.",
     businessChallenge:
-      "Modern organizations lose velocity to fragmented tooling—teams chase leave approvals across email spreadsheets, scatter critical project context across consumer chat apps without security boundaries, and lack immutable forensic audit trails for sensitive role changes or deleted messages.",
+      "Modern organizations lose velocity to fragmented tooling. Teams chase leave approvals across email spreadsheets, scatter critical project context across consumer chat apps without security boundaries, and lack immutable forensic audit trails for sensitive role changes or deleted messages.",
     solutionDelivered:
-      "Engineered a unified multi-tenant workplace OS featuring ultra-low-latency (<20ms) WebSocket team chat with voice notes and immutable soft-delete preservation, fluid React DnD Kanban sprint boards with Zustand state management, an automated event-driven leave quota engine, multi-tier RBAC org charts, priority company broadcast pinboards, and an append-only AES-256 sovereign audit log.",
+      "Engineered a unified workplace OS featuring fast WebSocket team chat under 20ms with voice notes and immutable deletion preservation, fluid React DnD Kanban sprint boards with Zustand state management, an automated leave quota engine, hierarchical RBAC org charts, priority company broadcast pinboards, and an immutable AES 256 sovereign audit log.",
     problemStatement: [
       "Manual Leave Tracking & Spreadsheets: Chasing managers across email threads and manually reconciling leave quotas and public holidays creates operational friction and balance disputes.",
       "Disconnected Communication Silos: Critical sprint deliverables and team discussions scattered across consumer messaging apps lack department-gated security boundaries and task context.",
@@ -1001,12 +1001,12 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "WebSocket Latency",
         value: "< 20ms",
-        description: "Real-time WhatsApp-grade streaming with zero layout shift",
+        description: "Instant team streaming with zero layout shift",
       },
       {
         label: "Leave Workflows",
         value: "30s Apply",
-        description: "One-click manager approvals and automated quota balances",
+        description: "Single click manager approvals and automated quota balances",
       },
       {
         label: "Workspace Setup",
@@ -1016,7 +1016,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         label: "Audit Integrity",
         value: "AES-256 Logs",
-        description: "Append-only sovereign audit trail preserving soft-deletions",
+        description: "Immutable sovereign audit trail preserving deleted records",
       },
     ],
     architectureOverview: {
@@ -1033,7 +1033,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-hros-team-chat",
         moduleNumber: "01",
-        title: "WhatsApp-Grade Team Chat & Voice Notes",
+        title: "Instant Team Chat & Voice Notes",
         technicalComponents: ["websocketStream", "voiceNotes", "softDeleteAudit", "mediaPipeline"],
         description:
           "Real-time WebSocket team messaging engineered for sub-20ms delivery with department-gated channels and audit-grade deletion preservation.",
@@ -1059,7 +1059,7 @@ export const featuredProjects: ProjectItem[] = [
       {
         id: "module-hros-leave-management",
         moduleNumber: "03",
-        title: "Automated Leave & Time-Off Engine",
+        title: "Automated Leave & Time Off Engine",
         technicalComponents: ["leaveLifecycle", "quotaEngine", "managerApprovals", "holidayCalendar"],
         description:
           "Frictionless 30-second leave applications with one-click manager approvals, team absence calendars, and automated quota deductions.",
@@ -1120,8 +1120,8 @@ export const featuredProjects: ProjectItem[] = [
         { label: "Workspace Setup", value: "60-Second Onboarding" },
         { label: "Leave Approvals", value: "1-Click Manager Flow" },
         { label: "Kanban Engine", value: "React DnD + Zustand" },
-        { label: "Access Control", value: "Multi-Tier RBAC" },
-        { label: "Audit Compliance", value: "AES-256 Append-Only" },
+        { label: "Access Control", value: "Hierarchical RBAC" },
+        { label: "Audit Compliance", value: "AES 256 Immutable Log" },
       ],
     },
   },

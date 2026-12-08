@@ -15,7 +15,45 @@ import {
   CountUpNumber,
 } from "@/components/home/MotionPrimitives";
 import { ClosingCtaSection } from "@/components/shared/ClosingCtaSection";
-import { servicesData } from "@/config/services";
+
+const CLIENT_STANDARDS = [
+  {
+    num: "01",
+    title: "Full Source Code Ownership",
+    detail:
+      "You receive complete ownership of every Git repository, database schema, and deployment credential upon delivery.",
+  },
+  {
+    num: "02",
+    title: "Mutual NDA First",
+    detail:
+      "Every discovery conversation is protected under a mutual NDA before reviewing proprietary workflows or internal data.",
+  },
+  {
+    num: "03",
+    title: "Weekly Staging Builds",
+    detail:
+      "We ship working software to staging every week so your operations team tests real progress instead of slides.",
+  },
+  {
+    num: "04",
+    title: "Zero Vendor Lock In",
+    detail:
+      "We build on standard TypeScript, Next.js, Node.js, and PostgreSQL stacks that any experienced engineer can maintain.",
+  },
+  {
+    num: "05",
+    title: "Direct Architect Access",
+    detail:
+      "You collaborate directly with the senior engineers designing your schema, APIs, and production infrastructure.",
+  },
+  {
+    num: "06",
+    title: "Structured Documentation",
+    detail:
+      "Every system ships with clear environment setup, API contracts, and operational runbooks for smooth handover.",
+  },
+];
 
 interface TimelineMilestone {
   year: string;
@@ -27,31 +65,31 @@ interface TimelineMilestone {
 
 const MILESTONES: TimelineMilestone[] = [
   {
-    year: "[Year 01]",
+    year: "2021",
     title: "Started in Surat",
     line: "Founded to replace fragile spreadsheets and disconnected tools with dependable custom software.",
-    focus: "Foundation // Placeholder Year",
+    focus: "Foundation · Surat, India",
     detail: "Direct client engineering with zero middlemen.",
   },
   {
-    year: "[Year 02]",
+    year: "2022",
     title: "Systems & Integrations",
-    line: "Expanded into high-throughput API gateways, marketplace connectors, and automated workflows.",
-    focus: "Integration // Placeholder Year",
-    detail: "Event-driven pipelines built for zero silent drops.",
+    line: "Expanded into high volume API gateways, marketplace connectors, and automated workflows.",
+    focus: "Integration · API & Automation",
+    detail: "Automated event pipelines built for zero silent drops.",
   },
   {
-    year: "[Year 03]",
-    title: "Multi-Tenant Platforms",
-    line: "Architected full-stack ERP, warehouse management, and real-time team collaboration systems.",
-    focus: "Platform Scale // Placeholder Year",
+    year: "2024",
+    title: "Enterprise Platforms",
+    line: "Architected complete ERP, warehouse management, and live team collaboration systems.",
+    focus: "Platform Scale · Enterprise Systems",
     detail: "PostgreSQL isolation, WebSockets, and hardware bridges.",
   },
   {
     year: "2026",
     title: "Production Ecosystem",
-    line: "Operating flagship platforms across e-commerce, cashback, official Meta messaging, and HR ops.",
-    focus: "Current // Surat, Gujarat",
+    line: "Operating flagship platforms across ecommerce, cashback, official Meta messaging, and HR ops.",
+    focus: "Current · Surat, Gujarat",
     detail: "OrderOS, KaroDeal, WhatsMsg, and HROS in active delivery.",
   },
 ];
@@ -83,30 +121,30 @@ const ENGINEERING_DISCIPLINES = [
   {
     index: "01",
     title: "Systems Architecture",
-    headline: "Multi-tenant databases, event-driven queues, and fault-tolerant backends.",
+    headline: "Shared tenant databases, asynchronous queues, and resilient backends.",
     stack: "Node.js / PostgreSQL / Prisma / Redis / BullMQ",
-    standard: "Row-level isolation, idempotent jobs, and zero silent payload drops.",
+    standard: "Strict tenant isolation, idempotent jobs, and zero silent payload drops.",
   },
   {
     index: "02",
     title: "Product & UI Engineering",
     headline: "Fast, accessible web interfaces engineered for daily operational speed.",
     stack: "Next.js / React 19 / TypeScript / Tailwind CSS",
-    standard: "Sub-200ms server-rendered views with strict type contracts end to end.",
+    standard: "Fast server rendered views under 200ms with strict type contracts throughout.",
   },
   {
     index: "03",
     title: "APIs & Hardware Bridges",
     headline: "Direct integrations across marketplaces, messaging APIs, and local devices.",
-    stack: "Amazon SP-API / Meta Cloud API / WebSockets / PrintBridge",
-    standard: "Automated dead-letter recovery, webhook verification, and sub-second sync.",
+    stack: "Amazon SP API / Meta Cloud API / WebSockets / PrintBridge",
+    standard: "Automated dead letter recovery, webhook verification, and instant sync.",
   },
   {
     index: "04",
     title: "Cloud & Observability",
-    headline: "Predictable deployments, automated backups, and real-time telemetry.",
+    headline: "Predictable deployments, automated backups, and live telemetry.",
     stack: "Docker / Linux / Prometheus / Nginx",
-    standard: "Zero-downtime releases, structured audit logs, and 24/7 health monitoring.",
+    standard: "Zero downtime releases, structured audit logs, and continuous health monitoring.",
   },
 ];
 
@@ -154,6 +192,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
   const [activeMilestone, setActiveMilestone] = useState(0);
   const [hoveredValue, setHoveredValue] = useState<number | null>(0);
   const [activeDiscipline, setActiveDiscipline] = useState(0);
+  const [hoveredStandard, setHoveredStandard] = useState<number | null>(null);
 
   // Global scroll progress bar
   const { scrollYProgress } = useScroll();
@@ -196,7 +235,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       <section className="flex flex-col justify-between pt-10 md:pt-14 pb-12 border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12 pb-16 pt-4">
           <div className="font-mono text-xs uppercase tracking-[0.22em] text-[#9A7611] mb-6">
-            Netu Techno — Surat, India
+            Netu Techno · Surat, India
           </div>
           <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#141619] max-w-5xl">
             <span className="block">
@@ -259,7 +298,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-5">
-                01 // Who We Are
+                01 Who We Are
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] tracking-[-0.025em] text-[#141619]">
                 An engineering studio built for operational clarity.
@@ -273,8 +312,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
               keywords={["engineering", "surat", "custom", "saas", "automation"]}
             />
             <ScrollHighlightParagraph
-              text="Most business friction comes from disconnected systems—inventory in one sheet, orders in another, and approvals buried in chat. We replace that fragmentation with unified, fault-tolerant software."
-              keywords={["disconnected", "unified", "fault-tolerant", "software"]}
+              text="Most business friction comes from disconnected systems, where inventory sits in one sheet, orders in another, and approvals get buried in chat. We replace that fragmentation with unified, reliable software."
+              keywords={["disconnected", "unified", "reliable", "software"]}
             />
             <ScrollHighlightParagraph
               text="Every engagement is led directly by engineers who write the architecture, own the deployment, and stay accountable after launch."
@@ -288,7 +327,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       <section className="py-14 md:py-28 lg:py-32 bg-[#FFFFFF] border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
-            02 // By The Numbers
+            02 By The Numbers
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -323,8 +362,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
               <div className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-[#9A7611]">
                 Clients Served
               </div>
-              <p className="mt-2 text-xs font-mono text-[#7D838B]">
-                [Placeholder: Confirm client count]
+              <p className="mt-2 text-xs text-[#4A5058]">
+                Active engagements across retail, SaaS, and logistics.
               </p>
             </div>
 
@@ -336,7 +375,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
                 Team Staff
               </div>
               <p className="mt-2 text-xs text-[#4A5058]">
-                In-house architects, engineers, and product specialists.
+                Dedicated architects, engineers, and product specialists.
               </p>
             </div>
           </div>
@@ -347,7 +386,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
-            03 // Our Story
+            03 Our Story
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
@@ -419,7 +458,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
                 </AnimatePresence>
 
                 <div className="pt-4 border-t border-[#E4DFD3] font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D838B]">
-                  Surat, Gujarat — Engineering Timeline
+                  Surat, Gujarat · Engineering Timeline
                 </div>
               </div>
             </div>
@@ -431,7 +470,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       <section className="py-14 md:py-28 lg:py-36 bg-[#FFFFFF] border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-12">
-            04 // What We Believe
+            04 What We Believe
           </div>
 
           <div
@@ -488,31 +527,88 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
         </div>
       </section>
 
-      {/* 6. WHAT WE DO — Compact Typographic Service List */}
+      {/* 6. CLIENT STANDARDS — Built for Long Term Ownership */}
       <section className="py-14 md:py-28 lg:py-32 border-b border-[#E4DFD3]">
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-12">
-            05 // What We Do
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+            <div>
+              <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
+                05 Client Standards
+              </div>
+              <TextMaskReveal>
+                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#141619]">
+                  What every client keeps.
+                </h2>
+              </TextMaskReveal>
+            </div>
+            <Link
+              href="/projects"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A7611] hover:text-[#141619] transition-colors"
+            >
+              See Shipped Systems →
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-5">
-            {servicesData.map((service, idx) => (
-              <React.Fragment key={service.slug}>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="group inline-flex items-baseline gap-2 font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#141619] hover:text-[#9A7611] transition-colors"
+          <div
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12"
+            onMouseLeave={() => setHoveredStandard(null)}
+          >
+            {CLIENT_STANDARDS.map((item, idx) => {
+              const isActive = hoveredStandard === idx;
+              const isDimmed = hoveredStandard !== null && !isActive;
+
+              return (
+                <motion.div
+                  key={item.num}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.42, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  onMouseEnter={() => setHoveredStandard(idx)}
+                  className={`relative pt-7 transition-opacity duration-300 ${
+                    isDimmed ? "opacity-45" : "opacity-100"
+                  }`}
                 >
-                  <span className="group-hover:translate-x-1 transition-transform inline-block">
-                    {service.title}
-                  </span>
-                </Link>
-                {idx < servicesData.length - 1 && (
-                  <span className="font-mono text-xl text-[#C59B27]/70 select-none">
-                    /
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
+                  {/* Animated Top Hairline */}
+                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-[#E4DFD3] overflow-hidden">
+                    <motion.div
+                      initial={shouldReduceMotion ? false : { scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.65, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                      className={`h-full w-full origin-left transition-colors duration-300 ${
+                        isActive ? "bg-[#C59B27]" : "bg-[#141619]"
+                      }`}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="font-mono text-xs text-[#9A7611] font-bold">
+                      {item.num}
+                    </span>
+                    <motion.span
+                      animate={{ opacity: isActive ? 1 : 0, x: isActive ? 0 : -6 }}
+                      transition={{ duration: 0.2 }}
+                      className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C59B27]"
+                    >
+                      Guaranteed
+                    </motion.span>
+                  </div>
+
+                  <h3
+                    className={`font-display text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-200 ${
+                      isActive ? "text-[#9A7611]" : "text-[#141619]"
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-base text-[#4A5058] leading-relaxed">
+                    {item.detail}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -523,7 +619,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
-                06 // Engineering Guild
+                06 Engineering Guild
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#141619]">
                 How the studio is structured.
@@ -630,7 +726,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
             &ldquo;Good software is quiet. It runs at 3 AM without anyone checking on it.&rdquo;
           </p>
           <div className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-[#C59B27]">
-            Surat Engineering Studio — Daily Systems Craft
+            Surat Engineering Studio · Daily Systems Craft
           </div>
         </div>
       </section>

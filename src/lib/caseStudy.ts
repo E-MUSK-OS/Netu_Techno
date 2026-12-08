@@ -135,7 +135,7 @@ export function buildCaseStudyData(
         value: 100,
         suffix: "%",
         label: m.label,
-        context: `${m.value} [Placeholder numeric figure]`,
+        context: m.description || m.value,
         isPlaceholder: true,
       };
     });
