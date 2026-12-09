@@ -39,10 +39,10 @@ export const servicesData: ServiceItem[] = [
       "Clean, modular codebase with automated testing, CI/CD pipelines, and maintainable documentation",
     ],
     technicalApproach:
-      "We apply domain-driven design principles to model software entities around your real operations. Code is organized into clean, modular layers to ensure durability, low maintenance overhead, and rapid feature additions.",
+      "We apply domain modeling principles to organize software entities around your real operations. Code is structured into clean, modular layers to ensure durability, low maintenance overhead, and rapid feature additions.",
     businessOutcomes: [
       "100% operational alignment with your specific business logic",
-      "Elimination of recurring seat-based license bloat",
+      "Elimination of recurring seat license bloat",
       "Zero dependency on rigid external vendor roadmaps",
       "High data integrity and team productivity across departments",
     ],
@@ -62,7 +62,7 @@ export const servicesData: ServiceItem[] = [
       "Businesses seeking professional, conversion focused digital storefronts, marketing sites, or custom WordPress web solutions without generic bloated themes and security vulnerabilities.",
     problemsSolved: [
       "Slow, bloated WordPress templates with security vulnerabilities and plugin conflicts",
-      "Rigid page builders that break after updates and create vendor lock-in",
+      "Rigid page builders that break after updates and create vendor lock in",
       "Difficult content management workflows requiring technical assistance for simple edits",
       "Poor mobile responsiveness, broken layouts, and weak Core Web Vitals SEO scores",
     ],
@@ -70,13 +70,13 @@ export const servicesData: ServiceItem[] = [
       "Bespoke custom WordPress themes & native Gutenberg block architectures",
       "Custom WordPress plugins built without external plugin vulnerabilities",
       "Headless WordPress paired with Next.js/React frontends for maximum speed",
-      "Enterprise-grade speed optimization, caching layers, SEO architecture, and hardened security",
+      "Enterprise speed optimization, caching layers, SEO architecture, and hardened security",
     ],
     technicalApproach:
-      "We avoid heavy, bloated pre-made themes and fragile visual builders that degrade site speed. Every custom website is engineered with semantic HTML, modern Tailwind CSS, clean PHP/TypeScript, and optimized asset delivery to achieve top Google PageSpeed and Core Web Vitals ratings.",
+      "We avoid heavy, bloated template themes and fragile visual builders that degrade site speed. Every custom website is engineered with semantic HTML, modern Tailwind CSS, clean PHP or TypeScript, and optimized asset delivery to achieve top Google PageSpeed and Core Web Vitals ratings.",
     businessOutcomes: [
-      "Lightning-fast Core Web Vitals scores boosting organic Google SEO rankings",
-      "Effortless, intuitive content updates for your marketing and non-technical teams",
+      "Rapid Core Web Vitals scores boosting organic Google SEO rankings",
+      "Effortless, intuitive content updates for your marketing and editorial teams",
       "Robust security hardening against malware and automated vulnerability exploits",
       "Custom tailored visual design aligned 100% with your brand identity and conversion goals",
     ],
@@ -93,23 +93,23 @@ export const servicesData: ServiceItem[] = [
       "From MVP conception to high concurrency SaaS platforms, we build resilient, secure, and intuitive cloud software products.",
     iconName: "Layers",
     whoNeedsThis:
-      "B2B startups and established enterprises launching digital subscription products, client portals, or customer-facing SaaS platforms.",
+      "B2B startups and established enterprises launching digital subscription products, client portals, or customer facing SaaS platforms.",
     problemsSolved: [
       "Difficulty isolating tenant data securely in shared environments",
       "Complex billing and tier subscription lifecycle edge cases",
-      "Slow initial time-to-market due to boilerplate authentication and dashboard plumbing",
+      "Slow initial time to market due to boilerplate authentication and dashboard plumbing",
       "Platform performance bottlenecks when user concurrency increases",
     ],
     whatWeDeliver: [
-      "Multi-tenant data isolation architecture (row-level security or tenant schema isolation)",
+      "Shared tenant data isolation architecture using row level security or tenant schemas",
       "Secure authentication (SSO, OAuth2, MFA) and team workspace invitation flows",
       "Automated subscription billing, webhook reconciliations, and metered usage tracking",
-      "High-performance interactive management dashboards with analytics reporting",
+      "Fast interactive management dashboards with analytics reporting",
     ],
     technicalApproach:
       "We structure SaaS solutions with decoupled frontend and backend boundaries, resilient background job processing for async operations, and robust caching tiers to ensure responsiveness under spike loads.",
     businessOutcomes: [
-      "Rapid product launch with production-grade engineering standards",
+      "Rapid product launch with production engineering standards",
       "Low churn driven by intuitive UX and reliable performance",
       "Seamless recurring revenue capture with automated tier management",
       "Predictable infrastructure scaling costs as customer base expands",
@@ -130,22 +130,22 @@ export const servicesData: ServiceItem[] = [
       "Businesses juggling multiple SaaS tools, legacy databases, or partner ecosystems that require reliable, automated data synchronization without manual intervention.",
     problemsSolved: [
       "Fragmented customer and financial data split across disparate systems",
-      "Manual data re-entry leading to costly discrepancies and order delays",
+      "Manual data entry errors leading to costly discrepancies and order delays",
       "Silent sync failures and untracked API rate limits causing lost records",
       "Complex external API changes breaking core business workflows",
     ],
     whatWeDeliver: [
       "Custom RESTful & GraphQL API gateway connectors",
-      "Event-driven webhook ingestion handlers with cryptographic verification",
-      "Queue-backed retry mechanisms, exponential backoff, and dead-letter queues",
-      "Bi-directional data transformation, schema mapping, and validation layers",
+      "Asynchronous webhook ingestion handlers with cryptographic verification",
+      "Queue backed retry mechanisms, exponential backoff, and dead letter queues",
+      "Two way data transformation, schema mapping, and validation layers",
     ],
     technicalApproach:
       "We build resilient integration middleware using asynchronous queues (BullMQ/Redis) and idempotent handlers. Every event is logged with transaction IDs to provide total auditability and automated recovery.",
     businessOutcomes: [
       "Live synchronized data across CRM, ERP, and operational tools",
       "Elimination of manual export/import and CSV spreadsheet headaches",
-      "Near-zero data loss during network blips or external vendor downtime",
+      "Zero data loss during network blips or external vendor downtime",
       "Accelerated partner onboarding through standardized API endpoints",
     ],
     technologies: ["REST APIs", "GraphQL", "Webhooks", "Redis Queues", "Node.js", "TypeScript"],
@@ -169,14 +169,14 @@ export const servicesData: ServiceItem[] = [
       "Low conversion rates due to misaligned retail readiness, listing content, and ad traffic",
     ],
     whatWeDeliver: [
-      "Full-funnel campaign architecture across Sponsored Products, Sponsored Brands, and Sponsored Display",
-      "Amazon DSP (Demand-Side Platform) programmatic audience targeting and off-Amazon retargeting",
-      "Algorithmic bid adjustments, dayparting schedules, and continuous search-term harvesting",
+      "Complete funnel campaign architecture across Sponsored Products, Sponsored Brands, and Sponsored Display",
+      "Amazon DSP programmatic audience targeting and external retargeting",
+      "Algorithmic bid adjustments, dayparting schedules, and continuous search term harvesting",
       "Listing conversion audit, A+ content review, and retail readiness alignment before scaling spend",
       "Amazon Marketing Cloud (AMC) attribution modeling and custom weekly ROAS performance reporting",
     ],
     technicalApproach:
-      "We combine programmatic bid rules, search query volume modeling, and automated reporting pipelines via the Amazon Advertising API. Every campaign is segmented by customer intent (brand defense, competitor conquesting, category discovery) with strict budget allocation and hourly bid adjustments to maximize top-of-search conversion rates.",
+      "We combine programmatic bid rules, search query volume modeling, and automated reporting pipelines via the Amazon Advertising API. Every campaign is segmented by customer intent across brand defense, competitor conquesting, and category discovery with strict budget allocation and hourly bid adjustments to maximize search conversion rates.",
     businessOutcomes: [
       "Measurable decrease in blended ACOS with elevated Return on Ad Spend (ROAS)",
       "Accelerated organic search rankings fueled by targeted, conversion focused ad velocity",
@@ -197,7 +197,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "ecommerce-tech",
     slug: "ecommerce-technology",
-    title: "E-Commerce Technology",
+    title: "Ecommerce Technology",
     shortDescription:
       "Custom checkout experiences, marketplace integrations, inventory sync, and fulfillment automation.",
     summary:
@@ -207,7 +207,7 @@ export const servicesData: ServiceItem[] = [
       "Direct to consumer (D2C) brands, B2B wholesale distributors, and marketplace retailers seeking seamless checkout, automated inventory, and order fulfillment.",
     problemsSolved: [
       "Overselling and stock discrepancies across marketplaces and web storefronts",
-      "High checkout drop-off rates caused by sluggish or rigid cart interfaces",
+      "High checkout abandonment rates caused by sluggish or rigid cart interfaces",
       "Manual order routing and label generation slowing down fulfillment teams",
       "Difficulty managing B2B custom pricing tiers, bulk quantities, and credit terms",
     ],
@@ -215,7 +215,7 @@ export const servicesData: ServiceItem[] = [
       "Headless storefronts and custom checkout flows with microsecond response times",
       "Centralized live inventory synchronization engine across distributed warehouses",
       "Automated shipping carrier API integrations (rate calculation, label creation, tracking)",
-      "B2B quote-to-order portals with corporate account hierarchy and price rule tables",
+      "B2B quote and order portals with corporate account hierarchy and price rule tables",
     ],
     technicalApproach:
       "We design headless ecommerce architectures utilizing edge caching, optimistic UI updates, and webhook powered inventory ledger updates to prevent concurrency conflicts during flash sales.",
@@ -223,7 +223,7 @@ export const servicesData: ServiceItem[] = [
       "Higher checkout conversion rates from optimized checkout speed",
       "Substantial drop in fulfillment labor hours via automated workflows",
       "Accurate inventory tracking across all sales channels in real time",
-      "Scalability to handle high-traffic promotional spikes with zero downtime",
+      "Scalability to handle heavy promotional traffic spikes with zero downtime",
     ],
     technologies: ["Next.js", "Shopify Storefront API", "Stripe", "PostgreSQL", "Webhooks"],
     featured: true,
@@ -238,7 +238,7 @@ export const servicesData: ServiceItem[] = [
       "Automate repetitive operational procedures, document generation, approval hierarchies, and alert systems so your team focuses on strategic growth.",
     iconName: "Cpu",
     whoNeedsThis:
-      "Companies spending hundreds of employee hours on repetitive data transcription, status tracking, manual invoicing, and multi-step approval coordination.",
+      "Companies spending hundreds of employee hours on repetitive data transcription, status tracking, manual invoicing, and multi stage approval coordination.",
     problemsSolved: [
       "High administrative overhead consuming senior staff attention",
       "Human errors in invoice creation, contract generation, and data transcription",
@@ -248,16 +248,16 @@ export const servicesData: ServiceItem[] = [
     whatWeDeliver: [
       "Complete workflow automation bots and rule engines",
       "Automated PDF document compilation, template merging, and delivery pipelines",
-      "Multi-stage approval triggers integrated with Slack, Email, and SMS notifications",
+      "Multi stage approval triggers integrated with Slack, Email, and SMS notifications",
       "Automated reconciliations, metric aggregations, and executive PDF digest reports",
     ],
     technicalApproach:
       "We map human operational dependencies and translate them into state machines with strict guards, idempotency keys, and fallbacks. Exceptions automatically route to human reviewers with rich context.",
     businessOutcomes: [
       "Up to 80% reduction in routine manual administrative task duration",
-      "Near-complete elimination of transcription and calculation errors",
+      "Complete elimination of transcription and calculation errors",
       "Dramatically faster cycle times for customer requests and approvals",
-      "Transparent audit trail showing exact step-by-step process timing",
+      "Transparent audit trail showing exact step by step process timing",
     ],
     technologies: ["Node.js", "Python", "State Machines", "Puppeteer", "PostgreSQL", "Cron Queues"],
     featured: true,
@@ -286,7 +286,7 @@ export const servicesData: ServiceItem[] = [
       "Proactive error tracking (Sentry), uptime telemetry, and health check endpoints",
     ],
     technicalApproach:
-      "We pinpoint exact system latency bottlenecks using profilers and APM telemetry. We apply edge caching, bundle size reduction, database index optimization, and right-sized compute resources.",
+      "We pinpoint exact system latency bottlenecks using profilers and APM telemetry. We apply edge caching, bundle size reduction, database index optimization, and properly sized compute resources.",
     businessOutcomes: [
       "Rapid page load times improving conversion rates and SEO rankings",
       "Reduction in monthly cloud infrastructure hosting expenses",

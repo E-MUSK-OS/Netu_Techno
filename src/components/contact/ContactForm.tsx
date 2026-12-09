@@ -368,7 +368,7 @@ export function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-[#141619] hover:bg-[#C59B27] disabled:opacity-60 text-white text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer"
+              className="btn-primary"
             >
               <span>
                 {isSubmitting ? "Sending Inquiry..." : "Send Project Inquiry →"}

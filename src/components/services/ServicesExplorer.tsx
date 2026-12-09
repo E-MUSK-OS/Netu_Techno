@@ -64,7 +64,7 @@ export function ServicesExplorer() {
           </motion.svg>
         </div>
 
-        <div className="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <div className="relative site-container space-y-12">
           <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
             <span className="text-[#9A7611] font-semibold">
               02 / Services &amp; Capabilities
@@ -75,7 +75,7 @@ export function ServicesExplorer() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <TextMaskReveal>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.03]">
+                <h1 className="heading-hero">
                   Systems built to{" "}
                   <span className="text-gold-gradient">solve real bottlenecks.</span>
                 </h1>
@@ -165,14 +165,14 @@ export function ServicesExplorer() {
       </section>
 
       {/* 3. Full-Width Numbered Service Ledger (Zero Cards, Zero Icons) */}
-      <section className="py-16 lg:py-24 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Service Index
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141619] tracking-[-0.03em]">
+              <h2 className="heading-sub">
                 Select a discipline to inspect scope
               </h2>
             </div>

@@ -169,7 +169,7 @@ export const featuredProjects: ProjectItem[] = [
     ],
     architectureOverview: {
       frontend:
-        "Next.js (App Router) with React Server Components, TypeScript, Tailwind CSS, and shadcn/ui components, paired with native desktop hardware integration via PrintBridge-Setup.exe for instant one-click thermal shipping label printing.",
+        "Next.js (App Router) with React Server Components, TypeScript, Tailwind CSS, and shadcn/ui components, paired with native desktop hardware integration via PrintBridge-Setup.exe for instant single click thermal shipping label printing.",
       backend:
         "Node.js & Express architected following a strict Controller-Service-Repository-Validation-Middleware layered pattern (src/controllers, src/services, src/repositories, src/validations, src/middleware), dual HTTP + WebSocket server (server.js, ws-server.js, socket.js), automated background cron jobs (src/crons), Redis event queues, and Nodemailer OTP transactional email services.",
       database:
@@ -184,8 +184,8 @@ export const featuredProjects: ProjectItem[] = [
           summary:
             "Responsive Next.js App Router administrative console paired with local Windows PrintBridge daemon.",
           details: [
-            "Operator-focused packing station UI with high-contrast barcode scanner feedback and audio telemetry",
-            "Low-latency Socket.IO event listeners for real-time inventory and packing station status updates",
+            "Operator focused packing station UI with high contrast barcode scanner feedback and audio telemetry",
+            "Low latency Socket.IO event listeners for live inventory and packing station status updates",
             "Local TCP socket integration with PrintBridge-Setup.exe to bypass browser print dialogs directly to TSC/Zebra thermal printers",
           ],
           technologies: ["Next.js", "TypeScript", "React 19", "Tailwind CSS", "shadcn/ui", "PrintBridge.exe", "Socket.IO Client"],
@@ -193,7 +193,7 @@ export const featuredProjects: ProjectItem[] = [
         {
           title: "Layered Application Backend & Cron Engine",
           summary:
-            "Decoupled Controller-Service-Repository architecture running dual HTTP and WebSocket listeners.",
+            "Decoupled Controller, Service, and Repository architecture running dual HTTP and WebSocket listeners.",
           details: [
             "Strict separation of concerns: Controllers handle HTTP transport, Services execute business rules, Repositories interface with Prisma",
             "Automated background cron jobs (amazonOrder.cron.js, amazonAnalytics.cron.js, sheetDraft.cron.js) for resilient batch processing",
@@ -206,8 +206,8 @@ export const featuredProjects: ProjectItem[] = [
           summary:
             "Robust PostgreSQL database model managed through Prisma ORM with 30+ schema migrations.",
           details: [
-            "Relational schema covering orders, batches, multi-warehouse inventory, products, materials, and double-entry accounting ledgers",
-            "Composite indexes on marketplace order IDs, ASINs, SKUs, and tracking numbers for sub-10ms query execution",
+            "Relational schema covering orders, batches, distributed warehouse inventory, products, materials, and double entry accounting ledgers",
+            "Composite indexes on marketplace order IDs, ASINs, SKUs, and tracking numbers for fast sub 10ms query execution",
             "Atomic Prisma transactions guaranteeing consistency across stock transfers and invoice generation with Row-Level Security (RLS)",
           ],
           technologies: ["PostgreSQL", "Prisma ORM", "SQL Migrations", "Connection Pooling", "Row-Level Security"],
@@ -888,7 +888,7 @@ export const featuredProjects: ProjectItem[] = [
           "Upload Excel, CSV, or PDF files to automatically parse and store mobile numbers with zero data loss",
           "Global E.164 phone number sanitization ensuring Meta Cloud API formatting compliance",
           "Smart duplicate replacement updating matching numbers within the same sheet while preserving cross-sheet records",
-          "Server-side pagination (10 records per page) for lag-free browsing across large contact lists",
+          "Server pagination (10 records per page) for smooth browsing across large contact lists",
         ],
       },
       {
@@ -897,10 +897,10 @@ export const featuredProjects: ProjectItem[] = [
         title: "Image, PDF & Text Template Builder",
         technicalComponents: ["metaTemplateSync", "mediaAttachments", "variablePreview"],
         description:
-          "Official Meta-approved message template composer supporting rich media attachments and dynamic personalization.",
+          "Official Meta approved message template composer supporting rich media attachments and dynamic personalization.",
         features: [
           "Supports image attachments, PDF product catalogs, and plain text campaign templates",
-          "Real-time message preview with dynamic personalization variables such as {{name}}",
+          "Live message preview with dynamic personalization variables such as {{name}}",
           "Direct alignment with official Meta Cloud API template approval guidelines",
         ],
       },
@@ -912,7 +912,7 @@ export const featuredProjects: ProjectItem[] = [
         description:
           "Asynchronous campaign execution engine built to process large contact sheets without browser timeouts.",
         features: [
-          "Single-click targeting for an entire contact sheet or all contacts with pre-launch recipient verification",
+          "Single click targeting for an entire contact sheet or all contacts with pre launch recipient verification",
           "Controlled batch delivery via BullMQ background queues preventing API throttling and UI freezes",
           "Sample message preview and recipient count validation before campaign dispatch",
         ],
@@ -927,7 +927,7 @@ export const featuredProjects: ProjectItem[] = [
         features: [
           "Live status tracking across Queued, Sent, Delivered, Read, and Failed message states",
           "Zero fabricated counters, with every metric backed by authentic Meta webhook callbacks",
-          "End-to-end tenant isolation separating client accounts, templates, and campaign analytics",
+          "Complete tenant isolation separating client accounts, templates, and campaign analytics",
         ],
       },
     ],
@@ -1036,7 +1036,7 @@ export const featuredProjects: ProjectItem[] = [
         title: "Instant Team Chat & Voice Notes",
         technicalComponents: ["websocketStream", "voiceNotes", "softDeleteAudit", "mediaPipeline"],
         description:
-          "Real-time WebSocket team messaging engineered for sub-20ms delivery with department-gated channels and audit-grade deletion preservation.",
+          "Live WebSocket team messaging engineered for sub 20ms delivery with department gated channels and audit grade deletion preservation.",
         features: [
           "Persistent WebSocket bidirectional channels, direct messaging, typing indicators, quotes, and emoji reactions",
           "One-click audio voice note recording, instant playback, and drag-and-drop rich media sharing",
@@ -1049,7 +1049,7 @@ export const featuredProjects: ProjectItem[] = [
         title: "Interactive Kanban Sprint & Task Pipelines",
         technicalComponents: ["reactDnd", "zustandStore", "priorityTags", "workloadBalancer"],
         description:
-          "Visual drag-and-drop project tracking boards with priority tagging, milestone deadlines, and assignee workload balancing.",
+          "Visual interactive project tracking boards with priority tagging, milestone deadlines, and assignee workload balancing.",
         features: [
           "Fluid React DnD drag-and-drop task pipelines synchronized via Zustand and PostgreSQL",
           "Priority tagging, milestone deadline tracking, and real-time team velocity visibility",
@@ -1062,7 +1062,7 @@ export const featuredProjects: ProjectItem[] = [
         title: "Automated Leave & Time Off Engine",
         technicalComponents: ["leaveLifecycle", "quotaEngine", "managerApprovals", "holidayCalendar"],
         description:
-          "Frictionless 30-second leave applications with one-click manager approvals, team absence calendars, and automated quota deductions.",
+          "Frictionless 30 second leave applications with single click manager approvals, team absence calendars, and automated quota deductions.",
         features: [
           "Multi-tier one-click manager approval workflows with instant status notifications",
           "Real-time leave balance calculations with automatic public holiday deduction",
@@ -1075,7 +1075,7 @@ export const featuredProjects: ProjectItem[] = [
         title: "Department Org Hierarchy & RBAC",
         technicalComponents: ["orgTree", "rbacEngine", "departmentManagers", "teamDirectory"],
         description:
-          "Structured organization charts, department manager assignments, and multi-tier Role-Based Access Control boundaries.",
+          "Structured organization charts, department manager assignments, and tiered Role Based Access Control boundaries.",
         features: [
           "Visual organization tree mapping departments, reporting lines, and team directories",
           "Granular multi-tier RBAC boundaries and manager approval delegations",
@@ -1088,7 +1088,7 @@ export const featuredProjects: ProjectItem[] = [
         title: "Company Broadcasts & Pinboard",
         technicalComponents: ["priorityBanners", "expiryScheduler", "readReceipts"],
         description:
-          "Centralized company announcement hub with priority alert banners, scheduled expirations, and read-receipt confirmation tracking.",
+          "Centralized company announcement hub with priority alert banners, scheduled expirations, and read receipt confirmation tracking.",
         features: [
           "Priority alert banners for urgent organization-wide communications",
           "Rich media announcements with automated expiry schedules",
@@ -1117,8 +1117,8 @@ export const featuredProjects: ProjectItem[] = [
       statLabel: "WebSocket Chat, Kanban Pipelines & Sovereign Audit",
       metrics: [
         { label: "Chat Latency", value: "< 20ms WebSocket" },
-        { label: "Workspace Setup", value: "60-Second Onboarding" },
-        { label: "Leave Approvals", value: "1-Click Manager Flow" },
+        { label: "Workspace Setup", value: "60 Second Onboarding" },
+        { label: "Leave Approvals", value: "Instant Manager Flow" },
         { label: "Kanban Engine", value: "React DnD + Zustand" },
         { label: "Access Control", value: "Hierarchical RBAC" },
         { label: "Audit Compliance", value: "AES 256 Immutable Log" },

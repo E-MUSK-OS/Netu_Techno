@@ -37,17 +37,17 @@ const steps = [
 
 export function StickyProcess() {
   return (
-    <section className="py-14 lg:py-28 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left: Sticky Editorial Manifesto + Abstract Architectural SVG */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
             <div className="space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Methodology
               </span>
               <TextMaskReveal>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em] leading-[1.06]">
+                <h2 className="heading-section">
                   How we take systems from friction to production.
                 </h2>
               </TextMaskReveal>

@@ -31,8 +31,8 @@ export function BlogArticleClient({ post, nextPost }: BlogArticleClientProps) {
       )}
 
       {/* 1. Opening Article Hero */}
-      <section className="pt-10 md:pt-14 pb-12 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="pt-10 sm:pt-14 pb-12 border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611]">
             <span>{post.category}</span>
             <Link
@@ -90,8 +90,8 @@ export function BlogArticleClient({ post, nextPost }: BlogArticleClientProps) {
       </section>
 
       {/* 2. Sticky Split Article Content */}
-      <section className="py-14 md:py-24 bg-[#FFFFFF] border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <section className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           {/* Left Sticky Table of Contents & Topics */}
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-28 space-y-10">
@@ -205,9 +205,9 @@ export function BlogArticleClient({ post, nextPost }: BlogArticleClientProps) {
       <section className="border-b border-[#E4DFD3] bg-[#FAF8F4]">
         <Link
           href={`/blog/${nextPost.slug}`}
-          className="block py-10 md:py-16 max-w-[1400px] mx-auto px-6 md:px-12 group"
+          className="block py-10 md:py-16 site-container group"
         >
-          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-4">
             <span>Next Article</span>
             <span>
               {nextPost.category} · {nextPost.readTime}

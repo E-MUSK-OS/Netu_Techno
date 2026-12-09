@@ -55,24 +55,24 @@ export const blogsData: BlogPost[] = [
     featured: true,
     sections: [
       {
-        heading: "The Shift from Conversational LLMs to Action-Driven Agents",
+        heading: "The Shift from Conversational LLMs to Action Driven Agents",
         content: [
           "For the past three years, generative AI in enterprise settings has predominantly manifested as conversational search and assistive summarization. While helpful, conversational bots still require humans to be in the loop for every single intermediate transaction, verifying steps, copying data, and pressing buttons.",
-          "Agentic AI represents a fundamental paradigm shift. An AI agent is not merely a generator of text; it is an autonomous computational unit equipped with reasoning loops, long-term memory, dynamic planning capabilities, and direct access to internal enterprise tools via APIs.",
-          "Instead of asking an AI 'How do I reconcile this unpaid invoice?', an agentic workflow is given the goal: 'Reconcile all unverified vendor payments from Q3'. The agent inspects ERP ledger entries, queries bank webhooks, verifies tax compliance rules, drafts discrepancies, and submits approvals automatically without human micro-management.",
+          "Agentic AI represents a fundamental paradigm shift. An AI agent is not merely a generator of text; it is an autonomous computational unit equipped with reasoning loops, persistent memory, dynamic planning capabilities, and direct access to internal enterprise tools via APIs.",
+          "Instead of asking an AI 'How do I reconcile this unpaid invoice?', an agentic workflow is given the goal: 'Reconcile all unverified vendor payments from Q3'. The agent inspects ERP ledger entries, queries bank webhooks, verifies tax compliance rules, drafts discrepancies, and submits approvals automatically without manual oversight.",
           "This autonomy transforms software from passive dashboards that display status into active digital teammates that continuously resolve operational backlogs.",
         ],
         quote: "The next generation of enterprise software is not software you operate; it is software that operates alongside you.",
         keyTakeaways: [
           "LLMs provide linguistic comprehension, but autonomous agents provide execution capability.",
           "Modern frameworks utilize the ReAct (Reason + Act) loop to evaluate tool responses before taking the next action.",
-          "Bilateral guardrails and role-based permissions are crucial to prevent unintended database mutations.",
+          "Bilateral guardrails and granular permissions are crucial to prevent unintended database mutations.",
         ],
       },
       {
         heading: "Architectural Blueprint: Collaborative Agent Systems",
         content: [
-          "In production architectures, relying on a single monolithic prompt to handle multi-step business logic leads to unpredictable hallucinations, state degradation, and context overflow. Production systems decompose complex workflows into specialized, communicating agents.",
+          "In production architectures, relying on a single monolithic prompt to handle complex business logic leads to unpredictable hallucinations, state degradation, and context overflow. Production systems decompose complex workflows into specialized, communicating agents.",
           "Consider an automated procurement flow: a 'Parser Agent' extracts structured Line Items from unstructured PDF invoices; a 'Policy Validator Agent' verifies contractual rate cards; an 'Audit Agent' checks historical duplicate claims; and an 'Execution Agent' interacts with the payment gateway.",
           "Each agent operates with its own isolated system prompt, specialized tool definitions, and dedicated context window. A coordinator agent or state graph manages message routing and error fallback, drastically improving determinism.",
         ],
@@ -102,24 +102,24 @@ export const queryLedgerTool: AgentTool<{ invoiceId: string }, LedgerStatus> = {
         },
       },
       {
-        heading: "State Management, Short-Term Scratchpads & Long-Term Memory",
+        heading: "State Management, Short Term Scratchpads & Persistent Memory",
         content: [
           "Agents require state to solve complex tasks spanning minutes or hours. In practice, agent memory is bifurcated into two distinct layers:",
-          "1. Short-Term Scratchpads: Maintained during active execution, recording the sequence of thoughts, tool arguments, and raw API responses. This scratchpad allows the agent to self-correct if a tool returns an error (e.g., 'Endpoint timed out; retrying with exponential backoff').",
-          "2. Long-Term Semantic Memory: Persisted across sessions using vector databases and relational stores. When an agent interacts with a specific vendor, it retrieves historical negotiation notes, customary payment terms, and past dispute resolutions to tailor its behavior.",
+          "1. Short Term Scratchpads: Maintained during active execution, recording the sequence of thoughts, tool arguments, and raw API responses. This scratchpad allows the agent to recover automatically if a tool returns an error (e.g., 'Endpoint timed out; retrying with exponential backoff').",
+          "2. Persistent Semantic Memory: Stored across sessions using vector databases and relational stores. When an agent interacts with a specific vendor, it retrieves historical negotiation notes, customary payment terms, and past dispute resolutions to tailor its behavior.",
         ],
         keyTakeaways: [
-          "Never store unchecked tool outputs directly in long-term memory without sanitization.",
+          "Never store unchecked tool outputs directly in persistent memory without sanitization.",
           "Use transactional state machines (e.g., LangGraph or custom DAG engines) to persist intermediate checkpoints.",
           "Allow human operators to pause, rewind, and edit agent state at any point during extended tasks.",
         ],
       },
       {
-        heading: "Implementing Safeguards: Guardrails, Auditing & Human-In-The-Loop",
+        heading: "Implementing Safeguards: Guardrails, Auditing & Human Review",
         content: [
           "Autonomy without accountability is a liability in regulated industries such as logistics, finance, and healthcare. Enterprise agent implementations must incorporate deterministic checkpoints.",
-          "At Netu Techno, we architect agent systems with confidence thresholds: low-risk operations (such as data tagging or read-only reporting) run completely autonomously, while destructive mutations or payments above defined financial limits automatically generate human approval queues.",
-          "Every thought step, tool invocation, and API payload is recorded in an immutable audit ledger, guaranteeing 100% post-facto traceability. If an unexpected result occurs, engineering teams can inspect the exact prompt trace and tool parameters that caused it.",
+          "At Netu Techno, we architect agent systems with confidence thresholds: low risk operations (such as data tagging or read only reporting) run completely autonomously, while destructive mutations or payments above defined financial limits automatically generate human approval queues.",
+          "Every thought step, tool invocation, and API payload is recorded in an immutable audit ledger, guaranteeing 100% retrospective traceability. If an unexpected result occurs, engineering teams can inspect the exact prompt trace and tool parameters that caused it.",
         ],
         keyTakeaways: [
           "Set strict deterministic confidence boundaries for financial and transactional decisions.",
@@ -128,12 +128,12 @@ export const queryLedgerTool: AgentTool<{ invoiceId: string }, LedgerStatus> = {
         ],
       },
       {
-        heading: "Real-World Enterprise Applications & Business Impact",
+        heading: "Practical Enterprise Applications & Business Impact",
         content: [
           "Companies adopting collaborative agent systems are seeing compounding returns across several core operational verticals:",
-          "• Automated Logistics Dispatch: Agents monitor warehouse inventory levels, port arrival schedules, and freight rates to autonomously re-route shipments around weather disruptions.",
-          "• Continuous Financial Reconciliation: Cross-referencing Stripe, bank statements, and ERP invoices every 15 minutes, cutting monthly book closing from 10 days to 4 hours.",
-          "• Dynamic Customer Support Escalation: Level-1 technical queries are resolved with live API database queries, while complex contract renegotiations are routed directly to account executives with pre-drafted summaries.",
+          "• Automated Logistics Dispatch: Agents monitor warehouse inventory levels, port arrival schedules, and freight rates to autonomously route shipments around weather disruptions.",
+          "• Continuous Financial Reconciliation: Cross checking Stripe, bank statements, and ERP invoices every 15 minutes, cutting monthly book closing from 10 days to 4 hours.",
+          "• Dynamic Customer Support Escalation: Tier 1 technical queries are resolved with live API database queries, while complex contract renegotiations are routed directly to account executives with drafted summaries.",
         ],
       },
     ],
@@ -155,10 +155,10 @@ export const queryLedgerTool: AgentTool<{ invoiceId: string }, LedgerStatus> = {
     featured: true,
     sections: [
       {
-        heading: "Rethinking the Client-Server Boundary in Modern React",
+        heading: "Rethinking the Client and Server Boundary in Modern React",
         content: [
           "For years, Single Page Applications (SPAs) downloaded massive JavaScript bundles to the browser, shifting database hydration, state initialization, and HTML layout entirely onto client CPUs. The outcome was bloated mobile payloads, delayed First Contentful Paint (FCP), and poor Core Web Vitals.",
-          "Next.js App Router and React Server Components (RSC) fundamentally re-architect this pipeline. Server Components run exclusively on Node.js or edge runtimes, meaning complex markdown parsers, heavy date libraries, and database connectors never send a single byte of JavaScript down to the client.",
+          "Next.js App Router and React Server Components (RSC) fundamentally restructure this pipeline. Server Components run exclusively on Node.js or edge runtimes, meaning complex markdown parsers, heavy date libraries, and database connectors never send a single byte of JavaScript down to the browser.",
           "By keeping heavy dependencies on the server, the browser receives lightweight HTML and a minimal JSON stream describing the component tree. This architecture reduces bundle sizes by up to 80% while retaining full interactivity where needed.",
         ],
         quote: "The fastest JavaScript code is the code that never leaves the server.",
@@ -247,7 +247,7 @@ export async function updateProfileAction(prevState: any, formData: FormData) {
         heading: "Next.js Caching Architecture & Revalidation Demystified",
         content: [
           "The Next.js App Router incorporates multiple layers of caching: Request Memoization (deduplicating identical fetch calls within a single render pass), Data Cache (persisting fetch responses across server requests), Full Route Cache (caching compiled HTML and RSC payloads), and the Router Cache (in memory browser cache).",
-          "Understanding how to bust these caches using `revalidatePath()` and `revalidateTag()` is the differentiator between stale data bugs and a lightning-fast enterprise application that updates instantly when records change.",
+          "Understanding how to invalidate these caches using `revalidatePath()` and `revalidateTag()` is the differentiator between stale data bugs and a fast enterprise application that updates instantly when records change.",
         ],
       },
     ],
@@ -257,7 +257,7 @@ export async function updateProfileAction(prevState: any, formData: FormData) {
     slug: "microservices-vs-modular-monolith-architecture",
     title: "Microservices vs Modular Monolith: Modern Architectural Decisions in 2026",
     excerpt:
-      "Deconstructing the premature microservices trap. When to build a modular monolith using clean Domain-Driven Design and when to transition to decoupled distributed services.",
+      "Deconstructing the premature microservices trap. When to build a modular monolith using clean Domain Driven Design and when to transition to decoupled distributed services.",
     category: "Software Architecture",
     readTime: "11 min read",
     publishedAt: "October 08, 2026",
@@ -528,20 +528,20 @@ export async function POST(req: NextRequest) {
         ],
       },
       {
-        heading: "Mitigating Serverless Cold Starts in User-Facing Apps",
+        heading: "Mitigating Serverless Cold Starts in User Facing Apps",
         content: [
           "Cold starts occur when a serverless provider spins up a new container instance to handle an incoming spike. In heavy runtimes with extensive ORM initializations, cold starts can introduce 1.5 to 3 seconds of initial latency.",
-          "To mitigate this without paying for round-the-clock provisioned concurrency, modern setups adopt lightweight bundled runtimes, connection reuse via HTTP keep-alives, and warm-up pings scheduled every 5 minutes during peak business hours.",
+          "To mitigate this without paying for continuous provisioned concurrency, modern setups adopt lightweight bundled runtimes, connection reuse via HTTP keepalives, and scheduled warmup pings every 5 minutes during peak business hours.",
         ],
       },
       {
         heading: "Practical FinOps: 5 Actionable Steps to Cut 40% Off AWS/GCP Bills",
         content: [
-          "1. Transition from x86 to ARM64 (AWS Graviton / GCP Tau T2A): 20% lower hourly cost with 15-25% better compute performance.",
-          "2. Migrate Non-Critical Batch Workloads to Spot Instances: Save up to 80% on asynchronous queue workers with graceful termination handling.",
+          "1. Transition from x86 to ARM64 (AWS Graviton / GCP Tau T2A): 20% lower hourly cost with 15 to 25% better compute performance.",
+          "2. Migrate Non Critical Batch Workloads to Spot Instances: Save up to 80% on asynchronous queue workers with graceful termination handling.",
           "3. Audit NAT Gateway Egress: Data transfer across Availability Zones (AZs) is a hidden killer; colocating services within the same VPC zone saves thousands monthly.",
           "4. Enable S3 Intelligent-Tiering: Automatically transitions aging logs and backups to cold archive storage without code changes.",
-          "5. Enforce Aggressive Container CPU/Memory Requests: Avoid over-provisioning requests that artificially exhaust cluster capacity.",
+          "5. Enforce Aggressive Container CPU/Memory Requests: Avoid over provisioning requests that artificially exhaust cluster capacity.",
         ],
       },
     ],
@@ -571,23 +571,23 @@ export async function POST(req: NextRequest) {
         ],
         quote: "Never trust, always verify, and continuously inspect every payload.",
         keyTakeaways: [
-          "Never store sensitive authentication tokens in browser localStorage; use HTTP-only, Secure SameSite cookies.",
+          "Never store sensitive authentication tokens in browser localStorage; use HTTP only, Secure SameSite cookies.",
           "Implement strict schema validation (using Zod or TypeBox) before controller logic executes.",
-          "Enforce sliding-window rate limits backed by Redis to mitigate automated credential stuffing.",
+          "Enforce sliding window rate limits backed by Redis to mitigate automated credential stuffing.",
         ],
       },
       {
         heading: "OAuth 2.1 and Token Security: Deprecating the Implicit Flow",
         content: [
           "OAuth 2.1 officially removes legacy security liabilities: the Implicit Grant and Resource Owner Password Credentials grant are deprecated. In their place, Authorization Code Flow with PKCE (Proof Key for Code Exchange) is mandatory for both Single Page Apps and native mobile clients.",
-          "Access tokens must have short lifespans (10-15 minutes), while refresh tokens are stored securely in encrypted HTTP-only cookies with automatic rotation: every time a refresh token is used, a new one is issued and the old one is immediately invalidated.",
+          "Access tokens must have short lifespans (10 to 15 minutes), while refresh tokens are stored securely in encrypted HTTP only cookies with automatic rotation: every time a refresh token is used, a new one is issued and the old one is immediately invalidated.",
         ],
       },
       {
         heading: "Sliding Window Rate Limiting with Redis",
         content: [
-          "Simple fixed-window counters allow malicious actors to double their request burst right across boundary edges. Production API gateways implement Redis sliding-window algorithms to provide uniform request pacing.",
-          "This ensures that brute-force attacks and credential stuffing bots are throttled before they can stress internal database connection pools.",
+          "Simple fixed window counters allow malicious actors to double their request burst right across boundary edges. Production API gateways implement Redis sliding window algorithms to provide uniform request pacing.",
+          "This ensures that brute force attacks and credential stuffing bots are throttled before they can stress internal database connection pools.",
         ],
         codeSnippet: {
           language: "typescript",
@@ -658,18 +658,18 @@ export async function rateLimit(req: NextRequest, limit = 60, windowSecs = 60) {
         keyTakeaways: [
           "Connection exhaustion kills server performance; always deploy PgBouncer or Supabase Supavisor.",
           "Use EXPLAIN (ANALYZE, BUFFERS) to detect sequential table scans and expensive disk reads.",
-          "Partition high-volume append-only tables (logs, transactions, audit trails) by range or hash.",
+          "Partition high volume immutable tables (logs, transactions, audit trails) by range or hash.",
         ],
       },
       {
         heading: "The Danger of Unpooled Connections: The Forking Architecture",
         content: [
-          "PostgreSQL uses a process-per-connection model. Every connected client consumes approximately 10MB of server RAM and incurs kernel context switching overhead. If 500 serverless functions fire simultaneously and open direct connections, the database server will rapidly exhaust memory and crash.",
-          "Deploying PgBouncer in transaction pooling mode allows tens of thousands of client connections to share a modest pool of 30-50 physical database connections, maintaining sub-millisecond query execution without thread contention.",
+          "PostgreSQL uses a process per connection model. Every connected client consumes approximately 10MB of server RAM and incurs kernel context switching overhead. If 500 serverless functions fire simultaneously and open direct connections, the database server will rapidly exhaust memory and crash.",
+          "Deploying PgBouncer in transaction pooling mode allows tens of thousands of client connections to share a modest pool of 30 to 50 physical database connections, maintaining sub millisecond query execution without thread contention.",
         ],
       },
       {
-        heading: "Declarative Partitioning for High-Volume Records",
+        heading: "Declarative Partitioning for High Volume Records",
         content: [
           "As tables grow beyond tens of millions of rows, B-Tree indexes become too large to fit in server RAM (shared_buffers), causing queries to bottleneck on disk I/O. Declarative Range Partitioning splits massive tables into monthly segments, allowing the query planner to instantly prune irrelevant partitions.",
         ],
@@ -700,8 +700,8 @@ WHERE transaction_date >= '2026-10-15' AND transaction_date < '2026-10-20';`,
       {
         heading: "Mastering Indexing: Partial, Composite & BRIN Indexes",
         content: [
-          "Default B-Tree indexes index every row in a table. In high-write environments, this bloats write latency. Partial indexes index only a subset of data (e.g., `WHERE status = 'PENDING'`), keeping index sizes miniature and queries blazing fast.",
-          "For massive append-only tables like event logs, BRIN (Block Range Index) indexes consume less than 1% of the space of a traditional B-Tree by indexing min/max values across disk pages.",
+          "Default B-Tree indexes index every row in a table. In write heavy environments, this bloats write latency. Partial indexes index only a subset of data (e.g., `WHERE status = 'PENDING'`), keeping index sizes miniature and queries blazing fast.",
+          "For massive immutable tables like event logs, BRIN (Block Range Index) indexes consume less than 1% of the space of a traditional B-Tree by indexing min/max values across disk pages.",
         ],
       },
     ],
@@ -731,7 +731,7 @@ WHERE transaction_date >= '2026-10-15' AND transaction_date < '2026-10-20';`,
         ],
         quote: "If a deployment requires human bravery, your automation is incomplete.",
         keyTakeaways: [
-          "Multi-stage Docker builds strip out development dependencies, shrinking production images to under 100MB.",
+          "Multi stage Docker builds strip out development dependencies, shrinking production images to under 100MB.",
           "Automated linting and test gates must pass before any production deployment trigger.",
           "Blue Green deployment ensures zero downtime: traffic only switches when new containers pass health checks.",
         ],
@@ -739,12 +739,12 @@ WHERE transaction_date >= '2026-10-15' AND transaction_date < '2026-10-20';`,
       {
         heading: "Production Multi Stage Dockerfile for Next.js",
         content: [
-          "Multi-stage builds separate the build environment (which needs npm, TypeScript, and developer tooling) from the minimal production runtime (which only requires Node.js and compiled static assets).",
+          "Multi stage builds separate the build environment (which needs npm, TypeScript, and developer tooling) from the minimal production runtime (which only requires Node.js and compiled static assets).",
           "This not only reduces image transfer time to edge servers, but also hardens the container security footprint by stripping out source code and compilers.",
         ],
         codeSnippet: {
           language: "dockerfile",
-          caption: "Minimalist Multi-Stage Dockerfile for Next.js Standalone",
+          caption: "Minimalist Multi Stage Dockerfile for Next.js Standalone",
           code: `# Stage 1: Dependencies
 FROM node:20-alpine AS deps
 RUN apk add --no-cache libc6-compat

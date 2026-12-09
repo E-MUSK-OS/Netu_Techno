@@ -72,14 +72,14 @@ export function HomeHero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-9">
             <TextMaskReveal>
-              <h1 className="font-display text-[2.25rem] sm:text-5xl lg:text-[4rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.02]">
+              <h1 className="heading-hero">
                 Software engineered
                 <br />
                 for <span className="text-gold-gradient">quiet scale.</span>
               </h1>
             </TextMaskReveal>
             <TextMaskReveal delay={0.08}>
-              <p className="mt-5 text-base sm:text-lg text-[#4A5058] leading-relaxed max-w-2xl">
+              <p className="mt-5 lead-copy max-w-2xl">
                 We build reliable software for enterprise operations, ecommerce, business messaging, and workplace management.
               </p>
             </TextMaskReveal>
@@ -95,7 +95,7 @@ export function HomeHero() {
             <MagneticWrap>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#141619] hover:bg-[#C59B27] text-white text-sm font-semibold transition-colors duration-200 group"
+                className="btn-primary group"
               >
                 <span>Initiate a Project</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -106,8 +106,8 @@ export function HomeHero() {
       </div>
 
       {/* Bottom Editorial Rule & Scroll Cue */}
-      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pb-8 pt-6 border-t border-[#E4DFD3] flex items-center justify-between text-xs font-mono text-[#7D838B]">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pb-8 pt-6 border-t border-[#E4DFD3] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono text-[#7D838B]">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 gap-y-2">
           <span>Custom Systems</span>
           <span>Commerce &amp; ERP</span>
           <span>Messaging SaaS</span>
@@ -115,7 +115,7 @@ export function HomeHero() {
         </div>
         <a
           href="#proof"
-          className="inline-flex items-center gap-1.5 text-[#141619] hover:text-[#9A7611] transition-colors"
+          className="hidden sm:inline-flex items-center gap-1.5 text-[#141619] hover:text-[#9A7611] transition-colors shrink-0"
         >
           <span>Scroll</span>
           <ArrowDown className="w-3.5 h-3.5 text-[#C59B27]" />

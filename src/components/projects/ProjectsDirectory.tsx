@@ -138,7 +138,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-14">
+        <div className="relative site-container space-y-14">
           <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
             <span className="text-[#9A7611] font-semibold">
               Portfolio &amp; Case Studies
@@ -149,7 +149,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <TextMaskReveal>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.5rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.02]">
+                <h1 className="heading-hero">
                   Work we&apos;re <span className="text-gold-gradient">proud of.</span>
                 </h1>
               </TextMaskReveal>
@@ -200,8 +200,8 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
       </section>
 
       {/* 2. Text-Only Category Filter + Option A: Full-Width Interactive List */}
-      <section className="py-16 lg:py-24 bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+      <section className="section-pad bg-white border-b border-[#E4DFD3]">
+        <div className="site-container space-y-12">
           {/* Mobile / Tablet Compact Category Dropdown */}
           <div ref={filterDropdownRef} className="relative lg:hidden">
             <button

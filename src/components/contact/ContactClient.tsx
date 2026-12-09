@@ -59,23 +59,23 @@ export function ContactClient() {
       {/* 1. Opening Hero + Hairline Contact Strip */}
       <section
         onMouseMove={handleMouseMove}
-        className="relative bg-[#FAF8F4] pt-8 pb-10 sm:pt-14 sm:pb-20 border-b border-[#E4DFD3] overflow-hidden"
+        className="relative bg-[#FAF8F4] hero-pad border-b border-[#E4DFD3] overflow-hidden"
         style={{
           backgroundImage: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(197, 155, 39, 0.08), transparent 65%)`,
         }}
       >
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="site-container">
           <div className="space-y-5 max-w-4xl">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+            <span className="eyebrow-label">
               Direct Engineering Inquiries
             </span>
-            <h1 className="font-display text-[2.25rem] sm:text-5xl lg:text-[4rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.03]">
+            <h1 className="heading-hero">
               <TextMaskReveal>
                 Tell us what you need to{" "}
                 <span className="text-gold-gradient">solve.</span>
               </TextMaskReveal>
             </h1>
-            <p className="text-base sm:text-lg text-[#4A5058] leading-relaxed max-w-2xl">
+            <p className="lead-copy max-w-2xl">
               Share your project scope or operational challenge. Our engineering team in Surat responds within one business day with a practical roadmap.
             </p>
           </div>
@@ -125,15 +125,15 @@ export function ContactClient() {
       </section>
 
       {/* 2. Sticky Split Inquiry Workspace */}
-      <section className="py-10 lg:py-24 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+      <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
           {/* Left Sticky Expectations */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6 lg:space-y-10">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
+              <div className="eyebrow-label mb-4">
                 How We Engage
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141619] tracking-[-0.025em] leading-[1.1]">
+              <h2 className="heading-sub">
                 Direct access to the engineers who build your system.
               </h2>
             </div>

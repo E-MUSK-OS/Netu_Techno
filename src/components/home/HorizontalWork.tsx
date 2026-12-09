@@ -95,15 +95,15 @@ export function HorizontalWork() {
         className={
           enableStickyScroll
             ? "lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center overflow-hidden"
-            : "py-20 lg:py-28 overflow-hidden"
+            : "py-16 lg:py-24 overflow-hidden"
         }
       >
-        <div className="max-w-screen-2xl mx-auto w-full px-4 sm:px-6 lg:px-10 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="site-container w-full mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2.5">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+            <span className="eyebrow-label">
               Selected Systems
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em]">
+            <h2 className="heading-section">
               Platforms in Production
             </h2>
           </div>
@@ -117,7 +117,7 @@ export function HorizontalWork() {
           </Link>
         </div>
 
-        {/* Horizontal Editorial Track (Pinned scroll-driven on desktop, swipeable on mobile) */}
+        {/* Vertical column on mobile/tablet; pinned horizontal editorial track on desktop */}
         <motion.div
           ref={trackRef}
           onPointerDown={handlePointerDown}
@@ -126,20 +126,13 @@ export function HorizontalWork() {
           onPointerCancel={handlePointerUpOrLeave}
           onPointerLeave={handlePointerUpOrLeave}
           onClickCapture={handleClickCapture}
-          style={
-            enableStickyScroll
-              ? { x: xShift }
-              : {
-                  touchAction: "pan-x pan-y",
-                  WebkitOverflowScrolling: "touch",
-                }
-          }
-          className="flex gap-8 lg:gap-12 px-4 sm:px-6 lg:px-10 overflow-x-auto lg:overflow-visible snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden pb-4 w-full lg:w-max select-none lg:select-auto"
+          style={enableStickyScroll ? { x: xShift } : undefined}
+          className="flex flex-col lg:flex-row gap-6 lg:gap-8 px-4 sm:px-6 lg:px-10 lg:overflow-visible pb-4 w-full lg:w-max"
         >
           {featuredProjects.map((project, idx) => (
             <article
               key={project.id}
-              className="snap-start shrink-0 w-[85vw] sm:w-[68vw] lg:w-[44vw] border-t-2 border-[#141619] pt-6 flex flex-col justify-between group"
+              className="w-full lg:shrink-0 lg:w-[34vw] xl:w-[31vw] lg:max-w-[460px] rounded-2xl bg-[#FAF8F4] border border-[#E4DFD3] p-6 sm:p-7 flex flex-col justify-between group transition-all duration-300 hover:bg-white hover:border-[#C59B27]/70 hover:shadow-[0_14px_34px_-14px_rgba(20,22,25,0.1)]"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs font-mono">
@@ -170,7 +163,7 @@ export function HorizontalWork() {
                 </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-[#E4DFD3] flex items-center justify-between gap-4">
+              <div className="mt-6 pt-4 border-t border-[#E4DFD3] flex items-center justify-between gap-4">
                 <Link
                   href={`/projects/${project.slug}`}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-[#141619] group-hover:text-[#9A7611] transition-colors"

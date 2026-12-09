@@ -11,14 +11,14 @@ export function CapabilitiesIndex() {
   const coreServices = servicesData.slice(0, 6);
 
   return (
-    <section className="py-14 lg:py-28 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
           <div className="lg:col-span-7 space-y-2.5">
-            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+            <span className="eyebrow-label">
               Capabilities Index
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em]">
+            <h2 className="heading-section">
               Complete Software Engineering
             </h2>
           </div>

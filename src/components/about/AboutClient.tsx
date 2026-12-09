@@ -232,12 +232,12 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       )}
 
       {/* 1. OPENING STATEMENT */}
-      <section className="flex flex-col justify-between pt-10 md:pt-14 pb-12 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12 pb-16 pt-4">
-          <div className="font-mono text-xs uppercase tracking-[0.22em] text-[#9A7611] mb-6">
+      <section className="flex flex-col justify-between pt-10 sm:pt-14 pb-12 border-b border-[#E4DFD3]">
+        <div className="site-container w-full pb-16 pt-4">
+          <div className="eyebrow-label mb-6">
             Netu Techno · Surat, India
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#141619] max-w-5xl">
+          <h1 className="heading-hero max-w-5xl">
             <span className="block">
               <TextMaskReveal delay={0.05}>
                 We build software that
@@ -254,7 +254,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
         </div>
 
         {/* Thin Hairline Info Row */}
-        <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12">
+        <div className="site-container w-full">
           <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-[#E4DFD3]">
             <div className="py-5 pr-6 border-b lg:border-b-0 border-r border-[#E4DFD3]">
               <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7D838B]">
@@ -293,8 +293,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 2. WHO WE ARE — Sticky Split Layout with Scroll Highlight */}
-      <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-5">
@@ -324,8 +324,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 3. NUMBERS — Oversized Animated Counters */}
-      <section className="py-14 md:py-28 lg:py-32 bg-[#FFFFFF] border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
             02 By The Numbers
           </div>
@@ -383,8 +383,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 4. OUR STORY / JOURNEY — Self-Drawing Vertical Timeline + Sticky Visual */}
-      <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
             03 Our Story
           </div>
@@ -467,8 +467,8 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 5. WHAT WE BELIEVE (VALUES) — Expanding Headline Rows */}
-      <section className="py-14 md:py-28 lg:py-36 bg-[#FFFFFF] border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-12">
             04 What We Believe
           </div>
@@ -528,15 +528,15 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 6. CLIENT STANDARDS — Built for Long Term Ownership */}
-      <section className="py-14 md:py-28 lg:py-32 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
                 05 Client Standards
               </div>
               <TextMaskReveal>
-                <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#141619]">
+                <h2 className="heading-section">
                   What every client keeps.
                 </h2>
               </TextMaskReveal>
@@ -571,14 +571,16 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
                   }`}
                 >
                   {/* Animated Top Hairline */}
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-[#E4DFD3] overflow-hidden">
+                  <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-[#E4DFD3]">
                     <motion.div
-                      initial={shouldReduceMotion ? false : { scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true, amount: 0.4 }}
+                      initial={shouldReduceMotion ? false : { clipPath: "inset(0 100% 0 0)" }}
+                      whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                      viewport={{ once: true, amount: "some" }}
                       transition={{ duration: 0.65, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                      className={`h-full w-full origin-left transition-colors duration-300 ${
-                        isActive ? "bg-[#C59B27]" : "bg-[#141619]"
+                      className={`h-full w-full transition-all duration-300 ${
+                        isActive
+                          ? "bg-[#C59B27] shadow-[0_0_8px_rgba(197,155,39,0.45)]"
+                          : "bg-[#141619]"
                       }`}
                     />
                   </div>
@@ -614,14 +616,14 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
       </section>
 
       {/* 7. ENGINEERING GUILD — Interactive Discipline Switcher */}
-      <section className="py-14 md:py-28 lg:py-36 bg-[#FFFFFF] border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
             <div>
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-4">
                 06 Engineering Guild
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.025em] text-[#141619]">
+              <h2 className="heading-section">
                 How the studio is structured.
               </h2>
             </div>
@@ -721,7 +723,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#141619]/85 via-[#141619]/50 to-[#141619]/35" />
         </motion.div>
 
-        <div className="relative z-10 max-w-[1400px] mx-auto w-full px-6 md:px-12 pb-16 md:pb-24 text-[#FAF8F4]">
+        <div className="relative z-10 site-container w-full pb-16 md:pb-24 text-[#FAF8F4]">
           <p className="font-display text-xl sm:text-3xl md:text-4xl font-bold leading-[1.18] tracking-[-0.02em] max-w-4xl">
             &ldquo;Good software is quiet. It runs at 3 AM without anyone checking on it.&rdquo;
           </p>

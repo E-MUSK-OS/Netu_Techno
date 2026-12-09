@@ -30,14 +30,14 @@ export function EditorialClosing() {
   return (
     <>
       {/* Minimal FAQ Section */}
-      <section className="py-20 lg:py-24 bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="section-pad bg-white border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-4 space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Clarity
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141619] tracking-[-0.03em]">
+              <h2 className="heading-sub">
                 Common Questions
               </h2>
             </div>

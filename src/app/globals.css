@@ -240,3 +240,52 @@ html.lenis body {
 .animate-marquee-left:hover {
   animation-play-state: paused;
 }
+
+/* ==========================================================================
+   WEBSITE-WIDE DESIGN SYSTEM TOKENS & PRIMITIVES
+   ========================================================================== */
+@layer components {
+  .site-container {
+    @apply max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10;
+  }
+
+  .section-pad {
+    @apply py-14 lg:py-24;
+  }
+
+  .hero-pad {
+    @apply pt-10 pb-14 sm:pt-14 sm:pb-20;
+  }
+
+  .eyebrow-label {
+    @apply text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block;
+  }
+
+  .heading-hero {
+    @apply font-display text-[2.25rem] sm:text-5xl lg:text-[4rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.04];
+  }
+
+  .heading-section {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em] leading-[1.08];
+  }
+
+  .heading-sub {
+    @apply font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#141619] tracking-[-0.025em] leading-[1.12];
+  }
+
+  .lead-copy {
+    @apply text-base sm:text-lg text-[#4A5058] leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#141619] hover:bg-[#C59B27] active:bg-[#B0891F] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-[#FAF8F4] border border-[#E4DFD3] hover:border-[#C59B27] disabled:opacity-60 disabled:cursor-not-allowed text-[#141619] text-sm font-semibold transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-sm {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#141619] hover:bg-[#C59B27] active:bg-[#B0891F] disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer;
+  }
+}

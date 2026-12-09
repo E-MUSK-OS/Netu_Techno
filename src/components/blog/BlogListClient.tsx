@@ -75,18 +75,18 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
       {/* 1. Opening Editorial Hero */}
       <section
         onMouseMove={handleMouseMove}
-        className="relative bg-[#FAF8F4] pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-[#E4DFD3] overflow-hidden"
+        className="relative bg-[#FAF8F4] hero-pad border-b border-[#E4DFD3] overflow-hidden"
         style={{
           backgroundImage: `radial-gradient(520px circle at ${cursor.x}% ${cursor.y}%, rgba(197, 155, 39, 0.08), transparent 65%)`,
         }}
       >
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-9 space-y-5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Engineering Journal &amp; Blueprints
               </span>
-              <h1 className="font-display text-[2.25rem] sm:text-5xl lg:text-[4.25rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.03]">
+              <h1 className="heading-hero">
                 <TextMaskReveal>
                   Engineering notes &amp;{" "}
                   <span className="text-gold-gradient">
@@ -94,7 +94,7 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
                   </span>
                 </TextMaskReveal>
               </h1>
-              <p className="text-base sm:text-lg text-[#4A5058] leading-relaxed max-w-2xl">
+              <p className="lead-copy max-w-2xl">
                 Deep technical teardowns on cloud SaaS, autonomous workflows, database reliability, and cloud systems from the Netu Techno guild.
               </p>
             </div>
@@ -112,8 +112,8 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
       </section>
 
       {/* 2. Filter Bar & Editorial Article Index (Zero Cards, Zero Icons) */}
-      <section className="py-14 lg:py-24 bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+      <section className="section-pad bg-white border-b border-[#E4DFD3]">
+        <div className="site-container space-y-12">
           {/* Mobile Category Dropdown + Desktop Category Tabs + Search Underline */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-[#E4DFD3] pb-4">
             {/* Mobile Custom Animated Dropdown */}

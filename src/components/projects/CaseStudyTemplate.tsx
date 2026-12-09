@@ -59,7 +59,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
     damping: 26,
   });
 
-  // Showcase dual-speed parallax & horizontal scroll track
+  // Showcase dual-speed parallax
   const showcaseRef = useRef<HTMLElement>(null);
   const { scrollYProgress: showcaseProgress } = useScroll({
     target: showcaseRef,
@@ -67,7 +67,6 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
   });
   const leftFrameY = useTransform(showcaseProgress, [0, 1], [48, -48]);
   const rightFrameY = useTransform(showcaseProgress, [0, 1], [-36, 56]);
-  const galleryX = useTransform(showcaseProgress, [0.15, 0.85], ["0%", "-28%"]);
 
   const handleNextProjectClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -98,10 +97,10 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       {/* 1. OPENING HERO */}
       <section
         ref={heroRef}
-        className="relative flex flex-col justify-between pt-10 md:pt-14 pb-12 border-b border-[#E4DFD3] overflow-hidden"
+        className="relative flex flex-col justify-between pt-10 sm:pt-14 pb-12 border-b border-[#E4DFD3] overflow-hidden"
       >
-        <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-[1.06] text-[#141619] max-w-5xl">
+        <div className="site-container w-full">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#141619] max-w-5xl">
             <TextMaskReveal delay={0.05}>{data.shortTitle}</TextMaskReveal>
           </h1>
 
@@ -124,13 +123,13 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         </div>
 
         {/* Cropped Parallax Architectural Visual */}
-        <div className="max-w-[1400px] mx-auto w-full px-6 md:px-12 mt-14 md:mt-20">
+        <div className="site-container w-full mt-14 md:mt-20">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
             style={shouldReduceMotion ? undefined : { y: heroVisualY }}
-            className="relative w-full h-[320px] sm:h-[420px] md:h-[480px] border border-[#E4DFD3] bg-[#FFFFFF] overflow-hidden"
+            className="relative w-full aspect-[16/10] md:aspect-auto md:h-[480px] border border-[#E4DFD3] bg-[#FFFFFF] overflow-hidden"
           >
             {data.heroImage ? (
               <img
@@ -216,8 +215,8 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* 2. OVERVIEW — Sticky Split Layout */}
-      <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-5">
@@ -247,9 +246,9 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       {/* 3. THE CHALLENGE — Scroll-Drawn Gold Rule & Staggered Problem Breakdown */}
       <section
         ref={challengeRef}
-        className="py-14 md:py-28 lg:py-32 bg-[#FFFFFF] border-b border-[#E4DFD3]"
+        className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]"
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+        <div className="site-container">
           <div className="flex items-center justify-between gap-6 mb-8">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611]">
               02 The Challenge
@@ -270,18 +269,22 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-6">
-              <TextMaskReveal>
-                <p className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.2] tracking-[-0.025em] text-[#141619]">
-                  {data.challenge.pullSegments.map((seg, idx) => (
-                    <span
-                      key={idx}
-                      className={seg.highlight ? "text-[#9A7611]" : "text-[#141619]"}
-                    >
-                      {seg.text}{" "}
-                    </span>
-                  ))}
-                </p>
-              </TextMaskReveal>
+              <motion.p
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45 }}
+                className="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-[1.2] tracking-[-0.025em] text-[#141619]"
+              >
+                {data.challenge.pullSegments.map((seg, idx) => (
+                  <span
+                    key={idx}
+                    className={seg.highlight ? "text-[#9A7611]" : "text-[#141619]"}
+                  >
+                    {seg.text}{" "}
+                  </span>
+                ))}
+              </motion.p>
             </div>
 
             <div className="lg:col-span-6 divide-y divide-[#E4DFD3] border-t border-b border-[#E4DFD3]">
@@ -308,8 +311,8 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* 4. THE APPROACH / SOLUTION — Self-Drawing Vertical Timeline + Layered Active Visual */}
-      <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
             03 The Approach
           </div>
@@ -408,7 +411,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
         ref={showcaseRef}
         className="py-14 md:py-28 lg:py-36 bg-[#FFFFFF] border-b border-[#E4DFD3] overflow-hidden"
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-12">
             04 Visual Showcase
           </div>
@@ -464,7 +467,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
         {/* Horizontal Scroll Gallery of Key Screens */}
         <div className="mt-20 border-t border-[#E4DFD3] pt-14">
-          <div className="max-w-[1400px] mx-auto px-6 md:px-12 mb-8 flex items-center justify-between">
+          <div className="site-container mb-8 flex items-center justify-between">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7D838B]">
               Key Module Screens
             </span>
@@ -473,25 +476,31 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
             </span>
           </div>
 
-          <div className="overflow-x-auto lg:overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-6 md:px-12">
-            <motion.div
-              style={shouldReduceMotion ? undefined : { x: galleryX }}
-              className="flex gap-8 w-max"
+          <div className="overflow-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div
+              className={
+                shouldReduceMotion
+                  ? "flex gap-8 overflow-x-auto px-4 sm:px-6 lg:px-10"
+                  : "animate-marquee-left gap-8 pr-8"
+              }
             >
-              {data.showcase.galleryScreens.map((screen) => (
+              {(shouldReduceMotion
+                ? data.showcase.galleryScreens
+                : [...data.showcase.galleryScreens, ...data.showcase.galleryScreens]
+              ).map((screen, idx) => (
                 <div
-                  key={screen.index}
-                  className="w-[300px] sm:w-[400px] md:w-[460px] shrink-0 border border-[#E4DFD3] bg-[#FAF8F4] p-8 flex flex-col justify-between min-h-[260px]"
+                  key={`${screen.index}-${idx}`}
+                  className="w-[300px] sm:w-[380px] md:w-[440px] shrink-0 border border-[#E4DFD3] bg-[#FAF8F4] p-7 sm:p-8 flex flex-col justify-between min-h-[250px]"
                 >
-                  <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-4">
-                    <span className="font-mono text-xs text-[#9A7611]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 border-b border-[#E4DFD3] pb-4">
+                    <span className="font-mono text-xs text-[#9A7611] shrink-0">
                       {screen.index}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#7D838B]">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#7D838B] sm:text-right break-words">
                       {screen.subtitle}
                     </span>
                   </div>
-                  <div className="py-6">
+                  <div className="py-5">
                     <h4 className="font-display text-xl md:text-2xl font-bold text-[#141619]">
                       {screen.title}
                     </h4>
@@ -501,14 +510,14 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
                   </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 6. RESULTS — Oversized Animated Counters */}
-      <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
             05 Results
           </div>
@@ -543,8 +552,8 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
       </section>
 
       {/* 7. TECH STACK — Clean Typographic List */}
-      <section className="py-14 md:py-28 lg:py-32 bg-[#FFFFFF] border-b border-[#E4DFD3]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12">
+      <section className="section-pad bg-[#FFFFFF] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-10">
             06 Tech Stack
           </div>
@@ -568,7 +577,7 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
 
       {/* 8. CLIENT QUOTE (Only rendered when a real quote exists) */}
       {data.clientQuote && (
-        <section className="py-14 md:py-28 lg:py-36 border-b border-[#E4DFD3]">
+        <section className="section-pad border-b border-[#E4DFD3]">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -596,9 +605,9 @@ export function CaseStudyTemplate({ data }: { data: CaseStudyData }) {
           onClick={handleNextProjectClick}
           onMouseEnter={() => setHoverNext(true)}
           onMouseLeave={() => setHoverNext(false)}
-          className="block py-14 md:py-28 lg:py-32 max-w-[1400px] mx-auto px-6 md:px-12 group relative"
+          className="block py-14 md:py-28 site-container group relative"
         >
-          <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#7D838B] mb-6">
             <span>Next Project</span>
             <span>
               {data.nextProject.industry} · {data.nextProject.year}

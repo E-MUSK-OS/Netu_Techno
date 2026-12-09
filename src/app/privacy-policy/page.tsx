@@ -131,7 +131,7 @@ export default function PrivacyPolicyPage() {
       {/* Header Banner */}
       <ScrollDepthSection isFirst>
         <section className="bg-gradient-to-b from-[#EFEBE1] via-[#F4F1E8] to-[#EFEBE1] pt-16 pb-20 border-b border-[#DFD9CD]">
-          <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="site-container">
             {/* Breadcrumb Navigation */}
             <div className="mb-6 flex items-center justify-center">
               <nav
@@ -169,7 +169,7 @@ export default function PrivacyPolicyPage() {
 
       {/* Content Layout with Desktop Sticky Sidebar */}
       <section className="py-16 lg:py-24 bg-[#EFEBE1]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Desktop Sticky Table of Contents Sidebar */}
             <aside className="hidden lg:block lg:col-span-4 sticky top-28 space-y-6">

@@ -274,7 +274,7 @@ export function CareersClient() {
           aria-hidden="true"
         />
 
-        <div className="relative max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        <div className="relative site-container space-y-12">
           <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
             <span className="text-[#9A7611] font-semibold">
               Careers · Surat, India &amp; Hybrid
@@ -285,7 +285,7 @@ export function CareersClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
               <TextMaskReveal>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-bold text-[#141619] tracking-[-0.035em] leading-[1.03]">
+                <h1 className="heading-hero">
                   Build software that runs{" "}
                   <span className="text-gold-gradient">real businesses.</span>
                 </h1>
@@ -305,7 +305,7 @@ export function CareersClient() {
 
       {/* 2. Oversized Animated Figure Row (No Boxes) */}
       <section className="bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="site-container">
           <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E4DFD3]">
             <div className="py-10 sm:py-12 sm:pr-8">
               <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.04em] text-[#141619]">
@@ -327,7 +327,7 @@ export function CareersClient() {
                 Platforms Shipped
               </div>
               <p className="mt-1 text-xs text-[#7D838B]">
-                [Placeholder: Update with total team size / years]
+                15 engineers &amp; specialists building systems since 2021
               </p>
             </div>
 
@@ -347,16 +347,16 @@ export function CareersClient() {
       </section>
 
       {/* 3. Option A: Sticky Split-Screen Perks List (Zero Cards, Zero Icons) */}
-      <section className="py-14 lg:py-28 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Sticky Left Side */}
             <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Culture
               </span>
               <TextMaskReveal>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#141619] tracking-[-0.03em] leading-[1.06]">
+                <h2 className="heading-section">
                   Why engineers join us
                 </h2>
               </TextMaskReveal>
@@ -376,14 +376,14 @@ export function CareersClient() {
       </section>
 
       {/* 4. Open Positions — Full-Width Rows (No Job Cards) */}
-      <section className="py-14 lg:py-28 bg-white border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="section-pad bg-white border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Openings
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141619] tracking-[-0.03em]">
+              <h2 className="heading-sub">
                 Open Engineering Roles
               </h2>
             </div>
@@ -506,7 +506,7 @@ export function CareersClient() {
                             <button
                               type="button"
                               onClick={() => handleOpenApply(role)}
-                              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141619] hover:bg-[#C59B27] text-white text-sm font-semibold transition-colors cursor-pointer shrink-0"
+                              className="btn-primary shrink-0"
                             >
                               <span>Apply for Role →</span>
                             </button>
@@ -523,14 +523,14 @@ export function CareersClient() {
       </section>
 
       {/* 5. Hiring Process — Numbered Vertical Timeline with Thin Lines (No Step Boxes) */}
-      <section className="py-14 lg:py-28 bg-[#FAF8F4] border-b border-[#E4DFD3]">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="section-pad bg-[#FAF8F4] border-b border-[#E4DFD3]">
+        <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#9A7611] font-semibold block">
+              <span className="eyebrow-label">
                 Process
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#141619] tracking-[-0.03em]">
+              <h2 className="heading-sub">
                 Four direct steps from application to offer
               </h2>
               <p className="text-sm text-[#4A5058] leading-relaxed max-w-sm">
@@ -617,7 +617,7 @@ export function CareersClient() {
                         <button
                           type="button"
                           onClick={handleCloseModal}
-                          className="px-6 py-2.5 rounded-full bg-[#141619] text-white text-xs font-semibold hover:bg-[#C59B27] transition-colors cursor-pointer"
+                          className="btn-sm"
                         >
                           Close
                         </button>
@@ -792,7 +792,7 @@ export function CareersClient() {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="px-6 py-2.5 rounded-full bg-[#141619] hover:bg-[#C59B27] disabled:opacity-60 text-white text-xs font-semibold transition-colors cursor-pointer"
+                            className="btn-sm"
                           >
                             {isSubmitting ? "Submitting..." : "Submit Application →"}
                           </button>
