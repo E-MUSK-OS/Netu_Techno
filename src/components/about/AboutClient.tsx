@@ -55,42 +55,56 @@ const CLIENT_STANDARDS = [
   },
 ];
 
-interface TimelineMilestone {
-  year: string;
+interface OperatingStage {
+  num: string;
+  phase: string;
   title: string;
-  line: string;
-  focus: string;
-  detail: string;
+  summary: string;
+  output: string;
+  gate: string;
+  cadence: string;
 }
 
-const MILESTONES: TimelineMilestone[] = [
+const OPERATING_STAGES: OperatingStage[] = [
   {
-    year: "2021",
-    title: "Started in Surat",
-    line: "Founded to replace fragile spreadsheets and disconnected tools with dependable custom software.",
-    focus: "Foundation · Surat, India",
-    detail: "Direct client engineering with zero middlemen.",
+    num: "01",
+    phase: "Discovery & Scope",
+    title: "Map domain rules before writing code",
+    summary:
+      "We audit your current spreadsheets, manual handoffs, and external APIs to define an exact technical scope and fixed milestone plan.",
+    output: "System blueprint & data model",
+    gate: "Mutual NDA & scope sign-off",
+    cadence: "Days 1 to 5",
   },
   {
-    year: "2022",
-    title: "Systems & Integrations",
-    line: "Expanded into high volume API gateways, marketplace connectors, and automated workflows.",
-    focus: "Integration · API & Automation",
-    detail: "Automated event pipelines built for zero silent drops.",
+    num: "02",
+    phase: "Schema & Contracts",
+    title: "Relational integrity from day one",
+    summary:
+      "We design normalized PostgreSQL schemas, role permissions, and typed API contracts so edge cases are handled at the architecture layer.",
+    output: "PostgreSQL schema & API spec",
+    gate: "Strict TypeScript validation",
+    cadence: "Week 1 to 2",
   },
   {
-    year: "2024",
-    title: "Enterprise Platforms",
-    line: "Architected complete ERP, warehouse management, and live team collaboration systems.",
-    focus: "Platform Scale · Enterprise Systems",
-    detail: "PostgreSQL isolation, WebSockets, and hardware bridges.",
+    num: "03",
+    phase: "Weekly Staging",
+    title: "Working builds instead of slide decks",
+    summary:
+      "Every week ships live features to a staging environment so your operations team tests real workflows and approves iterations early.",
+    output: "Live staging preview URL",
+    gate: "Automated regression & review",
+    cadence: "Weekly cadence",
   },
   {
-    year: "2026",
-    title: "Production Ecosystem",
-    line: "Operating flagship platforms across ecommerce, cashback, official Meta messaging, and HR ops.",
-    focus: "Current · Surat, Gujarat",
-    detail: "OrderOS, KaroDeal, WhatsMsg, and HROS in active delivery.",
+    num: "04",
+    phase: "Production Handover",
+    title: "Complete repository and cloud ownership",
+    summary:
+      "We deploy with monitoring, structured runbooks, and full transfer of repositories, credentials, and infrastructure under your name.",
+    output: "Production rollout & runbooks",
+    gate: "100% IP & repo transfer",
+    cadence: "Launch & SLA",
   },
 ];
 
@@ -189,7 +203,7 @@ function ScrollHighlightParagraph({
 
 export function AboutClient({ projectCount }: { projectCount: number }) {
   const shouldReduceMotion = useReducedMotion();
-  const [activeMilestone, setActiveMilestone] = useState(0);
+  const [activeStage, setActiveStage] = useState(0);
   const [hoveredValue, setHoveredValue] = useState<number | null>(0);
   const [activeDiscipline, setActiveDiscipline] = useState(0);
   const [hoveredStandard, setHoveredStandard] = useState<number | null>(null);
@@ -200,17 +214,6 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
     stiffness: 140,
     damping: 28,
     restDelta: 0.001,
-  });
-
-  // Timeline vertical draw
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: timelineProgress } = useScroll({
-    target: timelineRef,
-    offset: ["start 0.72", "end 0.62"],
-  });
-  const lineScaleY = useSpring(timelineProgress, {
-    stiffness: 120,
-    damping: 26,
   });
 
   // Culture parallax
@@ -261,7 +264,7 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
                 Founded
               </div>
               <div className="mt-2 text-sm font-medium text-[#141619]">
-                2021
+                2026
               </div>
             </div>
             <div className="py-5 px-6 border-b lg:border-b-0 lg:border-r border-[#E4DFD3]">
@@ -333,13 +336,13 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
             <div className="border-t border-[#141619] pt-8">
               <div className="font-display text-5xl sm:text-6xl font-bold tracking-[-0.03em] text-[#141619]">
-                <CountUpNumber target={2021} />
+                <CountUpNumber target={2026} />
               </div>
               <div className="mt-4 font-mono text-xs uppercase tracking-[0.16em] text-[#9A7611]">
                 Year Founded
               </div>
               <p className="mt-2 text-xs text-[#4A5058]">
-                Engineering reliable systems since 2021.
+                Engineering reliable systems since 2026.
               </p>
             </div>
 
@@ -382,83 +385,131 @@ export function AboutClient({ projectCount }: { projectCount: number }) {
         </div>
       </section>
 
-      {/* 4. OUR STORY / JOURNEY — Self-Drawing Vertical Timeline + Sticky Visual */}
+      {/* 4. HOW WE SHIP — Interactive Operating Rhythm */}
       <section className="section-pad border-b border-[#E4DFD3]">
         <div className="site-container">
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-[#9A7611] mb-14">
-            03 Our Story
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <div className="eyebrow-label mb-4">
+                03 How We Ship
+              </div>
+              <h2 className="heading-section">
+                Built for clarity at every stage.
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-[#7D838B]">
+              Select a stage to inspect workflow
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16">
-            <div ref={timelineRef} className="lg:col-span-6 relative pl-8 md:pl-12">
-              <div className="absolute left-0 top-2 bottom-2 w-[1px] bg-[#E4DFD3]" />
-              {!shouldReduceMotion && (
-                <motion.div
-                  style={{ scaleY: lineScaleY }}
-                  className="absolute left-0 top-2 bottom-2 w-[2px] bg-[#C59B27] origin-top"
-                />
-              )}
-
-              <div className="space-y-10 md:space-y-24">
-                {MILESTONES.map((item, idx) => (
-                  <motion.div
-                    key={item.year}
-                    onViewportEnter={() => setActiveMilestone(idx)}
-                    viewport={{ amount: 0.55 }}
-                    onMouseEnter={() => setActiveMilestone(idx)}
-                    className={`transition-opacity duration-300 ${
-                      activeMilestone === idx ? "opacity-100" : "opacity-50"
-                    }`}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Interactive Stage Selector */}
+            <div className="lg:col-span-5 divide-y divide-[#E4DFD3] border-t border-b border-[#E4DFD3]">
+              {OPERATING_STAGES.map((stage, idx) => {
+                const isSelected = activeStage === idx;
+                return (
+                  <button
+                    key={stage.num}
+                    type="button"
+                    onClick={() => setActiveStage(idx)}
+                    onMouseEnter={() => setActiveStage(idx)}
+                    className="relative w-full text-left py-5 sm:py-6 pl-5 pr-4 flex items-center justify-between gap-4 cursor-pointer group transition-colors"
                   >
-                    <div className="font-display text-3xl md:text-4xl font-bold text-[#9A7611] tracking-tight">
-                      {item.year}
+                    {isSelected && (
+                      <motion.span
+                        layoutId="aboutStageBar"
+                        transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                        className="absolute left-0 top-3 bottom-3 w-[2.5px] bg-[#C59B27]"
+                      />
+                    )}
+                    <div className="flex items-baseline gap-4 min-w-0">
+                      <span
+                        className={`font-mono text-xs font-bold shrink-0 transition-colors ${
+                          isSelected ? "text-[#9A7611]" : "text-[#7D838B]"
+                        }`}
+                      >
+                        {stage.num}
+                      </span>
+                      <span
+                        className={`font-display text-lg sm:text-xl font-bold tracking-tight transition-colors ${
+                          isSelected
+                            ? "text-[#141619]"
+                            : "text-[#4A5058] group-hover:text-[#141619]"
+                        }`}
+                      >
+                        {stage.phase}
+                      </span>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-bold text-[#141619]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-base text-[#4A5058] leading-relaxed">
-                      {item.line}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D838B] shrink-0">
+                      {stage.cadence}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="lg:sticky lg:top-28 border border-[#E4DFD3] bg-[#FFFFFF] p-8 md:p-12 min-h-[340px] flex flex-col justify-between">
-                <div className="flex items-center justify-between border-b border-[#E4DFD3] pb-5">
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#7D838B]">
-                    Milestone Frame
+            {/* Animated Stage Blueprint Frame */}
+            <div className="lg:col-span-7 border border-[#E4DFD3] bg-[#FFFFFF] p-6 sm:p-10 flex flex-col justify-between min-h-[320px]">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.18em]">
+                  <span className="text-[#9A7611] font-semibold">
+                    Stage {OPERATING_STAGES[activeStage]?.num} / {String(OPERATING_STAGES.length).padStart(2, "0")}
                   </span>
-                  <span className="font-mono text-xs text-[#9A7611]">
-                    {String(activeMilestone + 1).padStart(2, "0")} /{" "}
-                    {String(MILESTONES.length).padStart(2, "0")}
+                  <span className="text-[#7D838B]">
+                    {OPERATING_STAGES[activeStage]?.cadence}
                   </span>
                 </div>
 
-                <AnimatePresence mode="wait">
+                {/* Animated Stage Progress Hairline */}
+                <div className="h-[2px] w-full bg-[#E4DFD3] overflow-hidden">
                   <motion.div
-                    key={activeMilestone}
-                    initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.28 }}
-                    className="py-10 space-y-4"
-                  >
-                    <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A7611]">
-                      {MILESTONES[activeMilestone]?.focus}
-                    </div>
-                    <div className="font-display text-3xl md:text-4xl font-bold text-[#141619]">
-                      {MILESTONES[activeMilestone]?.title}
-                    </div>
-                    <p className="text-base text-[#4A5058]">
-                      {MILESTONES[activeMilestone]?.detail}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
+                    initial={false}
+                    animate={{
+                      width: `${((activeStage + 1) / OPERATING_STAGES.length) * 100}%`,
+                    }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full bg-[#C59B27]"
+                  />
+                </div>
+              </div>
 
-                <div className="pt-4 border-t border-[#E4DFD3] font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D838B]">
-                  Surat, Gujarat · Engineering Timeline
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeStage}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="py-8 sm:py-10 space-y-4"
+                >
+                  <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A7611]">
+                    {OPERATING_STAGES[activeStage]?.phase}
+                  </div>
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#141619] tracking-[-0.02em] leading-snug">
+                    {OPERATING_STAGES[activeStage]?.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#4A5058] leading-relaxed max-w-2xl">
+                    {OPERATING_STAGES[activeStage]?.summary}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div className="pt-5 border-t border-[#E4DFD3] grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D838B]">
+                    Primary Output
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[#141619]">
+                    {OPERATING_STAGES[activeStage]?.output}
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#7D838B]">
+                    Quality Gate
+                  </div>
+                  <div className="mt-1 text-sm font-semibold text-[#141619]">
+                    {OPERATING_STAGES[activeStage]?.gate}
+                  </div>
                 </div>
               </div>
             </div>

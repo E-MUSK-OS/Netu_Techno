@@ -1,14 +1,52 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { MagneticWrap, TextMaskReveal } from "./MotionPrimitives";
+
+const HERO_PHRASES = [
+  "quiet scale",
+  "real operations",
+  "daily reliability",
+  "lasting speed",
+];
 
 export function HomeHero() {
   const prefersReduced = useReducedMotion();
   const [cursor, setCursor] = useState({ x: 70, y: 35 });
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState(HERO_PHRASES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+    const current = HERO_PHRASES[phraseIdx];
+
+    if (!isDeleting && charCount < current.length) {
+      const t = setTimeout(() => setCharCount((c) => c + 1), 65);
+      return () => clearTimeout(t);
+    }
+
+    if (!isDeleting && charCount === current.length) {
+      const t = setTimeout(() => setIsDeleting(true), 2200);
+      return () => clearTimeout(t);
+    }
+
+    if (isDeleting && charCount > 0) {
+      const t = setTimeout(() => setCharCount((c) => c - 1), 36);
+      return () => clearTimeout(t);
+    }
+
+    if (isDeleting && charCount === 0) {
+      const t = setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIdx((p) => (p + 1) % HERO_PHRASES.length);
+      }, 220);
+      return () => clearTimeout(t);
+    }
+  }, [prefersReduced, phraseIdx, charCount, isDeleting]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -21,7 +59,7 @@ export function HomeHero() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative min-h-[70vh] md:min-h-[86vh] flex flex-col justify-between bg-[#FAF8F4] border-b border-[#E4DFD3] overflow-hidden"
+      className="relative min-h-[68vh] md:min-h-[82vh] flex flex-col justify-between bg-[#FAF8F4] border-b border-[#E4DFD3] overflow-hidden"
       style={{
         backgroundImage: `radial-gradient(560px circle at ${cursor.x}% ${cursor.y}%, rgba(197, 155, 39, 0.09), transparent 65%)`,
       }}
@@ -60,7 +98,7 @@ export function HomeHero() {
       </div>
 
       {/* Top Metadata Coordinates */}
-      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-10 sm:pt-14 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
+      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-7 sm:pt-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-[#7D838B]">
         <span className="text-[#9A7611] font-semibold">
           Netu Techno · Surat, India
         </span>
@@ -68,19 +106,69 @@ export function HomeHero() {
       </div>
 
       {/* Main Oversized Asymmetric Typography */}
-      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+      <div className="relative max-w-screen-2xl w-full mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-12 sm:pt-8 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-9">
             <TextMaskReveal>
               <h1 className="heading-hero">
                 Software engineered
                 <br />
-                for <span className="text-gold-gradient">quiet scale.</span>
+                for{" "}
+                <span className="relative inline-flex flex-wrap items-baseline">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {(prefersReduced
+                      ? HERO_PHRASES[0]
+                      : HERO_PHRASES[phraseIdx].slice(0, charCount)
+                    )
+                      .split("")
+                      .map((char, cIdx) => (
+                        <motion.span
+                          key={`${phraseIdx}-${cIdx}`}
+                          initial={
+                            prefersReduced
+                              ? false
+                              : { opacity: 0, filter: "blur(8px)", y: 6, scale: 0.92 }
+                          }
+                          animate={{
+                            opacity: 1,
+                            filter: "blur(0px)",
+                            y: 0,
+                            scale: 1,
+                            transition: {
+                              type: "spring",
+                              stiffness: 320,
+                              damping: 24,
+                              mass: 0.6,
+                            },
+                          }}
+                          exit={
+                            prefersReduced
+                              ? undefined
+                              : {
+                                  opacity: 0,
+                                  filter: "blur(6px)",
+                                  scale: 0.9,
+                                  transition: { duration: 0.16, ease: "easeOut" },
+                                }
+                          }
+                          className="inline-block text-gold-gradient"
+                        >
+                          {char === " " ? "\u00A0" : char}
+                        </motion.span>
+                      ))}
+                  </AnimatePresence>
+                  <motion.span
+                    layout={!prefersReduced}
+                    transition={{ type: "spring", stiffness: 460, damping: 32 }}
+                    aria-hidden="true"
+                    className="inline-block w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#C59B27] ml-1.5 shrink-0"
+                  />
+                </span>
               </h1>
             </TextMaskReveal>
             <TextMaskReveal delay={0.08}>
               <p className="mt-5 lead-copy max-w-2xl">
-                We build reliable software for enterprise operations, ecommerce, business messaging, and workplace management.
+                We build reliable software for enterprise operations, ecommerce, business messaging, and workplace management. From relational database architecture and automated API pipelines to cloud deployments, every platform is engineered for high availability, predictable speed, and complete source ownership.
               </p>
             </TextMaskReveal>
           </div>

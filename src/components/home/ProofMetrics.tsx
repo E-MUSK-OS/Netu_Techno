@@ -30,7 +30,7 @@ const proofFigures = [
     suffix: "%",
     decimals: 0,
     label: "Source Code Ownership",
-    note: "Full repository, database & infra handover since 2021",
+    note: "Full repository, database & infra handover since 2026",
   },
 ];
 

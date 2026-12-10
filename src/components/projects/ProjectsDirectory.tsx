@@ -192,7 +192,7 @@ export function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
                 Dedicated Engineering
               </div>
               <p className="mt-1 text-[11px] font-mono text-[#7D838B]">
-                Engineering reliable software since 2021
+                Engineering reliable software since 2026
               </p>
             </div>
           </div>

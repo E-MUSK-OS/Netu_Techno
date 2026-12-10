@@ -327,7 +327,7 @@ export function CareersClient() {
                 Platforms Shipped
               </div>
               <p className="mt-1 text-xs text-[#7D838B]">
-                15 engineers &amp; specialists building systems since 2021
+                15 engineers &amp; specialists building systems since 2026
               </p>
             </div>
 
