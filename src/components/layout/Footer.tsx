@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { servicesData } from "@/config/services";
@@ -109,6 +110,37 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <nav
+          aria-label="Reviews and affiliations"
+          className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-x-3 gap-y-5 py-7 border-b border-[#2A2E34] [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:rounded [&_a]:transition-opacity [&_a:hover]:opacity-80 [&_a:focus-visible]:outline-offset-4"
+        >
+          <a href="https://clutch.co/profile/netutechno" target="_blank" rel="noopener noreferrer">
+            <Image src="/images/badges/clutch-image.svg" alt="Netu Techno on Clutch" width={112} height={30} />
+          </a>
+          <a
+            href="https://www.google.com/search?q=Netu+Techno&stick=H4sIAAAAAAAA_-NgU1I1qLAwSEw2SklNtbA0MU-0MLO0MqhINDIySrMwNjcyskg1s0xMXsTK7ZdaUqoQkpqckZcPAGsp3vA3AAAA&hl=en-GB#lrd=0x80ac2dee8947a869:0xa222f837228e69ac,1,,,"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image src="/images/badges/google-reviews.svg" alt="Read Netu Techno reviews on Google" width={104} height={43} />
+          </a>
+          <a href="https://www.makeinindia.com/" target="_blank" rel="noopener noreferrer">
+            <Image src="/images/badges/make-in-india.svg" alt="Make in India" width={102} height={45} />
+          </a>
+          <a
+            href={siteConfig.amazonAdsPartnerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-white px-2 sm:px-4 gap-2 sm:gap-3"
+          >
+            <Image src="/images/badges/amazon.svg" alt="Amazon" width={80} height={24} className="w-14 sm:w-20 h-auto mt-1" />
+            <span className="border-l border-slate-300 pl-2 sm:pl-3 text-[9px] sm:text-xs leading-snug font-semibold text-slate-700">
+              <span className="block uppercase text-[#006BA6]">Ads Partner</span>
+              NetuAdvertise
+            </span>
+          </a>
+        </nav>
 
         {/* Bottom Bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C877B]">

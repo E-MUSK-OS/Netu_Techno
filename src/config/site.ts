@@ -24,6 +24,7 @@ export const siteConfig = {
     "Netu Techno (Netutechno) is a premier IT and custom software development company in Surat, Gujarat. We build scalable software, web applications, SaaS platforms, intelligent automation, and cloud digital solutions.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://netutechno.com",
   ogImage: "/images/netu-techno-clean.png",
+  amazonAdsPartnerUrl: "https://advertising.amazon.com/partners/directory/details/amzn1.ads1.ma1.9tk5k0iik789lp3rrzee7kplg/NetuAdvertise?sref_=user",
   contact: {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@netutechno.com",
     careersEmail: process.env.NEXT_PUBLIC_CAREERS_EMAIL || "info@netutechno.com",

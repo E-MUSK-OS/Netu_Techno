@@ -1,192 +1,139 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { featuredProjects } from "@/config/projects";
-import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
+
+const projects = featuredProjects.map((project) => ({
+  ...project,
+  shortName: project.name.split("\u2014")[0].trim(),
+}));
+
+function numberLabel(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
 
 export function HorizontalWork() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-  const [maxScroll, setMaxScroll] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(false);
-  const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0, moved: false });
-
-  useEffect(() => {
-    const updateMeasurements = () => {
-      const desktop = window.innerWidth >= 1024;
-      setIsDesktop(desktop);
-      if (desktop && trackRef.current && viewportRef.current) {
-        const overflow =
-          trackRef.current.scrollWidth - viewportRef.current.clientWidth;
-        setMaxScroll(overflow > 0 ? overflow : 0);
-      } else {
-        setMaxScroll(0);
-      }
-    };
-
-    updateMeasurements();
-    const observer = new ResizeObserver(updateMeasurements);
-    if (trackRef.current) observer.observe(trackRef.current);
-    if (viewportRef.current) observer.observe(viewportRef.current);
-    window.addEventListener("resize", updateMeasurements);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateMeasurements);
-    };
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const xShift = useTransform(scrollYProgress, [0, 1], [0, -maxScroll]);
-  const enableStickyScroll = !prefersReduced && isDesktop && maxScroll > 0;
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (enableStickyScroll || e.pointerType === "touch") return;
-    const el = trackRef.current;
-    if (!el) return;
-    dragState.current = {
-      isDown: true,
-      startX: e.clientX,
-      scrollLeft: el.scrollLeft,
-      moved: false,
-    };
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.isDown || enableStickyScroll) return;
-    const el = trackRef.current;
-    if (!el) return;
-    const dx = e.clientX - dragState.current.startX;
-    if (Math.abs(dx) > 6) {
-      dragState.current.moved = true;
-    }
-    el.scrollLeft = dragState.current.scrollLeft - dx;
-  };
-
-  const handlePointerUpOrLeave = () => {
-    dragState.current.isDown = false;
-  };
-
-  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (dragState.current.moved) {
-      e.preventDefault();
-      e.stopPropagation();
-      dragState.current.moved = false;
-    }
-  };
+  const [index, setIndex] = useState(0);
+  const project = projects[index];
+  const caseStudy = `/projects/${project.slug}`;
+  const controls = "grid size-11 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-colors hover:border-[#ffc451] hover:text-[#ffc451]";
 
   return (
-    <section
-      ref={containerRef}
-      className={`relative bg-white border-b border-[#E4DFD3] ${
-        enableStickyScroll ? "lg:h-[260vh]" : ""
-      }`}
-    >
-      <div
-        ref={viewportRef}
-        className={
-          enableStickyScroll
-            ? "lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center overflow-hidden"
-            : "py-16 lg:py-24 overflow-hidden"
-        }
-      >
-        <div className="site-container w-full mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-2.5">
-            <span className="eyebrow-label">
-              Selected Systems
+    <section aria-labelledby="work-title" className="bg-[#101214] text-white">
+      <div className="site-container py-14 sm:py-16 lg:py-20">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <span className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#ffc451]">
+              <span className="h-px w-9 bg-current" /> Selected systems
             </span>
-            <h2 className="heading-section">
-              Platforms in Production
+            <h2 id="work-title" className="mt-4 font-display text-[clamp(2.25rem,4.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.045em]">
+              Platforms in <span className="text-[#ffc451]">Production</span>
             </h2>
           </div>
-
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#141619] hover:text-[#9A7611] transition-colors group"
-          >
-            <span>Explore all case studies</span>
-            <ArrowUpRight className="w-4 h-4 text-[#C59B27] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <Link href="/projects" className="inline-flex items-center gap-2 py-2 text-sm font-semibold hover:text-[#ffc451]">
+            Explore all case studies <ArrowUpRight className="size-5 text-[#ffc451]" />
           </Link>
         </div>
 
-        {/* Vertical column on mobile/tablet; pinned horizontal editorial track on desktop */}
-        <motion.div
-          ref={trackRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUpOrLeave}
-          onPointerCancel={handlePointerUpOrLeave}
-          onPointerLeave={handlePointerUpOrLeave}
-          onClickCapture={handleClickCapture}
-          style={enableStickyScroll ? { x: xShift } : undefined}
-          className="flex flex-col lg:flex-row gap-6 lg:gap-8 px-4 sm:px-6 lg:px-10 lg:overflow-visible pb-4 w-full lg:w-max"
-        >
-          {featuredProjects.map((project, idx) => (
-            <article
-              key={project.id}
-              className="w-full lg:shrink-0 lg:w-[34vw] xl:w-[31vw] lg:max-w-[460px] rounded-2xl bg-[#FAF8F4] border border-[#E4DFD3] p-6 sm:p-7 flex flex-col justify-between group transition-all duration-300 hover:bg-white hover:border-[#C59B27]/70 hover:shadow-[0_14px_34px_-14px_rgba(20,22,25,0.1)]"
+        <div role="group" aria-label="Select a platform" className="mt-10 hidden grid-flow-col auto-cols-fr border-y border-white/15 md:grid">
+          {projects.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={index === i}
+              onClick={() => setIndex(i)}
+              className="flex cursor-pointer items-center justify-center gap-2 border-b-2 border-transparent py-5 text-sm font-semibold text-zinc-400 transition-colors hover:bg-white/5 hover:text-white aria-pressed:border-[#ffc451] aria-pressed:bg-[#ffc451]/10 aria-pressed:text-[#ffc451] xl:gap-4 xl:text-lg"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#9A7611] font-bold">
-                    0{idx + 1} / {project.category}
-                  </span>
-                  <span className="text-[#7D838B]">{project.status}</span>
-                </div>
+              <span className="hidden font-mono text-xs opacity-75 lg:inline">{numberLabel(i)}</span>
+              {item.shortName}
+            </button>
+          ))}
+        </div>
 
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#141619] tracking-tight group-hover:text-[#9A7611] transition-colors">
-                  <Link href={`/projects/${project.slug}`}>
-                    {project.name.split("—")[0].trim()}
-                  </Link>
-                </h3>
+        <div className="mt-6 flex items-center gap-2 md:hidden">
+          <div className="relative min-w-0 flex-1">
+            <select
+              aria-label="Select a platform"
+              value={index}
+              onChange={(event) => setIndex(Number(event.target.value))}
+              className="h-12 w-full appearance-none rounded-xl border border-[#ffc451]/50 bg-[#272219] pr-8 pl-3 font-semibold text-[#ffc451]"
+            >
+              {projects.map((item, i) => (
+                <option key={item.id} value={i}>{numberLabel(i)} / {item.shortName}</option>
+              ))}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-4 right-3 size-4 text-[#ffc451]" />
+          </div>
+          <button type="button" className={controls} aria-label="Previous platform" onClick={() => setIndex((index + projects.length - 1) % projects.length)}>
+            <ArrowLeft className="size-5" />
+          </button>
+          <button type="button" className={controls} aria-label="Next platform" onClick={() => setIndex((index + 1) % projects.length)}>
+            <ArrowRight className="size-5" />
+          </button>
+        </div>
 
-                <p className="text-sm text-[#4A5058] leading-relaxed line-clamp-2 max-w-xl">
-                  {project.shortDescription}
-                </p>
-
-                {/* Minimal Architectural Spec Strip */}
-                <div className="pt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs font-mono text-[#7D838B]">
-                  {project.keyMetrics.slice(0, 2).map((m) => (
-                    <span key={m.label}>
-                      <strong className="text-[#141619]">{m.value}</strong>{" "}
-                      {m.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#E4DFD3] flex items-center justify-between gap-4">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#141619] group-hover:text-[#9A7611] transition-colors"
-                >
-                  <span>Read Case Study</span>
-                  <ArrowRight className="w-4 h-4 text-[#C59B27] group-hover:translate-x-1 transition-transform" />
-                </Link>
-
+        <article aria-live="polite" className="mt-7 grid items-center gap-8 lg:mt-12 lg:grid-cols-[1.3fr_1fr] lg:gap-12 xl:gap-20">
+          {project.image && (
+            <Link
+              href={caseStudy}
+              aria-label={`View ${project.shortName} case study`}
+              className="group block overflow-hidden rounded-2xl border border-white/15 bg-[#212327] shadow-[0_18px_60px_-28px_#000]"
+            >
+              <div aria-hidden="true" className="flex h-9 items-center gap-1.5 px-4 text-zinc-500 sm:h-11">
+                <span className="size-2 rounded-full bg-[#ffc451]" />
+                <span className="size-2 rounded-full bg-current" />
+                <span className="size-2 rounded-full bg-current" />
                 {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono text-[#7D838B] hover:text-[#141619] transition-colors"
-                  >
-                    <span>Live</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#C59B27]" />
-                  </a>
+                  <span className="flex-1 pr-10 text-center font-mono text-[11px] text-zinc-300">
+                    {new URL(project.liveUrl).hostname}
+                  </span>
                 )}
               </div>
-            </article>
-          ))}
-        </motion.div>
+              <div className="relative aspect-[2/1] overflow-hidden bg-[#10141c]">
+                <Image
+                  key={project.slug}
+                  src={project.image}
+                  alt={`${project.shortName} website preview`}
+                  fill
+                  sizes="(min-width: 1536px) 780px, (min-width: 1024px) 51vw, 95vw"
+                  className="object-cover object-top motion-safe:transition-transform motion-safe:duration-500 group-hover:scale-[1.025]"
+                />
+              </div>
+            </Link>
+          )}
+          <div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium">
+              <span className="text-[#ffc451]">{project.category}</span>
+              <span className="inline-flex items-center gap-2 text-zinc-300">
+                <span className={`size-1.5 rounded-full ${project.status === "In Development" ? "bg-amber-400" : "bg-emerald-400"}`} />
+                {project.status}
+              </span>
+            </div>
+            <h3 className="mt-4 font-display text-4xl font-bold tracking-tight xl:text-5xl">{project.shortName}</h3>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-zinc-300 sm:text-base">{project.shortDescription}</p>
+            <dl className="my-7 grid grid-cols-2 gap-4 border-y border-white/15 py-5">
+              {project.keyMetrics.slice(0, 2).map((metric) => (
+                <div key={metric.label} className="flex flex-col-reverse justify-end gap-1">
+                  <dt className="text-xs text-zinc-400">{metric.label}</dt>
+                  <dd className="text-base leading-snug font-semibold sm:text-xl">{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+              <Link href={caseStudy} className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#ffc451] px-5 text-[#101214] transition-colors hover:bg-[#ffda89]">
+                Read case study <ArrowRight className="size-4" />
+              </Link>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 hover:text-[#ffc451]">
+                  Visit site <ArrowUpRight className="size-4 text-[#ffc451]" />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

@@ -1125,6 +1125,99 @@ export const featuredProjects: ProjectItem[] = [
       ],
     },
   },
+  {
+    id: "netuadvertise",
+    slug: "netuadvertise",
+    title: "NetuAdvertise — Amazon PPC Automation",
+    name: "NetuAdvertise — Amazon PPC Automation",
+    subtitle: "Rule-based bidding, scheduling and budget controls for Amazon sellers",
+    category: "Advertising Automation",
+    industry: "E-commerce Advertising",
+    client: "NetuAdvertise",
+    timeline: "Ongoing",
+    year: "2026",
+    status: "Live",
+    featured: true,
+    isInternalDemo: false,
+    badgeText: "Amazon PPC Automation",
+    liveUrl: "https://netuadvertise.io/",
+    image: "/images/projects/netuadvertise-preview.png",
+    shortDescription:
+      "NetuAdvertise helps Amazon sellers adjust bids by placement and time of day, find promising search terms and control daily ad spend.",
+    fullOverview:
+      "A shopper who sees an ad at the top of search results may respond differently from one browsing a product page. NetuAdvertise lets sellers compare those placements and set separate bidding rules for each.",
+    businessChallenge:
+      "A campaign can spend its daily budget before the hours when shoppers are most likely to buy.",
+    solutionDelivered:
+      "Sellers can schedule bid changes across the week and set spending limits for each campaign. A review queue lets teams check proposed changes, and a rollback option lets them undo an adjustment.",
+    problemStatement: [
+      "Campaign averages can hide costly clicks on individual placements.",
+      "A fixed bid treats quiet hours and peak shopping periods alike.",
+      "Overlapping keyword targets can compete for the same search query.",
+    ],
+    keyOutcomes: [
+      "Separate bid adjustments for each placement",
+      "Hourly control over campaign spending",
+      "Review and rollback of automated changes",
+    ],
+    techStack: ["Next.js", "React", "Amazon Ads API", "Amazon Marketing Stream"],
+    keyMetrics: [
+      { label: "Hourly slots per week", value: "168", description: "Set a bid schedule for each hour of the week." },
+      { label: "Ad placements", value: "3", description: "Compare top of search, other search results and product pages." },
+      { label: "Clicks to roll back", value: "1", description: "Undo a campaign adjustment from the review workflow." },
+    ],
+    architectureOverview: {
+      frontend: "Next.js and React",
+      backend: "Amazon Ads API integration",
+      database: "Undisclosed",
+    },
+    coreModules: [
+      {
+        id: "netuadvertise-placements",
+        moduleNumber: "01",
+        title: "Placement bidding",
+        description: "Compare conversion rates and adjust bids for each ad placement.",
+        technicalComponents: ["Placement reports", "Bid multipliers"],
+        features: ["Top of search", "Rest of search", "Product pages"],
+      },
+      {
+        id: "netuadvertise-schedule",
+        moduleNumber: "02",
+        title: "Hourly scheduling",
+        description: "Use a weekly schedule to lower bids during slow hours and reserve budget for busier periods.",
+        technicalComponents: ["Hourly reports", "Bid schedules"],
+        features: ["Day of week", "Hour of day", "Bid adjustment"],
+      },
+      {
+        id: "netuadvertise-targeting",
+        moduleNumber: "03",
+        title: "Search term targeting",
+        description: "Identify queries that lead to sales and turn them into keyword targets.",
+        technicalComponents: ["Search term reports", "Targeting rules"],
+        features: ["Search queries", "Conversion history", "Keyword targets"],
+      },
+      {
+        id: "netuadvertise-budget",
+        moduleNumber: "04",
+        title: "Budget controls",
+        description: "Check spending against daily limits and review proposed campaign changes.",
+        technicalComponents: ["Budget pacing", "Review queue"],
+        features: ["Daily limits", "Change review", "One-click rollback"],
+      },
+    ],
+    interfaceMockup: {
+      type: "dashboard",
+      accentColor: "#4F46E5",
+      headline: "Amazon PPC rule simulator",
+      statMetric: "168 hours",
+      statLabel: "Weekly bid schedule",
+      metrics: [
+        { label: "Placement bids", value: "3 placements" },
+        { label: "Scheduling", value: "Hourly" },
+        { label: "Rollback", value: "1 click" },
+      ],
+    },
+  },
 ];
 
 // Helper functions for easy querying
