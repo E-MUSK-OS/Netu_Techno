@@ -6,6 +6,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { servicesData } from "@/config/services";
 import { NetuLogo } from "@/components/shared/NetuLogo";
+import { MyntraPartnerBadge } from "@/components/shared/MyntraPartnerBadge";
 import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
@@ -113,7 +114,7 @@ export function Footer() {
 
         <nav
           aria-label="Reviews and affiliations"
-          className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-x-3 gap-y-5 py-7 border-b border-[#2A2E34] [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:rounded [&_a]:transition-opacity [&_a:hover]:opacity-80 [&_a:focus-visible]:outline-offset-4"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-5 py-7 border-b border-[#2A2E34] lg:justify-between [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:rounded [&_a]:transition-opacity [&_a:hover]:opacity-80 [&_a:focus-visible]:outline-offset-4"
         >
           <a href="https://clutch.co/profile/netutechno" target="_blank" rel="noopener noreferrer">
             <Image src="/images/badges/clutch-image.svg" alt="Netu Techno on Clutch" width={112} height={30} />
@@ -140,6 +141,9 @@ export function Footer() {
               NetuAdvertise
             </span>
           </a>
+          <Link href="/projects/orderos">
+            <MyntraPartnerBadge />
+          </Link>
         </nav>
 
         {/* Bottom Bar */}

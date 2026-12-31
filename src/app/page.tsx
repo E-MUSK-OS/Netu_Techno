@@ -6,6 +6,7 @@ import { StickyProcess } from "@/components/home/StickyProcess";
 import { HorizontalWork } from "@/components/home/HorizontalWork";
 import { CapabilitiesIndex } from "@/components/home/CapabilitiesIndex";
 import { AmazonAdsPartner } from "@/components/home/AmazonAdsPartner";
+import { MyntraOmsPartner } from "@/components/home/MyntraOmsPartner";
 import { EditorialClosing } from "@/components/home/EditorialClosing";
 
 import { siteConfig } from "@/config/site";
@@ -132,6 +133,8 @@ export default function HomePage() {
       <CapabilitiesIndex />
 
       <AmazonAdsPartner />
+
+      <MyntraOmsPartner />
 
       <EditorialClosing />
     </>
